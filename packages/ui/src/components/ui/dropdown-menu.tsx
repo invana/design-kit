@@ -86,7 +86,10 @@ const DropdownMenuItem = React.forwardRef<
       rounded-control px-2 py-1.5 outline-none transition-colors \
       focus:bg-primary/15 focus:text-primary hover:bg-primary/10 hover:text-primary \
       data-[disabled]:pointer-events-none data-[disabled]:opacity-50 \
-      [&>svg]:size-4 [&>svg]:shrink-0",
+      [&>svg]:size-4 [&>svg]:shrink-0 \
+      has-[>[data-slot=dropdown-menu-item-description]]:flex-wrap \
+      has-[>[data-slot=dropdown-menu-item-description]]:gap-y-0.5 \
+      [&:has(>svg)>[data-slot=dropdown-menu-item-description]]:pl-6",
       inset && "pl-8",
       className
     )}
@@ -188,6 +191,26 @@ const DropdownMenuShortcut = ({
 }
 DropdownMenuShortcut.displayName = "DropdownMenuShortcut"
 
+/**
+ * One muted line under an item's name — what the item opens or does
+ * (*Build agents and skills once*). Put it last in a `DropdownMenuItem`: the
+ * item wraps it onto its own line, under the name rather than under the icon.
+ * It is part of the item's accessible name, so a reader hears it too.
+ */
+const DropdownMenuItemDescription = ({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLSpanElement>) => {
+  return (
+    <span
+      data-slot="dropdown-menu-item-description"
+      className={cn("basis-full text-sm font-normal text-muted-foreground", className)}
+      {...props}
+    />
+  )
+}
+DropdownMenuItemDescription.displayName = "DropdownMenuItemDescription"
+
 export {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -198,6 +221,7 @@ export {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuShortcut,
+  DropdownMenuItemDescription,
   DropdownMenuGroup,
   DropdownMenuPortal,
   DropdownMenuSub,

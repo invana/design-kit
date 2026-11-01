@@ -1,0 +1,24 @@
+[
+  {
+    "caption": "A launcher, in a Graph",
+    "trigger": "Products",
+    "groups": [
+      {
+        "heading": "Invana",
+        "items": [
+          { "value": "home", "label": "Home", "icon": "home", "description": "Your decisions across every Graph" },
+          { "value": "builder", "label": "Agent Builder", "icon": "bot", "description": "Build agents and skills once" },
+          { "value": "fleet", "label": "Fleet", "icon": "cpu", "description": "Worker pools shared by every Graph" }
+        ]
+      },
+      {
+        "heading": "This Graph · airways",
+        "items": [
+          { "value": "explorer", "label": "Explorer", "icon": "search", "description": "Ask and look" },
+          { "value": "iam", "label": "IAM", "icon": "shield", "description": "Who may do what, here" },
+          { "value": "graph-settings", "label": "Graph settings", "icon": "settings", "description": "Members, connection, usage" }
+        ]
+      }
+    ]
+  }
+]
