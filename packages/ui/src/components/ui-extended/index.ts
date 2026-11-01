@@ -74,6 +74,7 @@ export * from './search-input';
 export * from './section-header';
 export * from './slice-summary';
 export * from './stage-trail';
+export * from './step-list';
 export * from './tabbed-panel';
 export * from './gantt';
 export * from './task-node';

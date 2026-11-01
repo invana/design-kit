@@ -1,0 +1,22 @@
+[
+  {
+    "caption": "New Graph, on step 4",
+    "steps": [
+      { "id": "about", "label": "About", "description": "airways · routes between airports", "state": "done" },
+      { "id": "database", "label": "Database", "description": "Neo4j · connected", "state": "done" },
+      { "id": "start", "label": "Start from", "description": "an ontology", "state": "done" },
+      { "id": "team", "label": "Team", "description": "people and agents", "state": "current" },
+      { "id": "review", "label": "Review", "state": "todo" }
+    ]
+  },
+  {
+    "caption": "A step failed",
+    "steps": [
+      { "id": "about", "label": "About", "description": "airways", "state": "done" },
+      { "id": "database", "label": "Database", "description": "could not reach bolt://db:7687", "state": "failed" },
+      { "id": "start", "label": "Start from", "state": "todo" },
+      { "id": "team", "label": "Team", "state": "todo" },
+      { "id": "review", "label": "Review", "state": "todo" }
+    ]
+  }
+]
