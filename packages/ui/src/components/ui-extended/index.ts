@@ -51,6 +51,7 @@ export * from './nav-horizontal';
 export * from './nav-vertical';
 export * from './nested-menu';
 export * from './overflow-menu';
+export * from './origin-badge';
 export * from './panel-box';
 export * from './panel-content';
 export * from './panel-stack';

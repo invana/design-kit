@@ -1,0 +1,12 @@
+[
+  {
+    "caption": "Every origin",
+    "width": 440,
+    "rows": [
+      { "origin": "core", "note": "ships with Invana · in every Graph · pause it, never remove it" },
+      { "origin": "install", "note": "built once in the Agent Builder for this deployment" },
+      { "origin": "graph", "note": "belongs to one Graph" },
+      { "origin": "fork", "note": "a copy of another agent or skill" }
+    ]
+  }
+]
