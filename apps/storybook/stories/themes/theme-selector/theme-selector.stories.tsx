@@ -1,125 +1,208 @@
-import type { StoryObj } from '@storybook/react-vite';
-import { ThemeProvider, ThemeSelector, ThemeScope } from '@invana/themes';
-import { Sun, Moon, Monitor } from 'lucide-react';
-import { Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Link, Separator } from '@invana/ui';
+import { type ReactNode, useState } from 'react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ThemeMenu, ThemeProvider, ThemeScope, ThemeSelector, type ThemeMode } from '@invana/themes';
+import { Monitor, Moon, Palette, Sun } from 'lucide-react';
+import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Separator } from '@invana/ui';
+
+const MODE_ICONS = { light: Sun, dark: Moon, system: Monitor };
 
 const meta = {
   title: 'Themes/Theme Selector/Theme Selector',
+  component: ThemeSelector,
   parameters: {
     layout: 'fullscreen',
-    // This story owns its theme via <ThemeProvider> — opt out of the toolbar decorator.
+    // Each story owns its theme via <ThemeProvider> — opt out of the toolbar decorator.
     selfThemed: true,
     docs: {
       description: {
         component:
-          'A reusable `ThemeSelector` (theme picker · light/dark/system toggle · accent ' +
-          'swatches) from `@invana/themes`. Use `layout="inline"` in a header or `layout="form"` ' +
-          'in a settings panel. The theme picker renders as `themeVariant="cards"` (every theme ' +
-          'shown inline, like the mode toggle) or `themeVariant="select"` (compact dropdown) — ' +
-          'both are demonstrated below. Inside a `<ThemeProvider>` it drives + persists the theme; ' +
-          'the accent is scoped — wrap any subtree in `<ThemeScope>` to re-tint only that section.',
+          '`ThemeSelector` from `@invana/themes` picks the theme, the light / dark / system mode ' +
+          'and, optionally, an accent. Inside a `<ThemeProvider>` it drives and persists the ' +
+          'selection; the accent re-tints only what sits inside a `<ThemeScope>`. `ThemeMenu` puts ' +
+          'the form layout in a popover behind a header icon. Building your own picker from the ' +
+          'parts is under *Customising*.',
       },
     },
   },
-};
+} satisfies Meta<typeof ThemeSelector>;
 
 export default meta;
+type Story = StoryObj<typeof meta>;
+
+/** A page that owns its theme (not persisted), with a preview the accent re-tints. */
+function Page({ children }: { children: ReactNode }) {
+  return (
+    <ThemeProvider storageKey={null}>
+      <div className="min-h-screen space-y-6 bg-background p-6 text-foreground">
+        {children}
+        <Separator />
+        <ThemeScope>
+          <Preview />
+        </ThemeScope>
+      </div>
+    </ThemeProvider>
+  );
+}
 
 /** A small block that reacts to the active theme + accent. */
 function Preview() {
   return (
-    <Card>
+    <Card className="max-w-xl">
       <CardHeader>
-        <CardTitle className="font-heading">Live preview</CardTitle>
-        <CardDescription>
-          This card sits inside a <code>&lt;ThemeScope&gt;</code>, so the accent swatch re-tints it.
-        </CardDescription>
+        <CardTitle>Live preview</CardTitle>
+        <CardDescription>Inside a ThemeScope, so the accent re-tints it.</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="flex flex-wrap gap-2">
-          <Button size="sm">Primary</Button>
-          <Button size="sm" variant="secondary">Secondary</Button>
-          <Button size="sm" variant="outline">Outline</Button>
-          <Button size="sm" variant="ghost">Ghost</Button>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge>Default</Badge>
-          <Badge variant="secondary">Secondary</Badge>
-          <Badge variant="outline">Outline</Badge>
-          <Link href="#" variant="underlined">A themed link</Link>
-        </div>
+      <CardContent className="flex flex-wrap items-center gap-2">
+        <Button size="sm">Primary</Button>
+        <Button size="sm" variant="secondary">Secondary</Button>
+        <Button size="sm" variant="outline">Outline</Button>
+        <Badge>Badge</Badge>
       </CardContent>
-      <CardFooter>
-        <span className="text-base text-muted-foreground">
-          Focus rings, links and the primary button follow the accent.
-        </span>
-      </CardFooter>
     </Card>
   );
 }
 
-export const ThemeSelectorStory: StoryObj = {
-  name: 'Theme Selector',
+/** No props: the inline layout — theme dropdown · mode toggle (text labels) · accent swatches. */
+export const Default: Story = {
   render: () => (
-    <ThemeProvider persist="manual">
-      <div className="min-h-screen bg-background text-foreground">
-        {/* Header bar — inline layout */}
-        <header className="flex items-center justify-between border-b px-6 py-3">
-          <span className="font-heading text-lg">Invana</span>
-          {/* Icons are injected — the package never bundles an icon library. */}
-          <ThemeSelector layout="inline" modeIcons={{ light: Sun, dark: Moon, system: Monitor }} />
-        </header>
+    <Page>
+      <ThemeSelector />
+    </Page>
+  ),
+};
 
-        <div className="mx-auto grid max-w-5xl gap-6 p-6 md:grid-cols-2">
-          {/* Settings panel — form layout, both themeVariant options */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-heading">Appearance</CardTitle>
-              <CardDescription>
-                Settings-style stacked fields (<code>layout="form"</code>). Both
-                {' '}<code>themeVariant</code> options drive the same provider state.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              {/* themeVariant="cards" — every theme shown inline like the mode toggle */}
-              <ThemeSelector
-                layout="form"
-                themeVariant="cards"
-                showMode={false}
-                showAccent={false}
-                labels={{ theme: 'Theme — themeVariant="cards"' }}
-              />
-              {/* themeVariant="select" — compact RichSelect dropdown */}
-              <ThemeSelector
-                layout="form"
-                themeVariant="select"
-                showMode={false}
-                showAccent={false}
-                labels={{ theme: 'Theme — themeVariant="select"' }}
-              />
-              <Separator />
-              {/* Mode + accent shown once (shared across the pickers above) */}
-              <ThemeSelector
-                layout="form"
-                showTheme={false}
-                modeIcons={{ light: Sun, dark: Moon, system: Monitor }}
-              />
-            </CardContent>
-          </Card>
-
-          {/* Scoped preview — only this subtree picks up the accent override */}
-          <ThemeScope>
-            <Preview />
-          </ThemeScope>
-        </div>
-
-        <Separator />
-        <p className="mx-auto max-w-5xl px-6 py-4 text-base text-muted-foreground">
-          The header selector and the settings form share the same provider state. Picking an
-          accent recolours only the <strong>Live preview</strong> (wrapped in <code>ThemeScope</code>),
-          leaving the rest of the page on the theme's own accent.
-        </p>
+/** Every prop as a control. */
+export const Playground: Story = {
+  args: {
+    layout: 'form',
+    themeVariant: 'cards',
+    showTheme: true,
+    showMode: true,
+    showAccent: true,
+    resetAccentOnThemeChange: true,
+    labels: { theme: 'Theme', mode: 'Mode', accent: 'Accent' },
+  },
+  argTypes: {
+    layout: { control: 'inline-radio', options: ['inline', 'form'] },
+    themeVariant: { control: 'inline-radio', options: ['cards', 'select'] },
+  },
+  render: (args) => (
+    <Page>
+      <div className="max-w-3xl">
+        <ThemeSelector {...args} modeIcons={MODE_ICONS} />
       </div>
-    </ThemeProvider>
+    </Page>
+  ),
+};
+
+/** `layout="inline"` for a header strip; `layout="form"` for a settings panel. */
+export const Layouts: Story = {
+  render: () => (
+    <Page>
+      <section className="space-y-2">
+        <h3 className="font-medium">layout="inline"</h3>
+        <ThemeSelector layout="inline" modeIcons={MODE_ICONS} />
+      </section>
+      <Separator />
+      <section className="max-w-3xl space-y-2">
+        <h3 className="font-medium">layout="form"</h3>
+        <ThemeSelector layout="form" modeIcons={MODE_ICONS} />
+      </section>
+    </Page>
+  ),
+};
+
+/** The theme field as cards (every theme shown) or as a compact select. */
+export const ThemeVariants: Story = {
+  name: 'Theme variants',
+  render: () => (
+    <Page>
+      <div className="grid max-w-5xl gap-6 md:grid-cols-2">
+        <ThemeSelector
+          layout="form"
+          themeVariant="cards"
+          showMode={false}
+          showAccent={false}
+          labels={{ theme: 'themeVariant="cards"' }}
+        />
+        <ThemeSelector
+          layout="form"
+          themeVariant="select"
+          showMode={false}
+          showAccent={false}
+          labels={{ theme: 'themeVariant="select"' }}
+        />
+      </div>
+    </Page>
+  ),
+};
+
+/** Show only the fields you need: `showTheme`, `showMode`, `showAccent`. */
+export const Fields: Story = {
+  render: () => (
+    <Page>
+      <div className="grid max-w-5xl gap-6 md:grid-cols-3">
+        <ThemeSelector layout="form" showMode={false} showAccent={false} labels={{ theme: 'Theme only' }} />
+        <ThemeSelector
+          layout="form"
+          showTheme={false}
+          showAccent={false}
+          modeIcons={MODE_ICONS}
+          labels={{ mode: 'Mode only' }}
+        />
+        <ThemeSelector layout="form" showTheme={false} showMode={false} labels={{ accent: 'Accent only' }} />
+      </div>
+    </Page>
+  ),
+};
+
+/** Drive any field from outside with a value + handler (e.g. a form library). */
+export const Controlled: Story = {
+  render: function Render() {
+    const [theme, setTheme] = useState('ocean');
+    const [mode, setMode] = useState<ThemeMode>('dark');
+    const [accent, setAccent] = useState<string | null>(null);
+    return (
+      <Page>
+        <div className="max-w-3xl space-y-4">
+          <ThemeSelector
+            layout="form"
+            modeIcons={MODE_ICONS}
+            theme={theme}
+            mode={mode}
+            accent={accent}
+            onThemeChange={setTheme}
+            onModeChange={setMode}
+            onAccentChange={setAccent}
+          />
+          <pre className="rounded-control border bg-muted p-3 text-sm">
+            {JSON.stringify({ theme, mode, accent }, null, 2)}
+          </pre>
+        </div>
+      </Page>
+    );
+  },
+};
+
+/**
+ * `ThemeMenu`: the form layout in a popover behind a header icon. Pass the
+ * trigger `icon` and `modeIcons`; `showAccent` adds the accent swatches.
+ */
+export const Menu: Story = {
+  name: 'Theme Menu',
+  render: () => (
+    <Page>
+      <header className="flex items-center justify-between rounded-surface border px-4 py-2">
+        <span className="font-medium">Invana</span>
+        <div className="flex items-center gap-3">
+          <span className="text-sm text-muted-foreground">default</span>
+          <ThemeMenu icon={Palette} modeIcons={MODE_ICONS} />
+          <span className="text-sm text-muted-foreground">showAccent</span>
+          <ThemeMenu icon={Palette} modeIcons={MODE_ICONS} showAccent />
+          <span className="text-sm text-muted-foreground">no icon</span>
+          <ThemeMenu modeIcons={MODE_ICONS} />
+        </div>
+      </header>
+    </Page>
   ),
 };

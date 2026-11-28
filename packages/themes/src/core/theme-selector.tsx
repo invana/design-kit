@@ -115,12 +115,18 @@ function CheckMark({ className }: { className?: string }) {
 }
 
 /**
- * A live colour preview of a theme. Carries the theme's own `theme-<id>-<mode>`
- * class so `bg-primary` / `bg-background` / … resolve to that theme's real
- * tokens — accurate, never hardcoded, and correct even when rendered in the
- * dropdown's body-level portal.
+ * A live colour preview of a theme — four dots (primary, foreground, muted,
+ * border) on the theme's own background. Carries the theme's own
+ * `theme-<id>-<mode>` class so `bg-primary` / `bg-background` / … resolve to
+ * that theme's real tokens — accurate, never hardcoded, and correct even when
+ * rendered in a body-level portal. Use it to build your own theme picker.
+ *
+ * @example
+ * ```tsx
+ * <ThemeSwatches themeId="ocean" isDark={isDark} />
+ * ```
  */
-function ThemeSwatches({
+export function ThemeSwatches({
   themeId,
   isDark,
   className,
@@ -346,6 +352,8 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
           onValueChange={(v: string) => v && changeMode(v as ThemeMode)}
           variant="outline"
           size="sm"
+          // Start-aligned like the theme and accent fields (the group centres by default).
+          className="justify-start"
         >
           {MODES.map(({ value, label }) => {
             const Icon = modeIcons?.[value];
