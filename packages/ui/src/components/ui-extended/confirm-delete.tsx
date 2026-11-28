@@ -103,11 +103,40 @@ export const ConfirmDelete: React.FC<ConfirmDeleteProps> = ({
 );
 ConfirmDelete.displayName = "ConfirmDelete";
 
+export interface ConfirmDeleteInlineProps
+  extends Omit<ConfirmDeleteProps, "open" | "onOpenChange"> {
+  /** Cancel: the caller puts back what the confirmation replaced. */
+  onCancel: () => void;
+  className?: string;
+}
+
+/**
+ * The same confirmation, drawn in place instead of as a dialog: for a delete
+ * that lives inside another dialog, which never opens a dialog over itself.
+ * The caller swaps it in where the Delete button was and swaps it back on
+ * Cancel; it is a labelled region, not an `alertdialog`.
+ */
+export const ConfirmDeleteInline: React.FC<ConfirmDeleteInlineProps> = ({
+  onCancel,
+  className,
+  ...rest
+}) => (
+  <section
+    aria-label={typeof rest.title === "string" ? rest.title : undefined}
+    className={cn("flex flex-col rounded-md border border-destructive", className)}
+  >
+    <Body inline onOpenChange={(open) => !open && onCancel()} {...rest} />
+  </section>
+);
+ConfirmDeleteInline.displayName = "ConfirmDeleteInline";
+
 /**
  * The dialog's inside. It lives in the content, which unmounts when the dialog
- * closes, so the name typed last time is gone the next time it opens.
+ * closes, so the name typed last time is gone the next time it opens. `inline`
+ * draws its title and description as plain elements, outside any dialog.
  */
-const Body: React.FC<Omit<ConfirmDeleteProps, "open">> = ({
+const Body: React.FC<Omit<ConfirmDeleteProps, "open"> & { inline?: boolean }> = ({
+  inline,
   onOpenChange,
   title,
   description,
@@ -123,6 +152,8 @@ const Body: React.FC<Omit<ConfirmDeleteProps, "open">> = ({
   onConfirm,
 }) => {
   const [typed, setTyped] = React.useState("");
+  const Title = inline ? "h2" : AlertDialogTitle;
+  const Description = inline ? "p" : AlertDialogDescription;
 
   const blocked = (blockedBy?.length ?? 0) > 0;
   const nameOk = !confirmName || typed === confirmName;
@@ -146,11 +177,9 @@ const Body: React.FC<Omit<ConfirmDeleteProps, "open">> = ({
           className="mt-0.5 size-4 shrink-0 text-destructive"
         />
         <div className="flex min-w-0 flex-col gap-1">
-          <AlertDialogTitle className="text-base">{title}</AlertDialogTitle>
+          <Title className="m-0 text-base font-semibold">{title}</Title>
           {description && (
-            <AlertDialogDescription className={MUTED}>
-              {description}
-            </AlertDialogDescription>
+            <Description className={cn("m-0", MUTED)}>{description}</Description>
           )}
         </div>
       </AlertDialogHeader>

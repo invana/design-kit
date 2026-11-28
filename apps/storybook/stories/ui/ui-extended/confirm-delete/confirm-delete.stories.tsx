@@ -1,7 +1,7 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
-import { Button, ConfirmDelete as Component, type ConfirmDeleteProps } from '@invana/ui';
+import { Button, ConfirmDelete as Component, ConfirmDeleteInline, type ConfirmDeleteProps } from '@invana/ui';
 
 import VARIANTS_JSON from '../../../../fixtures/ui-extended/confirm-delete.json';
 import { snippets, sourceFor, variantArg } from '../../../_story/source';
@@ -120,6 +120,54 @@ export const ConfirmDelete: Story = {
       await expect(within(dialog).getAllByRole('link', { name: 'Remove AirRoutes from it' })).toHaveLength(2);
       await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
       await waitFor(() => expect(page.queryByRole('alertdialog')).toBeNull());
+    });
+  },
+};
+
+/** The confirmation that replaced it, or the Delete button that opens it, as a settings panel holds it. */
+function InPlace({ args }: { args: Args }) {
+  const [confirming, setConfirming] = React.useState(false);
+  return (
+    <div className="flex max-w-xl flex-col gap-3 rounded-md border p-4">
+      <span className="font-semibold">Advanced</span>
+      {confirming ? (
+        <ConfirmDeleteInline
+          title="Delete connection airways-db?"
+          description="Invana forgets this connection and its secrets. The source itself is not touched."
+          blockedBy={[{ key: 'graph:airways', name: 'airways', kind: 'Graph', fix: 'Open the Graph', onSelect: fn() }]}
+          goesWith={[{ kind: 'Tools', count: 4, names: 'read_records · run_query_plan · +2' }]}
+          confirmName="airways-db"
+          onCancel={() => setConfirming(false)}
+          onConfirm={args.onConfirm}
+        />
+      ) : (
+        <Button variant="destructive" size="sm" className="self-start" onClick={() => setConfirming(true)}>
+          Delete connection
+        </Button>
+      )}
+    </div>
+  );
+}
+
+/**
+ * `ConfirmDeleteInline`: the same confirmation drawn in place, for a delete inside another dialog
+ * (a connection's Settings), which never opens a dialog over itself. It swaps in where the Delete
+ * button was; Cancel swaps the button back.
+ */
+export const Inline: Story = {
+  render: (args) => <InPlace args={args} />,
+  play: async ({ canvasElement, step }) => {
+    const canvas = within(canvasElement);
+    await step('Blocked in place: Delete is off and the Graph is listed', async () => {
+      await userEvent.click(canvas.getByRole('button', { name: 'Delete connection' }));
+      const region = canvas.getByRole('region', { name: 'Delete connection airways-db?' });
+      await expect(within(region).getByRole('button', { name: 'Delete' })).toBeDisabled();
+      await expect(within(region).getByRole('button', { name: 'Open the Graph' })).toBeInTheDocument();
+      await expect(canvas.queryByRole('alertdialog')).toBeNull();
+    });
+    await step('Cancel puts the button back', async () => {
+      await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }));
+      await expect(canvas.getByRole('button', { name: 'Delete connection' })).toBeInTheDocument();
     });
   },
 };
