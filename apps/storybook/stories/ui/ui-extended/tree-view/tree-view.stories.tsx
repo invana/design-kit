@@ -1,8 +1,8 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
-import { SectionHeader, TreeView, TypographyMuted, type ExpandedKeys, type TreeItem } from '@invana/ui';
-import { ArrowRight, Circle, File, Folder } from 'lucide-react';
+import { Button, SectionHeader, TreeView, TypographyMuted, type ExpandedKeys, type TreeItem } from '@invana/ui';
+import { ArrowRight, Circle, File, Folder, Plus } from 'lucide-react';
 
 import VARIANTS from '../../../../fixtures/ui-extended/tree-view.json';
 import { jsx, snippets, sourceFor, variantArg } from '../../../_story/source';
@@ -24,6 +24,7 @@ interface ItemJson extends Omit<TreeItem, 'icon' | 'children' | 'onClick'> {
 interface Args {
   variant: string;
   onClick: (id: string | number, label: string) => void;
+  onNew: () => void;
 }
 
 const meta = {
@@ -59,7 +60,7 @@ const meta = {
       },
     },
   },
-  args: { variant: 'All', onClick: fn() },
+  args: { variant: 'All', onClick: fn(), onNew: fn() },
   argTypes: { variant: variantArg(VARIANTS) },
 } satisfies Meta<Args>;
 
@@ -170,7 +171,7 @@ const MODEL_TREE: TreeItem[] = [
 ];
 
 /** The tree column: the open row and the open branches are the caller's. */
-function ColumnDemo({ onClick }: { onClick: Args['onClick'] }) {
+function ColumnDemo({ onClick, onNew }: { onClick: Args['onClick']; onNew: () => void }) {
   const [active, setActive] = React.useState<string | number>('airport');
   const [open, setOpen] = React.useState<ExpandedKeys>({ AirRoutes: true, nodes: true });
   const wire = (items: TreeItem[]): TreeItem[] =>
@@ -190,6 +191,11 @@ function ColumnDemo({ onClick }: { onClick: Args['onClick'] }) {
         items={wire(MODEL_TREE)}
         searchable
         searchPlaceholder="Filter models and types"
+        searchActions={
+          <Button variant="ghost" size="icon-sm" aria-label="New model" title="New model" onClick={onNew}>
+            <Plus />
+          </Button>
+        }
         groupMeta={{ 'airways · Neo4j': '2 models' }}
         activeId={active}
         expanded={open}
@@ -203,11 +209,12 @@ function ColumnDemo({ onClick }: { onClick: Args['onClick'] }) {
  * `variant="column"` fills a left-side column: flat, full height, rows indented 14px a level.
  * `activeId` lights the open row; `expanded` with `onExpandedChange` holds which branches are
  * open — by id, the same shape as a `DataTable`'s or a `Gantt`'s. A typed filter shows every branch open, so no match hides in a shut one. An item's `metaTone` colours its meta (amber *staged*, red *end gone*), `title` is its
- * tooltip and `href` draws it as a link. `groupMeta` puts a fact on a group's header, and
- * `searchPlaceholder` names the filter.
+ * tooltip and `href` draws it as a link. `groupMeta` puts a fact on a group's header,
+ * `searchPlaceholder` names the filter, and `searchActions` puts the view's own actions on the
+ * filter's row — here **+** New model.
  */
 export const Column: Story = {
-  render: ({ onClick }) => <ColumnDemo onClick={onClick} />,
+  render: ({ onClick, onNew }) => <ColumnDemo onClick={onClick} onNew={onNew} />,
   play: async ({ canvasElement, args, step }) => {
     const canvas = within(canvasElement);
     await step('The open row is lit, and the filter is named', async () => {
@@ -226,6 +233,10 @@ export const Column: Story = {
       await expect(canvas.getByText('end gone')).toBeInTheDocument();
       await userEvent.clear(filter);
       await expect(canvas.queryByText('end gone')).toBeNull();
+    });
+    await step("The view's action sits on the filter's row", async () => {
+      await userEvent.click(canvas.getByRole('button', { name: 'New model' }));
+      await expect(args.onNew).toHaveBeenCalled();
     });
     await step('Opening a branch goes through onExpandedChange', async () => {
       await expect(canvas.queryByText('end gone')).toBeNull();

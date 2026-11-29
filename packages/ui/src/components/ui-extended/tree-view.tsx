@@ -41,6 +41,11 @@ export interface TreeViewProps {
   /** The search box's placeholder and accessible name — "Filter models and types". */
   searchPlaceholder?: string
   /**
+   * Drawn on the filter's row, at its right: the view's own actions, such as
+   * an icon button "New model" (+) and a ⋯ menu. Each needs an accessible name.
+   */
+  searchActions?: React.ReactNode
+  /**
    * `card` (the default) is a bordered box with guide lines. `column` fills a
    * left-side column: full height, flat, the filter on top, rows indented
    * 14px a level with no guides.
@@ -117,7 +122,7 @@ export const TreeView: React.FC<TreeViewProps> = ({
   }
   const column = variant === "column"
   const groupMeta = props.groupMeta ?? {}
-  const search = searchable ? (
+  const input = searchable ? (
     <SearchInput
       value={searchQuery}
       onChange={setSearchQuery}
@@ -126,6 +131,12 @@ export const TreeView: React.FC<TreeViewProps> = ({
       aria-label={props.searchPlaceholder}
     />
   ) : null
+  const search = props.searchActions ? (
+    <div className="flex items-center gap-1">
+      {input && <div className="min-w-0 flex-1">{input}</div>}
+      <div className={cn("flex shrink-0 items-center gap-1", !input && "ml-auto")}>{props.searchActions}</div>
+    </div>
+  ) : input
 
   return (
     <Ctx.Provider value={ctx}>
