@@ -1,0 +1,129 @@
+[
+  {
+    "caption": "Opened · Jump back in, Suggested, Pinned, Recent",
+    "trigger": "Open search",
+    "query": "",
+    "filter": "all",
+    "filters": [
+      { "value": "all", "label": "All" },
+      { "value": "model", "label": "Models", "prefix": "m:" },
+      { "value": "type", "label": "Types", "prefix": "t:" },
+      { "value": "board", "label": "Boards", "prefix": "b:" },
+      { "value": "graph", "label": "Graphs", "prefix": "g:" },
+      { "value": "view", "label": "Views", "prefix": "v:" },
+      { "value": "load", "label": "Loads", "prefix": "l:" },
+      { "value": "settings", "label": "Settings", "prefix": "s:" }
+    ],
+    "cards": [
+      { "value": "board:hub-routes", "icon": "LayoutGrid", "title": "Hub routes", "detail": "Board · airways", "meta": "4 min ago", "shortcut": "⌘1" },
+      { "value": "model:air-travel", "icon": "Layers", "title": "Air travel", "detail": "Model · draft open", "meta": "18 min ago", "shortcut": "⌘2" },
+      { "value": "view:performance", "icon": "SlidersHorizontal", "title": "Performance", "detail": "airways › Health", "meta": "22 min ago", "shortcut": "⌘3" },
+      { "value": "type:airport", "icon": "Circle", "color": "var(--color-data-1)", "title": "Airport", "detail": "Node type · airways", "meta": "1 h ago", "shortcut": "⌘4" }
+    ],
+    "groups": [
+      {
+        "heading": "Suggested for airways",
+        "items": [
+          { "value": "draft:air-travel", "icon": "Send", "title": "Publish 3 changes", "detail": "Air travel · draft" },
+          { "value": "load:failed", "icon": "Flag", "title": "routes-2026-12.csv failed", "detail": "Load · airways", "meta": "2h" }
+        ]
+      },
+      {
+        "heading": "Pinned",
+        "items": [{ "value": "board:ledger-flows", "icon": "LayoutGrid", "title": "Ledger flows", "detail": "Board · finance" }]
+      },
+      {
+        "heading": "Recent",
+        "items": [
+          { "value": "load:routes", "icon": "Download", "title": "routes-2026-11.csv", "detail": "Load · airways · settled", "meta": "3h" },
+          { "value": "view:guardrails", "icon": "Lock", "title": "Guardrails", "detail": "airways › Govern", "meta": "5h" },
+          { "value": "graph:finance", "icon": "Database", "title": "finance", "detail": "Graph · memgraph", "meta": "Yesterday" },
+          { "value": "settings:connections", "icon": "Settings", "title": "Connections", "detail": "Settings", "meta": "Mon" }
+        ]
+      }
+    ],
+    "preview": { "icon": "LayoutGrid", "title": "Hub routes", "detail": "Board · airways › Explore · World default", "facts": [["Panels", "4"], ["You opened it", "4 min ago"]] },
+    "hints": [
+      { "keys": ["↑", "↓"], "label": "Move" },
+      { "keys": ["↵"], "label": "Back to Hub routes" },
+      { "keys": ["⌘1", "⌘4"], "label": "Jump" },
+      { "keys": ["b:"], "label": "Boards only" },
+      { "keys": ["⌘D"], "label": "Pin" }
+    ]
+  },
+  {
+    "caption": "Typed · a Top hit, groups, counts",
+    "trigger": "Search for air",
+    "query": "air",
+    "filter": "all",
+    "filters": [
+      { "value": "all", "label": "All", "count": 8 },
+      { "value": "model", "label": "Models", "count": 1 },
+      { "value": "type", "label": "Types", "count": 2 },
+      { "value": "property", "label": "Properties", "count": 1 },
+      { "value": "board", "label": "Boards", "count": 1 },
+      { "value": "graph", "label": "Graphs", "count": 1 },
+      { "value": "load", "label": "Loads", "count": 0 }
+    ],
+    "cards": [],
+    "groups": [
+      {
+        "heading": "Top hit",
+        "items": [{ "value": "type:airport", "icon": "Circle", "color": "var(--color-data-1)", "title": "Airport", "detail": "Node type · airways › Air travel", "top": true }]
+      },
+      {
+        "heading": "Model",
+        "items": [
+          { "value": "type:airline", "icon": "Circle", "color": "var(--color-data-7)", "title": "Airline", "detail": "Node type · Air travel" },
+          { "value": "model:air-travel", "icon": "Layers", "title": "Air travel", "detail": "Model · v7 · draft open" },
+          { "value": "property:route.aircraft", "icon": "List", "title": "Route.aircraft", "detail": "Property · string" }
+        ]
+      },
+      {
+        "heading": "Explore",
+        "items": [{ "value": "board:busiest", "icon": "LayoutGrid", "title": "Busiest airports", "detail": "Board · World default", "meta": "2d" }]
+      },
+      {
+        "heading": "Graphs",
+        "items": [{ "value": "graph:airways", "icon": "Database", "title": "airways", "detail": "Graph · neo4j" }]
+      }
+    ],
+    "preview": { "icon": "Circle", "color": "var(--color-data-1)", "title": "Airport", "detail": "Node type · airways › Air travel · v7", "facts": [["Key", "iata"], ["You opened it", "1 h ago"]] },
+    "hints": [
+      { "keys": ["↵"], "label": "Open" },
+      { "keys": ["⌘↵"], "label": "New tab" }
+    ],
+    "aside": "8 results"
+  },
+  {
+    "caption": "One kind · Boards, recent first",
+    "trigger": "Boards only",
+    "query": "",
+    "filter": "board",
+    "chip": { "label": "Boards", "icon": "LayoutGrid" },
+    "filters": [
+      { "value": "all", "label": "All" },
+      { "value": "model", "label": "Models", "prefix": "m:" },
+      { "value": "type", "label": "Types", "prefix": "t:" },
+      { "value": "board", "label": "Boards", "prefix": "b:" },
+      { "value": "graph", "label": "Graphs", "prefix": "g:" }
+    ],
+    "cards": [],
+    "groups": [
+      {
+        "heading": "Your boards · most recent first",
+        "items": [
+          { "value": "board:hub-routes", "icon": "LayoutGrid", "title": "Hub routes", "detail": "airways · World default", "meta": "4m" },
+          { "value": "board:ledger-flows", "icon": "LayoutGrid", "title": "Ledger flows", "detail": "finance · pinned", "meta": "Yesterday" },
+          { "value": "board:busiest", "icon": "LayoutGrid", "title": "Busiest airports", "detail": "airways · World default", "meta": "2d" },
+          { "value": "board:delays", "icon": "LayoutGrid", "title": "Delays by hour", "detail": "airways · World ops", "meta": "4d" }
+        ]
+      }
+    ],
+    "preview": { "icon": "LayoutGrid", "title": "Hub routes", "detail": "Board · airways › Explore", "facts": [["Panels", "4"]] },
+    "hints": [
+      { "keys": ["⌫"], "label": "Remove the filter" },
+      { "keys": ["↵"], "label": "Open" }
+    ]
+  }
+]
