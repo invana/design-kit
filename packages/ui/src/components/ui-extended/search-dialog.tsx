@@ -229,7 +229,7 @@ export function SearchFilters({ items, value, onValueChange }: SearchFiltersProp
 export interface SearchListProps {
   /** Above the groups, the full width: the cards to jump back in. */
   header?: React.ReactNode
-  /** Beside the groups: the highlighted item's preview. Hidden on a narrow screen. */
+  /** Beside the groups, the list's full height: the highlighted item's preview, kept in view as the list scrolls. Hidden on a narrow screen. */
   preview?: React.ReactNode
   /** Shown when there are no groups to show. */
   empty?: React.ReactNode
@@ -245,8 +245,8 @@ export function SearchList({ header, preview, empty, children }: SearchListProps
       <div className="flex min-h-[260px]">
         <div className="min-w-0 flex-1 pb-2">{children}</div>
         {preview ? (
-          <aside className="sticky top-0 hidden w-[300px] shrink-0 self-start border-l border-border bg-card p-4 md:block">
-            {preview}
+          <aside className="hidden w-[300px] shrink-0 self-stretch border-l border-border bg-card md:block">
+            <div className="sticky top-0 p-4">{preview}</div>
           </aside>
         ) : null}
       </div>
