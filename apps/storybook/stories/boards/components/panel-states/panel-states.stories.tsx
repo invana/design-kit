@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, within } from 'storybook/test';
+import { Info } from 'lucide-react';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import { Board, type BoardSpec } from '@invana/boards';
 
 /**
  * What a panel says about itself, beside its data:
  *
  * - `footer` — one muted line under it: when its data was read, where, how long.
+ * - `footerActions` — what that line opens, at its right: `Read from`, where the data came from.
  * - `mark` — `added` or `changed`: a follow-up just put it there or rewrote it. A chip in the
  *   header and an accent edge, until the host clears it.
  * - `reading` — its data is on its way: skeleton lines, and no renderer mounted yet. In a `fill`
@@ -21,6 +23,7 @@ const SPEC: BoardSpec = {
           kind: 'text',
           title: 'What it shows',
           footer: '10:42 · EU · H1 2026 · 41 ms',
+          footerActions: [{ id: 'read-from', label: 'Read from', icon: 'info' }],
           options: { text: 'Istanbul has the most routes out of any airport in this World.' },
         },
         {
@@ -62,15 +65,20 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const onAction = fn();
+
 export const PanelStates: Story = {
   render: () => (
     <div className="h-dvh w-dvw">
-      <Board spec={SPEC} />
+      <Board spec={SPEC} icons={{ info: Info }} onAction={onAction} />
     </div>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText('10:42 · EU · H1 2026 · 41 ms')).toBeInTheDocument();
+    // A footer action dispatches with the panel it sits under.
+    await userEvent.click(canvas.getByRole('button', { name: 'Read from' }));
+    await expect(onAction).toHaveBeenCalledWith('read-from', { panelId: 'read' });
     await expect(canvas.getByText('Added')).toBeInTheDocument();
     await expect(canvas.getByText('Changed')).toBeInTheDocument();
     // A reading panel mounts no renderer: its text never appears, its skeleton does.

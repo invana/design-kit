@@ -2,6 +2,7 @@ import * as React from "react"
 import { useStreamedSpec } from "@invana/blocks"
 import {
   AbsenceNote,
+  Button,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -142,7 +143,31 @@ function Panel({
           asideOf()
         )
       }
-      footer={panel.footer}
+      footer={
+        panel.footer != null && panel.footerActions?.length ? (
+          <span className="flex min-w-0 flex-1 items-center gap-2">
+            <span className="min-w-0 flex-1 truncate">{panel.footer}</span>
+            {panel.footerActions.map((action) => {
+              const Icon = action.icon ? icons[action.icon] : undefined
+              return (
+                <Button
+                  key={action.id}
+                  variant={action.variant ?? "ghost"}
+                  size="xs"
+                  disabled={action.disabled}
+                  className="-mr-1.5 text-xs"
+                  onClick={() => onAction(action.id, { panelId: panel.id })}
+                >
+                  {Icon ? <Icon /> : null}
+                  {action.label ?? action.id}
+                </Button>
+              )
+            })}
+          </span>
+        ) : (
+          panel.footer
+        )
+      }
       flush={(panel.flush && !panel.reading) || panel.absent != null}
       fill={fill}
       // In a fill row the box stretches to the row, its body growing into it: a

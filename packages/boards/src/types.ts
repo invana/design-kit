@@ -349,6 +349,13 @@ export interface PanelBase {
    */
   footer?: string
   /**
+   * Controls at the right of the footer line — what the line itself opens, such
+   * as `Read from`: where the data came from. Drawn at the footer's height,
+   * an icon and a label each. Dispatched with `{ panelId }`. Ignored without a
+   * `footer`.
+   */
+  footerActions?: ActionSpec[]
+  /**
    * The panel just arrived or just changed — a follow-up added it, or rewrote
    * it. Drawn as a chip in the header and an accent edge. The host clears it
    * once it is no longer news.
