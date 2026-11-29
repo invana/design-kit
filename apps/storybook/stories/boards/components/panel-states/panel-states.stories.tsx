@@ -8,6 +8,7 @@ import { Board, type BoardSpec } from '@invana/boards';
  *
  * - `footer` — one muted line under it: when its data was read, where, how long.
  * - `footerActions` — what that line opens, at its right: `Read from`, where the data came from.
+ * - `footerWarning` — a warning about what it read, in the warning tone: `reads Tmp_Route, deprecated`.
  * - `mark` — `added` or `changed`: a follow-up just put it there or rewrote it. A chip in the
  *   header and an accent edge, until the host clears it.
  * - `reading` — its data is on its way: skeleton lines, and no renderer mounted yet. In a `fill`
@@ -41,6 +42,15 @@ const SPEC: BoardSpec = {
           mark: 'changed',
           footer: '10:44 · EU · H1 2026 · 12 ms',
           options: { text: 'A follow-up changed this panel.' },
+        },
+        {
+          id: 'deprecated',
+          kind: 'text',
+          title: 'Routes through Tmp_Route',
+          footer: '10:52 · EU · H1 2026 · 8.9 ms',
+          footerWarning: 'reads Tmp_Route, deprecated',
+          footerActions: [{ id: 'read-from', label: 'Read from', icon: 'info' }],
+          options: { text: '412 routes.' },
         },
       ],
     },
@@ -77,8 +87,10 @@ export const PanelStates: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByText('10:42 · EU · H1 2026 · 41 ms')).toBeInTheDocument();
     // A footer action dispatches with the panel it sits under.
-    await userEvent.click(canvas.getByRole('button', { name: 'Read from' }));
+    await userEvent.click(canvas.getAllByRole('button', { name: 'Read from' })[0]);
     await expect(onAction).toHaveBeenCalledWith('read-from', { panelId: 'read' });
+    // A footer warning says what was read, beside the line, and stops nothing.
+    await expect(canvas.getByRole('status')).toHaveTextContent('reads Tmp_Route, deprecated');
     await expect(canvas.getByText('Added')).toBeInTheDocument();
     await expect(canvas.getByText('Changed')).toBeInTheDocument();
     // A reading panel mounts no renderer: its text never appears, its skeleton does.

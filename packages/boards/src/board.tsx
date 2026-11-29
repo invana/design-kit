@@ -14,7 +14,7 @@ import {
   TabbedPanel,
   cn,
 } from "@invana/ui"
-import { Check, ChevronDown, Lock } from "lucide-react"
+import { Check, ChevronDown, Lock, TriangleAlert } from "lucide-react"
 
 import { SpecActions, SpecChip, SpecChips } from "./chips"
 import { RecordDescription } from "./parts/record-description"
@@ -144,10 +144,16 @@ function Panel({
         )
       }
       footer={
-        panel.footer != null && panel.footerActions?.length ? (
+        panel.footer != null && (panel.footerActions?.length || panel.footerWarning) ? (
           <span className="flex min-w-0 flex-1 items-center gap-2">
             <span className="min-w-0 flex-1 truncate">{panel.footer}</span>
-            {panel.footerActions.map((action) => {
+            {panel.footerWarning ? (
+              <span role="status" className="flex shrink-0 items-center gap-1 text-warning">
+                <TriangleAlert aria-hidden className="size-3" />
+                {panel.footerWarning}
+              </span>
+            ) : null}
+            {(panel.footerActions ?? []).map((action) => {
               const Icon = action.icon ? icons[action.icon] : undefined
               return (
                 <Button

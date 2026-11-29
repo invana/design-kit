@@ -356,6 +356,13 @@ export interface PanelBase {
    */
   footerActions?: ActionSpec[]
   /**
+   * A warning about what the panel read, in the footer line after `footer` and
+   * before `footerActions`, in the warning tone with an alert icon — `reads
+   * Tmp_Route, deprecated`. It warns; it never stops the panel. Ignored without
+   * a `footer`.
+   */
+  footerWarning?: string
+  /**
    * The panel just arrived or just changed — a follow-up added it, or rewrote
    * it. Drawn as a chip in the header and an accent edge. The host clears it
    * once it is no longer news.
