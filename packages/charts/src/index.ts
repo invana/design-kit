@@ -9,6 +9,7 @@ export * from './sparkline';
 export * from './inline-meter';
 export * from './segmented-bar';
 export * from './heat-lane';
+export * from './activity-calendar';
 
 // Provisional, moved as-is from @invana/ui.
 export * from './bar-chart-h';
