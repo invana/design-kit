@@ -246,3 +246,22 @@ export const Column: Story = {
     });
   },
 };
+
+/**
+ * `activeId` as a list lights every row in it: History with an action and a model picked as
+ * filters lights both. No row is marked current, since none is the one page open.
+ */
+export const ManyLit: Story = {
+  name: 'Many lit',
+  render: () => (
+    <div style={{ width: 280, height: 420 }} className="border-r">
+      <TreeView variant="column" items={MODEL_TREE} activeId={['airport', 'country']} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole('link', { name: /airport/ })).toHaveClass('bg-accent');
+    await expect(canvas.getByRole('link', { name: /country/ })).toHaveClass('bg-accent');
+    await expect(canvasElement.querySelector('[aria-current]')).toBeNull();
+  },
+};

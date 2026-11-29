@@ -67,7 +67,7 @@ export const HeatLane = React.forwardRef<HTMLDivElement, HeatLaneProps>(
           const label = `${cellLabel ? cellLabel(i) : i}${mark ? ` · ${mark}` : v == null ? " · not touched" : ""}`
           const cls = cn(
             "block h-full min-w-0 rounded-[1px]",
-            mark ? MARK[mark] : v == null ? "border border-border" : v === 0 ? "bg-muted" : fill,
+            mark ? MARK[mark] : v == null ? "border border-border" : v === 0 ? "bg-border" : fill,
             pinned === i && "ring-1 ring-foreground ring-offset-1 ring-offset-background",
           )
           const opacity = mark || v == null || v === 0 ? undefined : Math.max(0.18, Math.min(1, v))

@@ -51,8 +51,11 @@ export interface TreeViewProps {
    * 14px a level with no guides.
    */
   variant?: "card" | "column"
-  /** The open item's id: its row is lit and carries `aria-current`. */
-  activeId?: string | number
+  /**
+   * The open item's id: its row is lit and carries `aria-current`. A list lights
+   * every row in it, as filters picked in two groups do, and marks none current.
+   */
+  activeId?: string | number | ReadonlyArray<string | number>
   /**
    * Which items are open, by id — `true` for every one; the same shape as a
    * `DataTable`'s or a `Gantt`'s `expanded`. Passing it makes expansion
@@ -72,7 +75,7 @@ export interface TreeViewProps {
 
 interface TreeContext {
   variant: "card" | "column"
-  activeId?: string | number
+  activeId?: string | number | ReadonlyArray<string | number>
   /** A filter is typed: every branch shows open, so no match hides in a shut one. */
   filtering: boolean
   /** Whether an item is open, when the tree holds expansion; undefined when each item keeps its own. */
@@ -209,7 +212,10 @@ export const TreeItem: React.FC<{ item: TreeItem; depth?: number }> = ({ item, d
   const isExpanded = ctx.filtering || (ctx.isOpen ? ctx.isOpen(String(item.id)) : ownExpanded)
   const hasChildren = Boolean(item.children && item.children.length > 0)
   const column = ctx.variant === "column"
-  const active = ctx.activeId !== undefined && ctx.activeId === item.id
+  const many = Array.isArray(ctx.activeId)
+  const active = many
+    ? (ctx.activeId as ReadonlyArray<string | number>).includes(item.id)
+    : ctx.activeId !== undefined && ctx.activeId === item.id
 
   const onClick = (event: React.MouseEvent) => {
     if (hasChildren) {
@@ -251,7 +257,7 @@ export const TreeItem: React.FC<{ item: TreeItem; depth?: number }> = ({ item, d
     ),
     // Column rows indent by depth instead of nesting under guide lines.
     style: column ? { paddingLeft: 12 + 14 * depth } : undefined,
-    "aria-current": active ? ("page" as const) : undefined,
+    "aria-current": active && !many ? ("page" as const) : undefined,
     "aria-expanded": hasChildren ? isExpanded : undefined,
   }
 
