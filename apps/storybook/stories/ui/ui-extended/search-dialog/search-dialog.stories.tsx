@@ -134,7 +134,7 @@ function Live({ v, args, log }: { v: SearchVariant; args: Args; log: Log }) {
         <SearchList
           header={
             <SearchCards
-              aside="⌘1–⌘4"
+              aside="1–4"
               items={v.cards.map((c) => ({ ...c, icon: ICONS[c.icon] }))}
               onSelect={select}
             />

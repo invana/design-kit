@@ -15,10 +15,10 @@
       { "value": "settings", "label": "Settings", "prefix": "s:" }
     ],
     "cards": [
-      { "value": "board:hub-routes", "icon": "LayoutGrid", "title": "Hub routes", "detail": "Board · airways", "meta": "4 min ago", "shortcut": "⌘1" },
-      { "value": "model:air-travel", "icon": "Layers", "title": "Air travel", "detail": "Model · draft open", "meta": "18 min ago", "shortcut": "⌘2" },
-      { "value": "view:performance", "icon": "SlidersHorizontal", "title": "Performance", "detail": "airways › Health", "meta": "22 min ago", "shortcut": "⌘3" },
-      { "value": "type:airport", "icon": "Circle", "color": "var(--color-data-1)", "title": "Airport", "detail": "Node type · airways", "meta": "1 h ago", "shortcut": "⌘4" }
+      { "value": "board:hub-routes", "icon": "LayoutGrid", "title": "Hub routes", "detail": "Board · airways", "meta": "4 min ago", "shortcut": "1" },
+      { "value": "model:air-travel", "icon": "Layers", "title": "Air travel", "detail": "Model · draft open", "meta": "18 min ago", "shortcut": "2" },
+      { "value": "view:performance", "icon": "SlidersHorizontal", "title": "Performance", "detail": "airways › Health", "meta": "22 min ago", "shortcut": "3" },
+      { "value": "type:airport", "icon": "Circle", "color": "var(--color-data-1)", "title": "Airport", "detail": "Node type · airways", "meta": "1 h ago", "shortcut": "4" }
     ],
     "groups": [
       {
@@ -46,7 +46,7 @@
     "hints": [
       { "keys": ["↑", "↓"], "label": "Move" },
       { "keys": ["↵"], "label": "Back to Hub routes" },
-      { "keys": ["⌘1", "⌘4"], "label": "Jump" },
+      { "keys": ["1", "4"], "label": "Jump" },
       { "keys": ["b:"], "label": "Boards only" },
       { "keys": ["⌘D"], "label": "Pin" }
     ]

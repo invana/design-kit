@@ -265,13 +265,13 @@ export interface SearchCard {
   detail?: string
   /** When: `4 min ago`. */
   meta?: string
-  /** Its key: `⌘1`. */
+  /** Its key: `1`. */
   shortcut?: string
 }
 
 export interface SearchCardsProps {
   heading?: React.ReactNode
-  /** On the heading's right: `⌘1–⌘4`. */
+  /** On the heading's right: `1–4`. */
   aside?: React.ReactNode
   items: SearchCard[]
   onSelect: (value: string) => void
