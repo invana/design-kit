@@ -11,17 +11,20 @@ import type { ActionContext, BoardPagesProps, ExtraPanels } from "./types"
  *
  * Uncontrolled unless the spec names `selectAction`, as a board's own tabs
  * are: then the pick is reported and `active` is the host's to change.
+ * `active: null` shows no page: the tabs stay, and `empty` fills the body.
  */
 export function BoardPages<X extends ExtraPanels = Record<never, never>>({
   spec,
   onAction,
   registry,
   icons = {},
+  empty,
   className,
 }: BoardPagesProps<X>) {
   const first = spec.pages[0]?.id ?? ""
-  const [ownActive, setOwnActive] = React.useState(spec.active ?? first)
-  const active = spec.selectAction ? (spec.active ?? first) : ownActive
+  const named = spec.active === null ? "" : (spec.active ?? first)
+  const [ownActive, setOwnActive] = React.useState(named)
+  const active = spec.selectAction ? named : ownActive
   const emit = React.useCallback(
     (id: string, ctx?: ActionContext) => onAction?.(id, ctx),
     [onAction],
@@ -61,6 +64,7 @@ export function BoardPages<X extends ExtraPanels = Record<never, never>>({
       }}
       onAdd={spec.addAction ? () => emit(spec.addAction!) : undefined}
       addLabel={spec.addLabel}
+      empty={empty}
       onClose={spec.closeAction ? (id) => emit(spec.closeAction!, { pageId: id }) : undefined}
       className={className}
     />

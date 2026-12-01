@@ -629,8 +629,8 @@ export interface BoardPageSpec<X extends ExtraPanels = Record<never, never>> {
  */
 export interface BoardPagesSpec<X extends ExtraPanels = Record<never, never>> {
   pages: BoardPageSpec<X>[]
-  /** The page shown. Defaults to the first. */
-  active?: string
+  /** The page shown. Defaults to the first; `null` shows none, and the strip's `empty` in its place. */
+  active?: string | null
   /** Dispatched with `{ pageId }` when a tab is picked. */
   selectAction?: string
   /** Dispatched with `{ pageId }` by a closable tab's `×`. */
@@ -651,5 +651,7 @@ export interface BoardPagesProps<X extends ExtraPanels = Record<never, never>> {
   onAction?: (actionId: string, ctx?: ActionContext) => void
   registry?: PanelRegistry
   icons?: Record<string, React.ComponentType<{ className?: string }>>
+  /** What shows under the tabs while `spec.active` is `null`: the host's own empty state. */
+  empty?: React.ReactNode
   className?: string
 }

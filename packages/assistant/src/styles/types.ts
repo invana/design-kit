@@ -60,6 +60,13 @@ export interface ChatSessionCustomAction {
   icon: React.ReactNode
   /** Only on answers in these states. Every settled state when left out. */
   states?: AnswerState[]
+  /**
+   * `hover` draws it only while the answer is hovered or holds keyboard focus —
+   * an act that is offered, not urged, such as forking. Hidden, it takes no
+   * room; first in `actions`, it appears beside the others without moving them.
+   * Always drawn when left out.
+   */
+  reveal?: "hover"
 }
 
 export type ChatSessionAnswerAction = ChatSessionBuiltInAction | ChatSessionCustomAction

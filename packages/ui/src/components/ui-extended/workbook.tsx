@@ -124,6 +124,8 @@ export interface WorkbookProps {
    *  page's state survives tab switches — a canvas's camera and layout, a
    *  board's scroll and fetched data. Set `false` to mount only the active page. */
   keepMounted?: boolean;
+  /** What the body shows while `activeId` names no page: the host's own empty state. */
+  empty?: ReactNode;
   /** Extra classes on the root column. */
   className?: string;
   /** Extra classes on the header (tab strip). */
@@ -222,6 +224,7 @@ export function Workbook({
   overflow = true,
   overflowLabel = 'More pages',
   keepMounted = true,
+  empty,
   className,
   headerClassName,
   bodyClassName,
@@ -390,6 +393,7 @@ export function Workbook({
               {activePage.content}
             </div>
           )}
+      {!activePage && empty ? <div className="absolute inset-0">{empty}</div> : null}
     </div>
   );
 

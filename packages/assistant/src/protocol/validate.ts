@@ -119,6 +119,11 @@ export function validate(spec: ConversationSpec, options: ValidateOptions = {}):
       if (notIso(turn.at)) error(`at "${turn.at}" is not an ISO time.`, id)
       continue
     }
+    if (turn.role === "note") {
+      if (typeof turn.text !== "string" || !turn.text) error("A note has no text.", id)
+      if (turn.action && (!turn.action.id || !turn.action.label)) error("A note's action has no id or label.", id)
+      continue
+    }
     if (turn.role !== "assistant") {
       error(`Unknown role "${(turn as { role?: string }).role}".`, id)
       continue

@@ -8,6 +8,7 @@ import { AnswerActions, SessionHeader } from "../base/chrome"
 import { ComposerBar } from "../base/composer"
 import { useChatSessionContext } from "../base/context"
 import { clockTime, formatDuration } from "../base/format"
+import { NoteLine } from "../base/note"
 import { answerTime, currentStep, exchangesOf, type Exchange, isAnswer, runOutcome, turnDomId } from "../base/model"
 import { RunReportView } from "../base/report"
 import { StepsCard } from "../base/steps"
@@ -112,7 +113,8 @@ export function WebAnswer({ turn, chrome = true }: { turn: AnswerTurn; chrome?: 
   const { inCard, own } = splitBlocks(turn, ctx.registry)
   const blocks = [...inCard, ...own]
   return (
-    <div className="flex min-w-0 flex-col gap-4">
+    // `group/answer`: an action drawn on hover shows while any of the answer is hovered or focused.
+    <div className="group/answer flex min-w-0 flex-col gap-4">
       {turn.trace?.length ? <StepsCard turn={turn} /> : null}
       {blocks.length ? (
         <div className="flex min-w-0 flex-col gap-2.5 leading-5">
@@ -146,6 +148,11 @@ function WebExchange({ exchange }: { exchange: Exchange }) {
   const prompt = exchange.prompt
   return (
     <>
+      {exchange.note ? (
+        <div id={turnDomId(ctx.spec, exchange.note.id)} className="scroll-mt-3">
+          <NoteLine turn={exchange.note} onEvent={ctx.emit} />
+        </div>
+      ) : null}
       {prompt ? (
         <div
           id={turnDomId(ctx.spec, prompt.id)}

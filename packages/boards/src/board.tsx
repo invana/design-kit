@@ -17,6 +17,7 @@ import {
 import { Check, ChevronDown, Lock, TriangleAlert } from "lucide-react"
 
 import { SpecActions, SpecChip, SpecChips } from "./chips"
+import { PanelHeaderContext } from "./panel-header"
 import { RecordDescription } from "./parts/record-description"
 import { StagedBar } from "./parts/staged-bar"
 import { resolveRegistry } from "./registry"
@@ -83,6 +84,7 @@ function Panel({
   fill?: boolean
 }) {
   const Renderer = registry[panel.kind]
+  const [slot, setSlot] = React.useState<HTMLElement | null>(null)
 
   // Absence outranks the renderer: a band nobody recorded says which kind of
   // nothing it is, and never draws an empty one of itself. A panel still
@@ -130,18 +132,20 @@ function Panel({
 
   // Every panel is framed, as an answer card frames every block: the same JSON
   // draws the same in either shell. `title` adds the label bar, nothing more.
+  // The bar's right end also holds a slot: icon actions the renderer puts there
+  // itself (`PanelHeaderActions`), after the spec's own.
+  const hasHeader = panel.title != null
+  const header = React.useMemo(() => ({ hasHeader, slot }), [hasHeader, slot])
   return (
+    <PanelHeaderContext.Provider value={header}>
     <PanelBox
       title={panel.title}
       aside={
-        panel.mark ? (
-          <span className="flex items-center gap-2">
-            <SpecChip chip={{ label: MARK_LABEL[panel.mark], tone: "info" }} />
-            {asideOf()}
-          </span>
-        ) : (
-          asideOf()
-        )
+        <span className="flex items-center gap-2">
+          {panel.mark ? <SpecChip chip={{ label: MARK_LABEL[panel.mark], tone: "info" }} /> : null}
+          {asideOf()}
+          <span ref={setSlot} className="flex items-center gap-0.5 empty:hidden" />
+        </span>
       }
       footer={
         panel.footer != null && (panel.footerActions?.length || panel.footerWarning) ? (
@@ -187,6 +191,7 @@ function Panel({
     >
       {body}
     </PanelBox>
+    </PanelHeaderContext.Provider>
   )
 }
 

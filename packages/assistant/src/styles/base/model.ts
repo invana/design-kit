@@ -3,6 +3,7 @@ import type {
   AnswerTurn,
   AskTurn,
   ConversationSpec,
+  NoteTurn,
   TraceStep,
   Turn,
 } from "../../protocol/types"
@@ -22,6 +23,8 @@ export interface Exchange {
   /** Stable across patches: the prompt's id, or the first reply's. */
   id: string
   prompt?: AnalystTurn
+  /** A line across the thread, standing as its own exchange. */
+  note?: NoteTurn
   replies: AssistantTurn[]
 }
 
@@ -31,6 +34,10 @@ export function exchangesOf(spec: ConversationSpec): Exchange[] {
   for (const turn of spec.turns) {
     if (turn.role === "analyst") {
       out.push({ id: turn.id, prompt: turn, replies: [] })
+      continue
+    }
+    if (turn.role === "note") {
+      out.push({ id: turn.id, note: turn, replies: [] })
       continue
     }
     const last = out[out.length - 1]

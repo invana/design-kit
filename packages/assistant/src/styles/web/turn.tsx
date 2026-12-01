@@ -4,6 +4,7 @@ import { type RegistryOverrides, resolveRegistry } from "../../conversations/reg
 import type { ConversationEvent } from "../../protocol/events"
 import type { Turn } from "../../protocol/types"
 import { AskView } from "../base/ask"
+import { NoteLine } from "../base/note"
 import { ChatSessionContext, type ChatSessionContextValue, DEFAULT_ICONS, useViewState } from "../base/context"
 import { WebAnswer } from "./web-session"
 
@@ -55,6 +56,8 @@ export function ChatSessionTurn({ turn, onEvent, registry, now }: ChatSessionTur
     <ChatSessionContext.Provider value={context}>
       {turn.role === "analyst" ? (
         <div className="w-fit max-w-full rounded-control border border-border bg-card px-3.5 py-2.5 whitespace-pre-wrap">{turn.text}</div>
+      ) : turn.role === "note" ? (
+        <NoteLine turn={turn} onEvent={emit} />
       ) : turn.kind === "ask" ? (
         <AskView turn={turn} registry={resolved} onEvent={emit} now={context.now} />
       ) : (
