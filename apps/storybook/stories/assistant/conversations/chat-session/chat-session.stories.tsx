@@ -217,7 +217,13 @@ export const Forked: Story = {
   args: { onEvent: fn() },
   render: (args) => (
     <div className="border border-border" style={{ width: 640, height: 640 }}>
-      <ChatSessionView spec={forked as ConversationSpec} icons={CHAT_ICONS} onEvent={args.onEvent} />
+      <ChatSessionView
+        spec={forked as ConversationSpec}
+        icons={CHAT_ICONS}
+        // Offered, not urged: Fork from here shows while an answer is hovered or focused.
+        actions={['copy', { id: 'fork-here', label: 'Fork from here', icon: '⑂', reveal: 'hover' }]}
+        onEvent={args.onEvent}
+      />
     </div>
   ),
   play: async ({ canvasElement, args, step }) => {
@@ -228,6 +234,12 @@ export const Forked: Story = {
     await step('Its link reports the action with the note\'s turn', async () => {
       await userEvent.click(c.getByRole('button', { name: 'Busiest airports in Europe' }));
       await expect(args.onEvent).toHaveBeenCalledWith({ type: 'action', turn: 'fork', action: 'open-parent' });
+    });
+    await step('A hover action stays in the tab order and reports its turn when picked', async () => {
+      const [first] = c.getAllByRole('button', { name: 'Fork from here' });
+      await userEvent.hover(first!);
+      await userEvent.click(first!);
+      await expect(args.onEvent).toHaveBeenCalledWith({ type: 'action', turn: 'a1', action: 'fork-here' });
     });
   },
 };

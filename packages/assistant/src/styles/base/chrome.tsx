@@ -71,6 +71,8 @@ interface AnswerAction {
   active?: boolean
   activeClassName?: string
   disabled?: boolean
+  /** Drawn only while its answer is hovered or holds focus. */
+  hover?: boolean
 }
 
 const SETTLED_RATEABLE = new Set(["complete", "partial"])
@@ -158,7 +160,14 @@ export function AnswerActions({ turn }: { turn: AnswerTurn }) {
     typeof a === "string"
       ? built[a]()
       : !a.states || a.states.includes(turn.state)
-        ? [{ icon: a.icon, label: a.label, onClick: () => ctx.emit({ type: "action", turn: turn.id, action: a.id }) }]
+        ? [
+            {
+              icon: a.icon,
+              label: a.label,
+              hover: a.reveal === "hover",
+              onClick: () => ctx.emit({ type: "action", turn: turn.id, action: a.id }),
+            },
+          ]
         : [],
   )
   if (!actions.length) return null
@@ -177,6 +186,9 @@ export function AnswerActions({ turn }: { turn: AnswerTurn }) {
           className={cn(
             "inline-flex size-7 items-center justify-center rounded-control border text-foreground disabled:opacity-50 [&_svg]:size-[15px]",
             a.active ? cn("border-primary bg-secondary", a.activeClassName) : "border-border hover:bg-accent",
+            // Out of sight, still in the tab order: focusing it shows it.
+            a.hover &&
+              "opacity-0 transition-opacity group-hover/answer:opacity-100 group-focus-within/answer:opacity-100 focus-visible:opacity-100",
           )}
         >
           {a.icon}

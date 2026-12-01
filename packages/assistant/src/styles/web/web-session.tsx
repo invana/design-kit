@@ -113,7 +113,8 @@ export function WebAnswer({ turn, chrome = true }: { turn: AnswerTurn; chrome?: 
   const { inCard, own } = splitBlocks(turn, ctx.registry)
   const blocks = [...inCard, ...own]
   return (
-    <div className="flex min-w-0 flex-col gap-4">
+    // `group/answer`: an action drawn on hover shows while any of the answer is hovered or focused.
+    <div className="group/answer flex min-w-0 flex-col gap-4">
       {turn.trace?.length ? <StepsCard turn={turn} /> : null}
       {blocks.length ? (
         <div className="flex min-w-0 flex-col gap-2.5 leading-5">
