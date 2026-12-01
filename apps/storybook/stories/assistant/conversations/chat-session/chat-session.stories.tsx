@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, within } from 'storybook/test';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import {
   ChatSession as ChatSessionView,
   type ChatSessionProps,
@@ -15,6 +15,7 @@ import {
 import { CONVERSATIONS, DUB_DELAYS_RUN } from '@invana/assistant/fixtures';
 
 import data from '../../../../fixtures/assistant/chat-session.json';
+import forked from '../../../../fixtures/assistant/forked-conversation.json';
 import { CHAT_ICONS, chatCallbacks } from '../../chat-kit';
 
 /**
@@ -201,6 +202,32 @@ export const ChatSession: Story = {
     await step('The composer offers the World’s models, and the budget', async () => {
       await expect(c.getByRole('button', { name: 'Models this World allows' })).toHaveTextContent('claude-opus-5-5');
       await expect(c.getByRole('img', { name: 'Token budget used' })).toBeInTheDocument();
+    });
+  },
+};
+
+/**
+ * A forked conversation: the turns it carries on from sit above a **note**, a
+ * line across the thread that is nobody's turn, and its own turns follow. The
+ * note's link sends `{ type: "action", turn, action }`; here, opening the board
+ * it was forked from. A note with no action is words alone, as for turns that
+ * were cleared.
+ */
+export const Forked: Story = {
+  args: { onEvent: fn() },
+  render: (args) => (
+    <div className="border border-border" style={{ width: 640, height: 640 }}>
+      <ChatSessionView spec={forked as ConversationSpec} icons={CHAT_ICONS} onEvent={args.onEvent} />
+    </div>
+  ),
+  play: async ({ canvasElement, args, step }) => {
+    const c = within(canvasElement);
+    await step('The note runs across the thread between the parent\'s turns and the fork\'s', async () => {
+      await expect(c.getByRole('separator')).toHaveTextContent('Forked after turn 1 from Busiest airports in Europe');
+    });
+    await step('Its link reports the action with the note\'s turn', async () => {
+      await userEvent.click(c.getByRole('button', { name: 'Busiest airports in Europe' }));
+      await expect(args.onEvent).toHaveBeenCalledWith({ type: 'action', turn: 'fork', action: 'open-parent' });
     });
   },
 };

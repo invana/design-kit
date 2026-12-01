@@ -328,7 +328,21 @@ export interface Outcome {
   actions?: ActionOption[]
 }
 
-export type Turn = AnalystTurn | AskTurn | AnswerTurn
+/**
+ * A line across the thread that is nobody's turn — where a forked conversation
+ * carries on from another, or that earlier turns were cleared. `action` draws
+ * a link after `text`, dispatched as `{ type: "action", turn, action: action.id }`.
+ */
+export interface NoteTurn {
+  id: string
+  role: "note"
+  /** The line's words — `Forked after turn 3 from`. */
+  text: string
+  /** A link after the words — the board it was forked from. */
+  action?: { id: string; label: string }
+}
+
+export type Turn = AnalystTurn | AskTurn | AnswerTurn | NoteTurn
 
 /** One conversation in the host's list of conversations — JSON, like everything else. */
 export interface ConversationSummary {

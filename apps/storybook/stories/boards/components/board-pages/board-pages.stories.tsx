@@ -8,6 +8,7 @@ import {
   type BoardPagesSpec,
   type BoardSpec,
 } from '@invana/boards';
+import { EmptyState } from '@invana/ui';
 import { BarChart3, FileText, Workflow } from 'lucide-react';
 
 import data from '../../../../fixtures/board/board-pages.json';
@@ -112,7 +113,9 @@ function Cell({ v, args, log }: { v: PagesVariant; args: Args; log: Log }) {
     }
   };
 
-  return <Component spec={spec} icons={ICONS} onAction={onAction} />;
+  // With no page active the host draws its own empty state under the tabs.
+  const empty = <EmptyState title="A new board" description="Ask, and the answer opens here as a board." />;
+  return <Component spec={spec} icons={ICONS} onAction={onAction} empty={empty} />;
 }
 
 /**
@@ -152,6 +155,16 @@ export const BoardPages: Story = {
       await userEvent.click(cell.getByRole('button', { name: 'New board' }));
       await expect(args.onAction).toHaveBeenCalledWith('new-board', undefined);
       await expect(cell.getByRole('tab', { name: /Untitled board/ })).toHaveAttribute('aria-selected', 'true');
+    });
+    const none = within(canvas.getByRole('group', { name: /No board open/ }));
+    await step('With `active: null` no tab is picked and the host\'s empty shows', async () => {
+      for (const tab of none.getAllByRole('tab')) await expect(tab).toHaveAttribute('aria-selected', 'false');
+      await expect(none.getByText('A new board')).toBeVisible();
+    });
+    await step('Picking a tab there opens its board and the empty goes', async () => {
+      await userEvent.click(none.getByRole('tab', { name: /Notes/ }));
+      await expect(none.getByRole('tab', { name: /Notes/ })).toHaveAttribute('aria-selected', 'true');
+      await expect(none.queryByText('A new board')).not.toBeInTheDocument();
     });
   },
 };

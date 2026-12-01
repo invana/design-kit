@@ -1,0 +1,28 @@
+{
+  "id": "forked",
+  "title": "Busiest airports in Europe · fork",
+  "turns": [
+    { "id": "q1", "role": "analyst", "text": "Which European airports have the most routes, and how do they connect?" },
+    {
+      "id": "a1",
+      "role": "assistant",
+      "kind": "answer",
+      "state": "complete",
+      "blocks": [{ "kind": "narrative", "text": "I laid out a board: the ten busiest by routes out, how they link, and every airport in the World." }]
+    },
+    {
+      "id": "fork",
+      "role": "note",
+      "text": "Forked after turn 1 from",
+      "action": { "id": "open-parent", "label": "Busiest airports in Europe" }
+    },
+    { "id": "q2", "role": "analyst", "text": "Keep only the airports in Germany and Spain" },
+    {
+      "id": "a2",
+      "role": "assistant",
+      "kind": "answer",
+      "state": "complete",
+      "blocks": [{ "kind": "narrative", "text": "Narrowed the board to the four German and Spanish airports in the ten." }]
+    }
+  ]
+}

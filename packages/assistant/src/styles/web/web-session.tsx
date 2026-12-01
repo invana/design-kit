@@ -8,6 +8,7 @@ import { AnswerActions, SessionHeader } from "../base/chrome"
 import { ComposerBar } from "../base/composer"
 import { useChatSessionContext } from "../base/context"
 import { clockTime, formatDuration } from "../base/format"
+import { NoteLine } from "../base/note"
 import { answerTime, currentStep, exchangesOf, type Exchange, isAnswer, runOutcome, turnDomId } from "../base/model"
 import { RunReportView } from "../base/report"
 import { StepsCard } from "../base/steps"
@@ -146,6 +147,11 @@ function WebExchange({ exchange }: { exchange: Exchange }) {
   const prompt = exchange.prompt
   return (
     <>
+      {exchange.note ? (
+        <div id={turnDomId(ctx.spec, exchange.note.id)} className="scroll-mt-3">
+          <NoteLine turn={exchange.note} onEvent={ctx.emit} />
+        </div>
+      ) : null}
       {prompt ? (
         <div
           id={turnDomId(ctx.spec, prompt.id)}
