@@ -8,3 +8,4 @@ export * from './components/typography'
 // outside this repo too (canvas-ui renders its own workbook tabs).
 export * from './hooks/use-overflow-items'
 export * from './hooks/use-expanded-keys'
+export * from './hooks/use-portal-container'

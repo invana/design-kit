@@ -2,13 +2,18 @@ import * as React from "react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { X } from "lucide-react"
 
+import { usePortalContainer } from "../../hooks/use-portal-container"
 import { cn } from "../../lib/utils"
 
 const Dialog = DialogPrimitive.Root
 
 const DialogTrigger = DialogPrimitive.Trigger
 
-const DialogPortal = DialogPrimitive.Portal
+/** Mounts in the element shown full screen, if any (see `usePortalContainer`), else the body. */
+function DialogPortal(props: React.ComponentProps<typeof DialogPrimitive.Portal>) {
+  const container = usePortalContainer()
+  return <DialogPrimitive.Portal container={container ?? undefined} {...props} />
+}
 
 const DialogClose = DialogPrimitive.Close
 

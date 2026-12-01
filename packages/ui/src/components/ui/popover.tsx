@@ -1,17 +1,24 @@
 import * as React from "react"
 import * as PopoverPrimitive from "@radix-ui/react-popover"
 
+import { usePortalContainer } from "../../hooks/use-portal-container"
 import { cn } from "../../lib/utils"
 
 const Popover = PopoverPrimitive.Root
 
 const PopoverTrigger = PopoverPrimitive.Trigger
 
+/** Mounts in the element shown full screen, if any (see `usePortalContainer`), else the body. */
+function PopoverPortal(props: React.ComponentProps<typeof PopoverPrimitive.Portal>) {
+  const container = usePortalContainer()
+  return <PopoverPrimitive.Portal container={container ?? undefined} {...props} />
+}
+
 const PopoverContent = React.forwardRef<
   React.ElementRef<typeof PopoverPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>
 >(({ className, align = "center", sideOffset = 4, ...props }, ref) => (
-  <PopoverPrimitive.Portal>
+  <PopoverPortal>
     <PopoverPrimitive.Content
       ref={ref}
       align={align}
@@ -22,7 +29,7 @@ const PopoverContent = React.forwardRef<
       )}
       {...props}
     />
-  </PopoverPrimitive.Portal>
+  </PopoverPortal>
 ))
 PopoverContent.displayName = PopoverPrimitive.Content.displayName
 

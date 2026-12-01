@@ -1,6 +1,7 @@
 import * as React from "react"
 import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog"
 
+import { usePortalContainer } from "../../hooks/use-portal-container"
 import { cn } from "../../lib/utils"
 import { buttonVariants } from "./button"
 
@@ -8,7 +9,11 @@ const AlertDialog = AlertDialogPrimitive.Root
 
 const AlertDialogTrigger = AlertDialogPrimitive.Trigger
 
-const AlertDialogPortal = AlertDialogPrimitive.Portal
+/** Mounts in the element shown full screen, if any (see `usePortalContainer`), else the body. */
+function AlertDialogPortal(props: React.ComponentProps<typeof AlertDialogPrimitive.Portal>) {
+  const container = usePortalContainer()
+  return <AlertDialogPrimitive.Portal container={container ?? undefined} {...props} />
+}
 
 const AlertDialogOverlay = React.forwardRef<
   React.ElementRef<typeof AlertDialogPrimitive.Overlay>,

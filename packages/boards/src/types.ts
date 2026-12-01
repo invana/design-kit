@@ -377,6 +377,16 @@ export interface PanelBase {
    */
   focus?: boolean
   /**
+   * A `Maximise` button at the right of the header grows the panel — header,
+   * body and footer — to the whole screen (the window, where the browser
+   * refuses full screen), and `Restore` or Esc puts it back.
+   * Only its size changes: the renderer stays mounted, so whatever a person did
+   * inside it (a moved node, a sorted column, a picked bar) is still there.
+   * Defaults to the renderer's own `expandable`, else `false`. Ignored without
+   * a `title`: the button lives in the label bar.
+   */
+  expandable?: boolean
+  /**
    * Its data is on its way: skeleton lines stand in for the body, and the
    * renderer is not mounted until it is. For a first read; a re-read keeps the
    * old body and says so in `footer`.
@@ -568,7 +578,13 @@ export interface PanelRendererProps<O = PanelOptions> {
 // `any`, not `unknown`: a registry holds renderers for many option shapes, and
 // a renderer typed on its own options is not assignable to one on `unknown`.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type PanelRenderer<O = any> = React.ComponentType<PanelRendererProps<O>>
+export type PanelRenderer<O = any> = React.ComponentType<PanelRendererProps<O>> & {
+  /**
+   * The default for a panel of this kind that sets no `expandable` — a canvas
+   * renderer sets it `true`, so every canvas on a board can be maximised.
+   */
+  expandable?: boolean
+}
 
 /** Kind → renderer. Consumer entries win over the built-ins. */
 export type PanelRegistry = Record<string, PanelRenderer>

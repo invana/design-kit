@@ -5,6 +5,7 @@ import * as SheetPrimitive from "@radix-ui/react-dialog"
 import { cva, type VariantProps } from "class-variance-authority"
 import { X } from "lucide-react"
 
+import { usePortalContainer } from "../../hooks/use-portal-container"
 import { cn } from "../../lib/utils"
 
 const Sheet = SheetPrimitive.Root
@@ -13,7 +14,11 @@ const SheetTrigger = SheetPrimitive.Trigger
 
 const SheetClose = SheetPrimitive.Close
 
-const SheetPortal = SheetPrimitive.Portal
+/** Mounts in the element shown full screen, if any (see `usePortalContainer`), else the body. */
+function SheetPortal(props: React.ComponentProps<typeof SheetPrimitive.Portal>) {
+  const container = usePortalContainer()
+  return <SheetPrimitive.Portal container={container ?? undefined} {...props} />
+}
 
 const SheetOverlay = React.forwardRef<
   React.ElementRef<typeof SheetPrimitive.Overlay>,

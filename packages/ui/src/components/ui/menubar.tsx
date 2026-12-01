@@ -2,6 +2,7 @@ import * as React from "react"
 import * as MenubarPrimitive from "@radix-ui/react-menubar"
 import { Check, ChevronRight, Circle } from "lucide-react"
 
+import { usePortalContainer } from "../../hooks/use-portal-container"
 import { cn } from "../../lib/utils"
 
 function MenubarMenu({
@@ -19,7 +20,9 @@ function MenubarGroup({
 function MenubarPortal({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Portal>) {
-  return <MenubarPrimitive.Portal {...props} />
+  // Mounts in the element shown full screen, if any (see `usePortalContainer`), else the body.
+  const container = usePortalContainer()
+  return <MenubarPrimitive.Portal container={container ?? undefined} {...props} />
 }
 
 function MenubarRadioGroup({
@@ -108,7 +111,7 @@ const MenubarContent = React.forwardRef<
     { className, align = "start", alignOffset = -4, sideOffset = 8, ...props },
     ref
   ) => (
-    <MenubarPrimitive.Portal>
+    <MenubarPortal>
       <MenubarPrimitive.Content
         ref={ref}
         align={align}
@@ -120,7 +123,7 @@ const MenubarContent = React.forwardRef<
         )}
         {...props}
       />
-    </MenubarPrimitive.Portal>
+    </MenubarPortal>
   )
 )
 MenubarContent.displayName = MenubarPrimitive.Content.displayName

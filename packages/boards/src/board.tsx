@@ -14,7 +14,7 @@ import {
   TabbedPanel,
   cn,
 } from "@invana/ui"
-import { Check, ChevronDown, Lock, TriangleAlert } from "lucide-react"
+import { Check, ChevronDown, Lock, Maximize2, Minimize2, TriangleAlert } from "lucide-react"
 
 import { SpecActions, SpecChip, SpecChips } from "./chips"
 import { PanelHeaderContext } from "./panel-header"
@@ -32,6 +32,15 @@ import type {
   RowSpec,
   StagedSpec,
 } from "./types"
+
+/**
+ * Which panel of this board fills the window — one at a time, so a second
+ * cannot open under the first. `null` outside a board's render.
+ */
+const ExpandedPanelContext = React.createContext<{
+  id: string | null
+  set: (id: string | null) => void
+} | null>(null)
 
 /** Inside the renderer every spec is the widest one — the types guard authors, not the walk. */
 type AnyPanel = PanelSpec<Record<string, unknown>>
@@ -86,6 +95,63 @@ function Panel({
   const Renderer = registry[panel.kind]
   const [slot, setSlot] = React.useState<HTMLElement | null>(null)
 
+  // Maximise is only a change of size: the same element turns `fixed` over the
+  // window and asks the browser for the whole screen, so the renderer is never
+  // remounted and keeps everything a person did in it. A placeholder of the
+  // panel's size holds its place in the row, so nothing behind it reflows while
+  // it is out, or jumps when it comes back.
+  const uid = React.useId()
+  const board = React.useContext(ExpandedPanelContext)
+  const expanded = board?.id === uid
+  const frameRef = React.useRef<HTMLDivElement>(null)
+  const toggleRef = React.useRef<HTMLButtonElement>(null)
+  const [held, setHeld] = React.useState<number | null>(null)
+  const setExpanded = React.useCallback(
+    (on: boolean) => {
+      if (!board) return
+      const frame = frameRef.current
+      if (on) {
+        setHeld(frame?.offsetHeight ?? null)
+        // Asked inside the click that opened it: the browser grants full screen
+        // only to a gesture. Refused (an iframe without `allow="fullscreen"`,
+        // iPhone Safari), the panel still fills the window.
+        frame?.requestFullscreen?.().catch(() => {})
+      } else if (frame && document.fullscreenElement === frame) {
+        document.exitFullscreen().catch(() => {})
+      }
+      board.set(on ? uid : null)
+    },
+    [board, uid],
+  )
+  const expandable = panel.title != null && (panel.expandable ?? Renderer?.expandable ?? false)
+
+  React.useEffect(() => {
+    if (!expanded) return
+    // The same button reads Restore while out and Maximise once back; focus returns to it.
+    const toggle = toggleRef.current
+    const frame = frameRef.current
+    frame?.focus({ preventScroll: true })
+    // Esc puts it back, unless something inside used it first — a menu
+    // closing, a canvas clearing its selection. In full screen the browser
+    // takes Esc to leave it, so leaving full screen puts the panel back too.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !e.defaultPrevented) setExpanded(false)
+    }
+    let entered = document.fullscreenElement === frame
+    const onScreen = () => {
+      if (document.fullscreenElement === frame) entered = true
+      else if (entered) setExpanded(false)
+    }
+    document.addEventListener("keydown", onKey)
+    document.addEventListener("fullscreenchange", onScreen)
+    return () => {
+      document.removeEventListener("keydown", onKey)
+      document.removeEventListener("fullscreenchange", onScreen)
+      if (frame && document.fullscreenElement === frame) document.exitFullscreen().catch(() => {})
+      toggle?.focus({ preventScroll: true })
+    }
+  }, [expanded, setExpanded])
+
   // Absence outranks the renderer: a band nobody recorded says which kind of
   // nothing it is, and never draws an empty one of itself. A panel still
   // reading draws skeleton lines, and mounts no renderer, until its data is in.
@@ -135,16 +201,33 @@ function Panel({
   // The bar's right end also holds a slot: icon actions the renderer puts there
   // itself (`PanelHeaderActions`), after the spec's own.
   const hasHeader = panel.title != null
-  const header = React.useMemo(() => ({ hasHeader, slot }), [hasHeader, slot])
+  const header = React.useMemo(
+    () => ({ hasHeader, slot, expanded, setExpanded: board ? setExpanded : null }),
+    [hasHeader, slot, expanded, board, setExpanded],
+  )
   return (
     <PanelHeaderContext.Provider value={header}>
+    {expanded ? <div aria-hidden style={{ ...style, height: held ?? undefined }} /> : null}
     <PanelBox
+      ref={frameRef}
       title={panel.title}
       aside={
         <span className="flex items-center gap-2">
           {panel.mark ? <SpecChip chip={{ label: MARK_LABEL[panel.mark], tone: "info" }} /> : null}
           {asideOf()}
           <span ref={setSlot} className="flex items-center gap-0.5 empty:hidden" />
+          {expandable || expanded ? (
+            <Button
+              ref={toggleRef}
+              variant="ghost"
+              size="icon-xs"
+              aria-label={expanded ? "Restore" : "Maximise"}
+              title={expanded ? "Restore (Esc)" : "Maximise"}
+              onClick={() => setExpanded(!expanded)}
+            >
+              {expanded ? <Minimize2 /> : <Maximize2 />}
+            </Button>
+          ) : null}
         </span>
       }
       footer={
@@ -179,12 +262,23 @@ function Panel({
         )
       }
       flush={(panel.flush && !panel.reading) || panel.absent != null}
-      fill={fill}
+      fill={fill || expanded}
       // In a fill row the box stretches to the row, its body growing into it: a
       // percentage height cannot resolve against a row sized by flex-grow, and
       // any set height would switch the row's stretch off.
-      className={cn(fill && "h-auto", panel.mark && "border-info")}
-      style={style}
+      className={cn(
+        fill && "h-auto",
+        panel.mark && "border-info",
+        // Over the window, above the board; opaque even while a focused sibling recedes the rest.
+        expanded && "fixed inset-0 z-50 h-auto rounded-none border-0 !opacity-100 outline-none",
+      )}
+      bodyClassName={cn(expanded && "overflow-auto")}
+      style={expanded ? undefined : style}
+      tabIndex={expanded ? -1 : undefined}
+      role={expanded ? "dialog" : undefined}
+      aria-modal={expanded || undefined}
+      aria-label={expanded && typeof panel.title === "string" ? panel.title : undefined}
+      data-expanded={expanded ? "" : undefined}
       data-focusable=""
       data-focused={panel.focus ? "" : undefined}
       aria-current={panel.focus ? "step" : undefined}
@@ -299,6 +393,8 @@ export function Board<X extends ExtraPanels = Record<never, never>>({
   // Uncontrolled unless the spec names an action — a frozen report still
   // switches tabs, it just has nobody to tell.
   const [ownTab, setOwnTab] = React.useState(spec.tab ?? tabs?.[0]?.id)
+  const [expandedId, setExpandedId] = React.useState<string | null>(null)
+  const expandedPanel = React.useMemo(() => ({ id: expandedId, set: setExpandedId }), [expandedId])
   const activeTab = spec.tabAction ? (spec.tab ?? tabs?.[0]?.id) : ownTab
 
   const body = (rows: AnyRow[], flush?: boolean) => (
@@ -349,6 +445,7 @@ export function Board<X extends ExtraPanels = Record<never, never>>({
   )
 
   return (
+    <ExpandedPanelContext.Provider value={expandedPanel}>
     <div className={cn("flex h-full min-h-0 w-full min-w-0 flex-col bg-background", className)} {...props}>
       {spec.header ? <SpecHeader header={spec.header} onAction={emit} icons={icons} /> : null}
       {spec.header?.description != null || spec.header?.details?.length ? (
@@ -376,6 +473,7 @@ export function Board<X extends ExtraPanels = Record<never, never>>({
         main
       )}
     </div>
+    </ExpandedPanelContext.Provider>
   )
 }
 

@@ -1,7 +1,7 @@
 export * from "./types"
 export * from "./registry"
 export { Board } from "./board"
-export { PanelHeaderActions, usePanelHeader } from "./panel-header"
+export { PanelHeaderActions, usePanelExpand, usePanelHeader } from "./panel-header"
 export { BoardPages } from "./pages"
 export * from "./stream"
 export { BlockPanel, BLOCK_PANELS } from "./panels/block"
