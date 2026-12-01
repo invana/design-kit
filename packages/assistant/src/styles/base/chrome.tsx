@@ -186,9 +186,8 @@ export function AnswerActions({ turn }: { turn: AnswerTurn }) {
           className={cn(
             "inline-flex size-7 items-center justify-center rounded-control border text-foreground disabled:opacity-50 [&_svg]:size-[15px]",
             a.active ? cn("border-primary bg-secondary", a.activeClassName) : "border-border hover:bg-accent",
-            // Out of sight, still in the tab order: focusing it shows it.
-            a.hover &&
-              "opacity-0 transition-opacity group-hover/answer:opacity-100 group-focus-within/answer:opacity-100 focus-visible:opacity-100",
+            // Takes no room until its answer is hovered or focused: put it first, and the others never move.
+            a.hover && "hidden group-hover/answer:inline-flex group-focus-within/answer:inline-flex",
           )}
         >
           {a.icon}

@@ -221,7 +221,7 @@ export const Forked: Story = {
         spec={forked as ConversationSpec}
         icons={CHAT_ICONS}
         // Offered, not urged: Fork from here shows while an answer is hovered or focused.
-        actions={['copy', { id: 'fork-here', label: 'Fork from here', icon: '⑂', reveal: 'hover' }]}
+        actions={[{ id: 'fork-here', label: 'Fork from here', icon: '⑂', reveal: 'hover' }, 'copy']}
         onEvent={args.onEvent}
       />
     </div>
@@ -235,10 +235,12 @@ export const Forked: Story = {
       await userEvent.click(c.getByRole('button', { name: 'Busiest airports in Europe' }));
       await expect(args.onEvent).toHaveBeenCalledWith({ type: 'action', turn: 'fork', action: 'open-parent' });
     });
-    await step('A hover action stays in the tab order and reports its turn when picked', async () => {
-      const [first] = c.getAllByRole('button', { name: 'Fork from here' });
-      await userEvent.hover(first!);
-      await userEvent.click(first!);
+    await step('A hover action takes no room until its answer is hovered or focused, then reports its turn', async () => {
+      await expect(c.queryByRole('button', { name: 'Fork from here' })).not.toBeInTheDocument();
+      // Focus inside the answer shows it as hovering does, and is what a keyboard reaches it by.
+      c.getAllByRole('button', { name: 'Copy' })[0]!.focus();
+      const fork = await c.findByRole('button', { name: 'Fork from here' });
+      await userEvent.click(fork);
       await expect(args.onEvent).toHaveBeenCalledWith({ type: 'action', turn: 'a1', action: 'fork-here' });
     });
   },
