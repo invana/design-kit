@@ -26,7 +26,8 @@ import { Kbd } from "../ui/kbd"
  *     </SearchDialog>
  *
  * ↑ and ↓ move through the cards and the rows in order; ↑ from the first reaches the
- * filters, where ← and → pick one and ↓ returns to the input.
+ * filters, where ← and → pick one and ↓ returns to the input. Tab and Shift+Tab in the
+ * input pick the next and previous filter without leaving it.
  */
 
 export interface SearchDialogProps {
@@ -57,6 +58,15 @@ export function SearchDialog({
 }: SearchDialogProps) {
   const ref = React.useRef<HTMLDivElement>(null)
   const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Tab" && !(e.target as HTMLElement).closest('[role="tablist"]')) {
+      const tabs = Array.from(ref.current?.querySelectorAll<HTMLElement>('[data-slot="search-filters"] [role="tab"]') ?? [])
+      if (tabs.length > 1) {
+        e.preventDefault()
+        const at = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true")
+        tabs[(at + (e.shiftKey ? -1 : 1) + tabs.length) % tabs.length].click()
+      }
+      return
+    }
     if (e.key !== "ArrowUp") return
     const first = ref.current?.querySelector("[cmdk-item]")
     if (first?.getAttribute("data-selected") === "true" && ref.current?.querySelector('[data-slot="search-filters"]')) {
@@ -177,6 +187,13 @@ export interface SearchFiltersProps {
 
 /** The row of filters under the input; ← → move between them, ↓ returns to the input. */
 export function SearchFilters({ items, value, onValueChange }: SearchFiltersProps) {
+  const ref = React.useRef<HTMLDivElement>(null)
+  // A filter changed by typing `b:` or removing the chip must not leave focus on another tab.
+  React.useEffect(() => {
+    const el = ref.current
+    const on = el?.querySelector<HTMLElement>('[aria-selected="true"]')
+    if (el && on && el.contains(document.activeElement) && document.activeElement !== on) on.focus()
+  }, [value])
   const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     const at = items.findIndex((i) => i.value === value)
     const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0
@@ -192,6 +209,7 @@ export function SearchFilters({ items, value, onValueChange }: SearchFiltersProp
   }
   return (
     <div
+      ref={ref}
       role="tablist"
       aria-label="Search in"
       data-slot="search-filters"
