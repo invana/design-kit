@@ -17,6 +17,13 @@ export interface StepListProps extends Omit<React.HTMLAttributes<HTMLElement>, "
   steps: StepListStep[]
   /** A done step was picked — go back to it. Without it no step is a link. */
   onPick?: (id: string) => void
+  /**
+   * `vertical` (the default) is a wizard's left column, with room for a line
+   * per step. `horizontal` is the strip across the top of a short wizard in a
+   * modal or page: the steps in one row joined by a rule, each label on one
+   * line and no description.
+   */
+  orientation?: "vertical" | "horizontal"
 }
 
 const STATE_NAME = { done: "done", current: "current step", todo: "not started", failed: "failed" } as const
@@ -32,9 +39,11 @@ const STATE_NAME = { done: "done", current: "current step", todo: "not started",
  * centre; this is the left column of a wizard, with room for a line per step.
  */
 export const StepList = React.forwardRef<HTMLElement, StepListProps>(
-  ({ steps, onPick, className, ...props }, ref) => (
-    <nav ref={ref} aria-label="Steps" className={cn("flex flex-col", className)} {...props}>
-      <ol className="flex flex-col">
+  ({ steps, onPick, orientation = "vertical", className, ...props }, ref) => {
+    const row = orientation === "horizontal"
+    return (
+    <nav ref={ref} aria-label="Steps" className={cn("flex", row ? "flex-row" : "flex-col", className)} {...props}>
+      <ol className={cn("flex", row ? "w-full flex-row items-center gap-2" : "flex-col")}>
         {steps.map((step, i) => {
           const last = i === steps.length - 1
           const link = step.state === "done" && !!onPick
@@ -53,7 +62,7 @@ export const StepList = React.forwardRef<HTMLElement, StepListProps>(
             </span>
           )
           const text = (
-            <span className="flex min-w-0 flex-col gap-0.5 pb-4">
+            <span className={cn("flex min-w-0 flex-col gap-0.5", !row && "pb-4")}>
               <span
                 className={cn(
                   "truncate group-hover:underline",
@@ -64,16 +73,16 @@ export const StepList = React.forwardRef<HTMLElement, StepListProps>(
               >
                 {step.label}
               </span>
-              {step.description ? <span className="text-sm text-muted-foreground">{step.description}</span> : null}
+              {step.description && !row ? <span className="text-sm text-muted-foreground">{step.description}</span> : null}
             </span>
           )
           return (
             <li
               key={step.id}
               aria-current={step.state === "current" ? "step" : undefined}
-              className="relative flex gap-3"
+              className={cn("relative flex", row ? "min-w-0 items-center gap-2" : "gap-3", row && !last && "flex-1")}
             >
-              {!last ? (
+              {!last && !row ? (
                 <span aria-hidden className="absolute bottom-0 left-[calc(var(--spacing-control-xs)/2)] top-control-xs w-px bg-border" />
               ) : null}
               {link ? (
@@ -81,7 +90,10 @@ export const StepList = React.forwardRef<HTMLElement, StepListProps>(
                   type="button"
                   onClick={() => onPick?.(step.id)}
                   aria-label={`${step.label} · ${STATE_NAME[step.state]}`}
-                  className="group flex min-w-0 gap-3 rounded-control text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                  className={cn(
+                    "group flex min-w-0 rounded-control text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
+                    row ? "items-center gap-2" : "gap-3",
+                  )}
                 >
                   {marker}
                   {text}
@@ -93,11 +105,13 @@ export const StepList = React.forwardRef<HTMLElement, StepListProps>(
                   {text}
                 </>
               )}
+              {!last && row ? <span aria-hidden className="h-px min-w-4 flex-1 bg-border" /> : null}
             </li>
           )
         })}
       </ol>
     </nav>
-  ),
+    )
+  },
 )
 StepList.displayName = "StepList"

@@ -1,0 +1,32 @@
+[
+  {
+    "caption": "Policies",
+    "width": 520,
+    "chips": [
+      { "props": { "name": "Records finder", "kind": "job" }, "icon": "job", "note": "an agent's job" },
+      { "props": { "name": "Cloud safe", "kind": "cap" }, "icon": "cap", "note": "the most sent to a destination" }
+    ]
+  },
+  {
+    "caption": "Destinations",
+    "width": 520,
+    "chips": [
+      { "props": { "name": "anthropic-main", "kind": "LLM provider" }, "icon": "llm", "tag": { "label": "Cloud", "tone": "warning" }, "note": "outside the network" },
+      { "props": { "name": "ollama-home", "kind": "LLM provider" }, "icon": "llm", "tag": { "label": "Private", "tone": "success" }, "note": "inside it" },
+      { "props": { "name": "slack", "kind": "MCP server" }, "icon": "mcp", "tag": { "label": "Cloud", "tone": "warning" }, "note": "a tool server" }
+    ]
+  },
+  {
+    "caption": "Sees nothing",
+    "width": 520,
+    "chips": [
+      { "props": { "name": "mistral-eu", "kind": "LLM provider", "muted": true }, "icon": "llm", "tag": { "label": "sees nothing", "tone": "muted" }, "note": "no cap yet" }
+    ]
+  },
+  {
+    "caption": "Opens",
+    "width": 520,
+    "open": true,
+    "chips": [{ "props": { "name": "Records finder", "kind": "job" }, "icon": "job", "note": "a button: opens the policy" }]
+  }
+]

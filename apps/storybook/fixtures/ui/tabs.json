@@ -41,6 +41,21 @@
     ]
   },
   {
+    "caption": "With counts",
+    "width": 680,
+    "groups": [
+      {
+        "size": "sm",
+        "tabs": [
+          { "value": "models", "label": "Models", "count": "1 model", "body": "The models the policy covers, and each field's level." },
+          { "value": "files", "label": "Files", "count": "1 store", "body": "The file stores it reaches, and each path's access." },
+          { "value": "tools", "label": "Tools", "count": "3 tools", "body": "The MCP servers it may call, a switch per tool." },
+          { "value": "attached", "label": "Attached to", "count": "1", "body": "The agents it is the job of, and what it caps." }
+        ]
+      }
+    ]
+  },
+  {
     "caption": "Complete showcase",
     "wide": true,
     "groups": [

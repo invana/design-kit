@@ -50,21 +50,31 @@ const TabsList = React.forwardRef<
 });
 TabsList.displayName = TabsPrimitive.List.displayName;
 
+/**
+ * A tab. `count` is a muted figure after its name — `1 model`, `16 lines`,
+ * `1,964 today` — so a reader sees what each view holds before opening it.
+ */
 const TabsTrigger = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.Trigger>,
-  React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>
->(({ className, ...props }, ref) => {
+  React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger> & {
+    count?: React.ReactNode;
+  }
+>(({ className, count, children, ...props }, ref) => {
   const size = React.useContext(TabsSizeContext);
   return (
     <TabsPrimitive.Trigger
       ref={ref}
       className={cn(
         size === "sm" ? "h-control-sm px-2" : "h-full px-3",
+        count != null && "gap-1.5",
         "inline-flex items-center justify-center whitespace-nowrap rounded-control font-medium ring-offset-background transition-colors text-muted-foreground hover:text-foreground hover:bg-background/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:ring-1 data-[state=active]:ring-primary/25 data-[state=active]:shadow-sm",
         className,
       )}
       {...props}
-    />
+    >
+      {children}
+      {count != null ? <span className="text-sm font-normal text-muted-foreground">{count}</span> : null}
+    </TabsPrimitive.Trigger>
   );
 });
 TabsTrigger.displayName = TabsPrimitive.Trigger.displayName;

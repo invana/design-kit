@@ -1,7 +1,7 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
-import { StepList as Component, TypographyMuted, type StepListStep } from '@invana/ui';
+import { StepList as Component, TypographyMuted, type StepListProps, type StepListStep } from '@invana/ui';
 
 import VARIANTS_JSON from '../../../../fixtures/ui-extended/step-list.json';
 import { jsx, snippets, sourceFor, variantArg } from '../../../_story/source';
@@ -9,6 +9,7 @@ import { VariantGrid, type Log, type Variant } from '../../../_story/variant-gri
 
 interface StepListVariant extends Variant {
   steps: StepListStep[];
+  orientation?: StepListProps['orientation'];
 }
 
 const VARIANTS = VARIANTS_JSON as StepListVariant[];
@@ -32,7 +33,11 @@ const meta = {
               comment: v.caption,
               data: { steps: v.steps },
               setup: '// onPick receives the id of a done step: "database".',
-              call: jsx('StepList', { steps: 'steps', onPick: 'onPick' }),
+              call: jsx('StepList', {
+                steps: 'steps',
+                orientation: v.orientation ? { literal: v.orientation } : undefined,
+                onPick: 'onPick',
+              }),
             })),
           ),
         ),
@@ -55,14 +60,15 @@ function Live({ v, log, onPick }: { v: StepListVariant; log: Log; onPick: Args['
   };
   return (
     <>
-      <Component steps={v.steps} onPick={pick} />
+      <Component steps={v.steps} orientation={v.orientation} onPick={pick} />
       {back ? <TypographyMuted>Back to {back}</TypographyMuted> : null}
     </>
   );
 }
 
 /**
- * A wizard's steps, top to bottom — from `fixtures/ui-extended/step-list.json`. The marker says
+ * A wizard's steps, top to bottom, or in one row across a short wizard (`orientation="horizontal"`)
+ * — from `fixtures/ui-extended/step-list.json`. The marker says
  * the state: a number not reached, a tick done, filled current, `!` failed. Only a done step links
  * back: pick one and `onPick` sends its id. A step not reached is never a link.
  */

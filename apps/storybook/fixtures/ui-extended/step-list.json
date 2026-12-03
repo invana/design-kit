@@ -18,5 +18,16 @@
       { "id": "team", "label": "Team", "state": "todo" },
       { "id": "review", "label": "Review", "state": "todo" }
     ]
+  },
+  {
+    "caption": "Horizontal, New policy on step 2",
+    "orientation": "horizontal",
+    "width": 680,
+    "steps": [
+      { "id": "models", "label": "Models", "state": "done" },
+      { "id": "files", "label": "Files", "state": "current" },
+      { "id": "tools", "label": "Tools", "state": "todo" },
+      { "id": "name", "label": "Name and attach", "state": "todo" }
+    ]
   }
 ]

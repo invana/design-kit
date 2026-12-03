@@ -21,6 +21,8 @@ import { VariantGrid, type Log, type Variant } from '../../../_story/variant-gri
 interface Tab {
   value: string;
   label: string;
+  /** A muted figure after the label: what the view holds. */
+  count?: string;
   body: string;
 }
 
@@ -65,7 +67,9 @@ function code(g: Group) {
   return [
     `<Tabs${g.size ? ` size="${g.size}"` : ''} value={value} onValueChange={onValueChange}>`,
     `  <TabsList${stretch}>`,
-    ...g.tabs.map((t) => `    <TabsTrigger value="${t.value}"${grow}>${t.label}</TabsTrigger>`),
+    ...g.tabs.map(
+      (t) => `    <TabsTrigger value="${t.value}"${t.count ? ` count="${t.count}"` : ''}${grow}>${t.label}</TabsTrigger>`,
+    ),
     '  </TabsList>',
     ...g.tabs.map((t) => `  <TabsContent value="${t.value}">\n${body(t)}\n  </TabsContent>`),
     '</Tabs>',
@@ -121,7 +125,12 @@ function LiveTabs({ group, onValueChange, log }: { group: Group; onValueChange: 
       {/* Kit gap: TabsList / TabsTrigger have no full-width prop, so the stretch is a class. */}
       <TabsList className={group.fullWidth ? 'w-full' : undefined}>
         {group.tabs.map((t) => (
-          <TabsTrigger key={t.value} value={t.value} className={group.fullWidth ? 'flex-1' : undefined}>
+          <TabsTrigger
+            key={t.value}
+            value={t.value}
+            count={t.count}
+            className={group.fullWidth ? 'flex-1' : undefined}
+          >
             {t.label}
           </TabsTrigger>
         ))}

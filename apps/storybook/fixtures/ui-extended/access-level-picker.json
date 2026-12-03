@@ -1,0 +1,19 @@
+[
+  {
+    "caption": "Fields",
+    "props": { "aria-label": "Level of Person.name", "ladder": "fields", "value": "masked" }
+  },
+  {
+    "caption": "Files",
+    "props": { "aria-label": "Access to drafts/**", "ladder": "files", "value": "read" }
+  },
+  {
+    "caption": "A rung not allowed",
+    "note": "a free-text field is never Masked",
+    "props": { "aria-label": "Level of Document.content", "ladder": "fields", "value": "metadata_only", "disabledLevels": ["masked"] }
+  },
+  {
+    "caption": "Read only",
+    "props": { "aria-label": "Level of Person.national_id", "ladder": "fields", "value": "hidden", "readOnly": true }
+  }
+]

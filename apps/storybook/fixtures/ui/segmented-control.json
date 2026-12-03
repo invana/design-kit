@@ -26,6 +26,20 @@
     }
   },
   {
+    "caption": "Toned",
+    "props": {
+      "aria-label": "Fields not listed are",
+      "size": "xs",
+      "value": "masked",
+      "options": [
+        { "value": "hidden", "label": "Hidden", "tone": "destructive" },
+        { "value": "metadata_only", "label": "Metadata only", "tone": "muted" },
+        { "value": "masked", "label": "Masked", "tone": "info" },
+        { "value": "readable", "label": "Readable", "tone": "warning" }
+      ]
+    }
+  },
+  {
     "caption": "No default",
     "props": {
       "aria-label": "Granularity",

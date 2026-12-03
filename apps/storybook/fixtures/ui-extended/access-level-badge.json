@@ -1,0 +1,23 @@
+[
+  {
+    "caption": "Fields",
+    "rows": [
+      { "props": { "level": "hidden" }, "note": "nothing, not even its name" },
+      { "props": { "level": "metadata_only" }, "note": "its name and kind, never a value" },
+      { "props": { "level": "masked" }, "note": "a stand-in per value" },
+      { "props": { "level": "readable" }, "note": "the value as stored" }
+    ]
+  },
+  {
+    "caption": "Files",
+    "rows": [
+      { "props": { "level": "none" }, "note": "the path is not reached" },
+      { "props": { "level": "read" }, "note": "the file as it is" },
+      { "props": { "level": "read_write" }, "note": "create, change and delete" }
+    ]
+  },
+  {
+    "caption": "With a label",
+    "rows": [{ "props": { "level": "read", "label": "Read · cap" }, "note": "the cap limits it to reading" }]
+  }
+]

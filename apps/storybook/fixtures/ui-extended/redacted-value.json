@@ -1,0 +1,12 @@
+[
+  {
+    "caption": "One record, as the agent got it",
+    "width": 440,
+    "rows": [
+      { "props": { "level": "readable", "field": "hearing_date", "value": "2026-12-11" } },
+      { "props": { "level": "masked", "field": "name", "token": "PERSON_1" } },
+      { "props": { "level": "metadata_only", "field": "phone", "type": "string" } },
+      { "props": { "level": "hidden", "field": "national_id" } }
+    ]
+  }
+]

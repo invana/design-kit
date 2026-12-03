@@ -9,7 +9,16 @@ export interface SegmentedOption {
   /** A second line under the label, smaller and muted — `±1.4 pp`. */
   sub?: React.ReactNode
   disabled?: boolean
+  /**
+   * The colour this option takes when picked, where each option means
+   * something of its own — a rung of an access ladder. Left out, the pick takes
+   * the primary tint (or fill, for `solid`).
+   */
+  tone?: SegmentedTone
 }
+
+/** A picked option's colour: the status palette, less the dot. */
+export type SegmentedTone = "muted" | "info" | "success" | "warning" | "destructive"
 
 export interface SegmentedControlProps
   extends Omit<
@@ -50,6 +59,22 @@ export interface SegmentedControlProps
 // Written out whole so Tailwind finds them: a class built from a template
 // string is never generated.
 const GROUP_HEIGHT = { xs: "h-control-xs", sm: "h-control-sm", md: "h-control-md" } as const
+// A toned pick: the tint and text of `tint`, the fill of `solid`.
+const TONE_TINT: Record<SegmentedTone, string> = {
+  muted: "bg-muted-foreground/15 font-medium text-foreground",
+  info: "bg-info/12 font-medium text-info",
+  success: "bg-success/12 font-medium text-success",
+  warning: "bg-warning/12 font-medium text-warning",
+  destructive: "bg-destructive/12 font-medium text-destructive",
+}
+const TONE_SOLID: Record<SegmentedTone, string> = {
+  muted: "bg-muted-foreground text-background",
+  info: "bg-info text-info-foreground",
+  success: "bg-success text-success-foreground",
+  warning: "bg-warning text-warning-foreground",
+  destructive: "bg-destructive text-destructive-foreground",
+}
+
 const GROUP_MIN_HEIGHT = {
   xs: "min-h-control-xs",
   sm: "min-h-control-sm",
@@ -174,11 +199,15 @@ export const SegmentedControl = React.forwardRef<
                   ? cn(
                       "border-e border-border last:border-e-0",
                       on
-                        ? "bg-primary text-primary-foreground"
+                        ? option.tone
+                          ? TONE_SOLID[option.tone]
+                          : "bg-primary text-primary-foreground"
                         : cn("text-foreground", !readOnly && "hover:bg-accent"),
                     )
                   : on
-                    ? "bg-primary/12 font-medium text-primary"
+                    ? option.tone
+                      ? TONE_TINT[option.tone]
+                      : "bg-primary/12 font-medium text-primary"
                     : cn("text-muted-foreground", !readOnly && "hover:bg-accent hover:text-foreground"),
                 readOnly && "cursor-default",
                 option.disabled && "pointer-events-none opacity-50",
