@@ -70,6 +70,7 @@ export * from './run-row';
 export * from './run-status-text';
 export * from './scope-line';
 export * from './search-dialog';
+export * from './search-palette';
 export * from './search-input';
 export * from './section-header';
 export * from './slice-summary';

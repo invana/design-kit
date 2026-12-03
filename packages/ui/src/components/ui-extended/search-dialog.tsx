@@ -26,8 +26,10 @@ import { Kbd } from "../ui/kbd"
  *     </SearchDialog>
  *
  * ↑ and ↓ move through the cards and the rows in order; ↑ from the first reaches the
- * filters, where ← and → pick one and ↓ returns to the input. Tab and Shift+Tab in the
- * input pick the next and previous filter without leaving it.
+ * filters, where ← and → pick one and ↓ returns to the input.
+ *
+ * It is the plain layer: it knows no shortcut beyond that. Tab, 1–4, ⌘↵, ⌘D and the rest are
+ * `SearchPalette`'s, which is built on these pieces.
  */
 
 export interface SearchDialogProps {
@@ -39,6 +41,10 @@ export interface SearchDialogProps {
   onValueChange?: (value: string) => void
   /** Read to screen readers as the dialog's name. */
   label?: string
+  /** Every key pressed inside, before the sheet's own handling: a layer above adds shortcuts here. */
+  onKeyDown?: (e: React.KeyboardEvent<HTMLDivElement>) => void
+  /** Every click inside, first: a layer above reads the modifier keys held. */
+  onClickCapture?: (e: React.MouseEvent<HTMLDivElement>) => void
   /** On the sheet: its width, its place. */
   className?: string
   children: React.ReactNode
@@ -53,21 +59,15 @@ export function SearchDialog({
   value,
   onValueChange,
   label = "Search",
+  onKeyDown: onKey,
+  onClickCapture,
   className,
   children,
 }: SearchDialogProps) {
   const ref = React.useRef<HTMLDivElement>(null)
-  const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Tab" && !(e.target as HTMLElement).closest('[role="tablist"]')) {
-      const tabs = Array.from(ref.current?.querySelectorAll<HTMLElement>('[data-slot="search-filters"] [role="tab"]') ?? [])
-      if (tabs.length > 1) {
-        e.preventDefault()
-        const at = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true")
-        tabs[(at + (e.shiftKey ? -1 : 1) + tabs.length) % tabs.length].click()
-      }
-      return
-    }
-    if (e.key !== "ArrowUp") return
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    onKey?.(e)
+    if (e.defaultPrevented || e.key !== "ArrowUp") return
     const first = ref.current?.querySelector("[cmdk-item]")
     if (first?.getAttribute("data-selected") === "true" && ref.current?.querySelector('[data-slot="search-filters"]')) {
       e.preventDefault()
@@ -97,6 +97,7 @@ export function SearchDialog({
             value={value}
             onValueChange={onValueChange}
             onKeyDown={onKeyDown}
+            onClickCapture={onClickCapture}
             className="flex min-h-0 flex-col"
           >
             {children}
@@ -177,6 +178,23 @@ export interface SearchFilterItem {
   count?: number
   /** The text that picks it when typed at the start (`b:`); drawn when there is no count. */
   prefix?: string
+  /** Drawn in the input's chip when this filter is the one chosen. */
+  icon?: React.ElementType
+}
+
+/**
+ * Reads a filter prefix typed at the start of the input: `b: hub` is the filter whose `prefix`
+ * is `b:`, with `hub` left to search. `null` when the text starts with no known prefix.
+ */
+export function readSearchPrefix(
+  text: string,
+  items: SearchFilterItem[]
+): { filter: string; query: string } | null {
+  const found = /^([a-z]):\s?/i.exec(text)
+  if (!found) return null
+  const prefix = `${found[1].toLowerCase()}:`
+  const item = items.find((i) => i.prefix?.toLowerCase() === prefix)
+  return item ? { filter: item.value, query: text.slice(found[0].length) } : null
 }
 
 export interface SearchFiltersProps {
@@ -309,6 +327,7 @@ export function SearchCards({ heading = "Jump back in", aside, items, onSelect }
           <CommandPrimitive.Item
             key={card.value}
             value={card.value}
+            data-slot="search-card"
             onSelect={() => onSelect(card.value)}
             className="flex min-w-0 cursor-default flex-col items-stretch gap-1.5 border border-border bg-card p-2.5 outline-none data-[selected=true]:border-primary data-[selected=true]:bg-accent"
           >

@@ -225,19 +225,5 @@ export const SearchDialog: Story = {
       await expect(within(dialog).queryByRole('button', { name: 'Remove the Boards filter' })).toBeNull();
       await userEvent.keyboard('{Escape}');
     });
-
-    await step('Tab and Shift+Tab in the input pick the next and previous filter', async () => {
-      await userEvent.click(cell(2).getByRole('button', { name: VARIANTS[2].trigger }));
-      const dialog = await page.findByRole('dialog', { name: 'Search' });
-      const input = within(dialog).getByRole('combobox');
-      const tabs = within(dialog).getAllByRole('tab');
-      const at = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
-      await userEvent.keyboard('{Tab}');
-      await expect(tabs[(at + 1) % tabs.length]).toHaveAttribute('aria-selected', 'true');
-      await expect(input).toHaveFocus();
-      await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
-      await expect(tabs[at]).toHaveAttribute('aria-selected', 'true');
-      await userEvent.keyboard('{Escape}');
-    });
   },
 };
