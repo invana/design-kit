@@ -5,9 +5,21 @@
     "groups": [
       {
         "tabs": [
-          { "value": "tab1", "label": "Account", "body": "Manage your account settings." },
-          { "value": "tab2", "label": "Password", "body": "Change your password here." },
-          { "value": "tab3", "label": "Settings", "body": "Update your preferences." }
+          {
+            "value": "tab1",
+            "label": "Account",
+            "body": "Manage your account settings."
+          },
+          {
+            "value": "tab2",
+            "label": "Password",
+            "body": "Change your password here."
+          },
+          {
+            "value": "tab3",
+            "label": "Settings",
+            "body": "Update your preferences."
+          }
         ]
       }
     ]
@@ -19,9 +31,21 @@
       {
         "card": true,
         "tabs": [
-          { "value": "overview", "label": "Overview", "body": "View your dashboard overview and key metrics." },
-          { "value": "analytics", "label": "Analytics", "body": "Detailed analytics and performance data." },
-          { "value": "reports", "label": "Reports", "body": "Generate and download reports." }
+          {
+            "value": "overview",
+            "label": "Overview",
+            "body": "View your dashboard overview and key metrics."
+          },
+          {
+            "value": "analytics",
+            "label": "Analytics",
+            "body": "Detailed analytics and performance data."
+          },
+          {
+            "value": "reports",
+            "label": "Reports",
+            "body": "Generate and download reports."
+          }
         ]
       }
     ]
@@ -33,9 +57,21 @@
       {
         "fullWidth": true,
         "tabs": [
-          { "value": "all", "label": "All", "body": "All items" },
-          { "value": "active", "label": "Active", "body": "Active items only" },
-          { "value": "completed", "label": "Completed", "body": "Completed items only" }
+          {
+            "value": "all",
+            "label": "All",
+            "body": "All items"
+          },
+          {
+            "value": "active",
+            "label": "Active",
+            "body": "Active items only"
+          },
+          {
+            "value": "completed",
+            "label": "Completed",
+            "body": "Completed items only"
+          }
         ]
       }
     ]
@@ -47,10 +83,30 @@
       {
         "size": "sm",
         "tabs": [
-          { "value": "models", "label": "Models", "count": "1 model", "body": "The models the policy covers, and each field's level." },
-          { "value": "files", "label": "Files", "count": "1 store", "body": "The file stores it reaches, and each path's access." },
-          { "value": "tools", "label": "Tools", "count": "3 tools", "body": "The MCP servers it may call, a switch per tool." },
-          { "value": "attached", "label": "Attached to", "count": "1", "body": "The agents it is the job of, and what it caps." }
+          {
+            "value": "models",
+            "label": "Models",
+            "count": "1 model",
+            "body": "The models the policy covers, and each field's level."
+          },
+          {
+            "value": "files",
+            "label": "Files",
+            "count": "1 store",
+            "body": "The file stores it reaches, and each path's access."
+          },
+          {
+            "value": "tools",
+            "label": "Tools",
+            "count": "3 tools",
+            "body": "The MCP servers it may call, a switch per tool."
+          },
+          {
+            "value": "attached",
+            "label": "Attached to",
+            "count": "1",
+            "body": "The agents it is the job of, and what it caps."
+          }
         ]
       }
     ]
@@ -62,29 +118,73 @@
       {
         "title": "Basic tabs",
         "tabs": [
-          { "value": "tab1", "label": "Tab 1", "body": "Content for Tab 1" },
-          { "value": "tab2", "label": "Tab 2", "body": "Content for Tab 2" },
-          { "value": "tab3", "label": "Tab 3", "body": "Content for Tab 3" }
+          {
+            "value": "tab1",
+            "label": "Tab 1",
+            "body": "Content for Tab 1"
+          },
+          {
+            "value": "tab2",
+            "label": "Tab 2",
+            "body": "Content for Tab 2"
+          },
+          {
+            "value": "tab3",
+            "label": "Tab 3",
+            "body": "Content for Tab 3"
+          }
         ]
       },
       {
         "title": "Tabs with cards",
         "card": true,
         "tabs": [
-          { "value": "overview", "label": "Overview", "body": "Dashboard overview with key metrics and recent activity." },
-          { "value": "analytics", "label": "Analytics", "body": "Detailed analytics and performance data visualization." },
-          { "value": "reports", "label": "Reports", "body": "Generate and download comprehensive reports." },
-          { "value": "settings", "label": "Settings", "body": "Configure your preferences and account settings." }
+          {
+            "value": "overview",
+            "label": "Overview",
+            "body": "Dashboard overview with key metrics and recent activity."
+          },
+          {
+            "value": "analytics",
+            "label": "Analytics",
+            "body": "Detailed analytics and performance data visualization."
+          },
+          {
+            "value": "reports",
+            "label": "Reports",
+            "body": "Generate and download comprehensive reports."
+          },
+          {
+            "value": "settings",
+            "label": "Settings",
+            "body": "Configure your preferences and account settings."
+          }
         ]
       },
       {
         "title": "Full width tabs",
         "fullWidth": true,
         "tabs": [
-          { "value": "all", "label": "All", "body": "Showing all items" },
-          { "value": "active", "label": "Active", "body": "Showing active items only" },
-          { "value": "completed", "label": "Completed", "body": "Showing completed items" },
-          { "value": "archived", "label": "Archived", "body": "Showing archived items" }
+          {
+            "value": "all",
+            "label": "All",
+            "body": "Showing all items"
+          },
+          {
+            "value": "active",
+            "label": "Active",
+            "body": "Showing active items only"
+          },
+          {
+            "value": "completed",
+            "label": "Completed",
+            "body": "Showing completed items"
+          },
+          {
+            "value": "archived",
+            "label": "Archived",
+            "body": "Showing archived items"
+          }
         ]
       },
       {
@@ -92,29 +192,111 @@
         "card": true,
         "cardHeader": false,
         "tabs": [
-          { "value": "home", "label": "Home", "body": "Home feed and recent updates" },
-          { "value": "profile", "label": "Profile", "body": "Your profile information" },
-          { "value": "messages", "label": "Messages", "body": "Your conversations and messages" },
-          { "value": "notifications", "label": "Notifications", "body": "Recent notifications and alerts" }
+          {
+            "value": "home",
+            "label": "Home",
+            "body": "Home feed and recent updates"
+          },
+          {
+            "value": "profile",
+            "label": "Profile",
+            "body": "Your profile information"
+          },
+          {
+            "value": "messages",
+            "label": "Messages",
+            "body": "Your conversations and messages"
+          },
+          {
+            "value": "notifications",
+            "label": "Notifications",
+            "body": "Recent notifications and alerts"
+          }
         ]
       },
       {
         "title": "Many tabs",
         "tabs": [
-          { "value": "1", "label": "Tab 1", "body": "Content 1" },
-          { "value": "2", "label": "Tab 2", "body": "Content 2" },
-          { "value": "3", "label": "Tab 3", "body": "Content 3" },
-          { "value": "4", "label": "Tab 4", "body": "Content 4" },
-          { "value": "5", "label": "Tab 5", "body": "Content 5" },
-          { "value": "6", "label": "Tab 6", "body": "Content 6" }
+          {
+            "value": "1",
+            "label": "Tab 1",
+            "body": "Content 1"
+          },
+          {
+            "value": "2",
+            "label": "Tab 2",
+            "body": "Content 2"
+          },
+          {
+            "value": "3",
+            "label": "Tab 3",
+            "body": "Content 3"
+          },
+          {
+            "value": "4",
+            "label": "Tab 4",
+            "body": "Content 4"
+          },
+          {
+            "value": "5",
+            "label": "Tab 5",
+            "body": "Content 5"
+          },
+          {
+            "value": "6",
+            "label": "Tab 6",
+            "body": "Content 6"
+          }
         ]
       },
       {
         "title": "Small (application strip)",
         "size": "sm",
         "tabs": [
-          { "value": "query", "label": "Query", "body": "The panel's query view." },
-          { "value": "results", "label": "Results", "body": "The panel's results view." }
+          {
+            "value": "query",
+            "label": "Query",
+            "body": "The panel's query view."
+          },
+          {
+            "value": "results",
+            "label": "Results",
+            "body": "The panel's results view."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "caption": "Underline — a page's views",
+    "width": 720,
+    "groups": [
+      {
+        "variant": "underline",
+        "tabs": [
+          {
+            "value": "instructions",
+            "label": "Instructions",
+            "count": "16 lines",
+            "body": "What the agent is told."
+          },
+          {
+            "value": "access",
+            "label": "Access",
+            "count": "Hearing brief",
+            "body": "Its job and where it sends."
+          },
+          {
+            "value": "llm",
+            "label": "LLM and limits",
+            "body": "The LLM it runs on and its limits."
+          },
+          {
+            "value": "runs",
+            "label": "Runs",
+            "count": "128",
+            "body": "Every run, newest first."
+          }
         ]
       }
     ]

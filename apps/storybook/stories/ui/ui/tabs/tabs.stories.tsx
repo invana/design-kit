@@ -35,6 +35,8 @@ interface Group {
   /** The list stretches to the container and the triggers share it. */
   fullWidth?: boolean;
   size?: 'default' | 'sm';
+  /** `underline`: a page's views on their own rule. */
+  variant?: 'pill' | 'underline';
   tabs: Tab[];
 }
 
@@ -65,7 +67,7 @@ function code(g: Group) {
           .join('\n')
       : `    <TypographyMuted>${t.body}</TypographyMuted>`;
   return [
-    `<Tabs${g.size ? ` size="${g.size}"` : ''} value={value} onValueChange={onValueChange}>`,
+    `<Tabs${g.size ? ` size="${g.size}"` : ''}${g.variant ? ` variant="${g.variant}"` : ''} value={value} onValueChange={onValueChange}>`,
     `  <TabsList${stretch}>`,
     ...g.tabs.map(
       (t) => `    <TabsTrigger value="${t.value}"${t.count ? ` count="${t.count}"` : ''}${grow}>${t.label}</TabsTrigger>`,
@@ -121,7 +123,7 @@ function LiveTabs({ group, onValueChange, log }: { group: Group; onValueChange: 
     log('onValueChange', next);
   };
   return (
-    <TabsControl size={group.size} value={value} onValueChange={change}>
+    <TabsControl size={group.size} variant={group.variant} value={value} onValueChange={change}>
       {/* Kit gap: TabsList / TabsTrigger have no full-width prop, so the stretch is a class. */}
       <TabsList className={group.fullWidth ? 'w-full' : undefined}>
         {group.tabs.map((t) => (

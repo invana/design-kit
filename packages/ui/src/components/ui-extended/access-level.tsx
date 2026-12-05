@@ -73,7 +73,7 @@ export function AccessLevelBadge({ level, size = "xs", label, className, ...prop
       variant="soft"
       tone={rung.tone}
       size={size}
-      className={cn("whitespace-nowrap font-medium", className)}
+      className={cn("whitespace-nowrap font-normal", className)}
       {...props}
     >
       {label ?? rung.label}

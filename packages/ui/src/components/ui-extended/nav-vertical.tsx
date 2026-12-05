@@ -207,7 +207,7 @@ export const NavVertical: React.FC<NavVerticalProps> = ({
                 return (
                   <div key={i} className="flex flex-col gap-1">
                     {head ? (
-                      <div aria-hidden={!expanded || group.label == null} className="flex h-6 shrink-0 items-end px-2 pb-1">
+                      <div aria-hidden={!expanded || group.label == null} className="flex shrink-0 items-end px-2 pt-3 pb-1">
                         {expanded && group.label != null ? (
                           <Eyebrow className="truncate">{group.label}</Eyebrow>
                         ) : (

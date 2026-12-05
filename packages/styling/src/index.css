@@ -249,6 +249,17 @@
    * proportionally taller controls. `cn` registers the names with
    * tailwind-merge, which does not otherwise know them.
    * ---------------------------------------------------------------------- */
+
+  /* ------------------------------------------------------------------------
+   * The spacing unit — 4px at the 13px application root, a ratio of the root
+   * like everything else. Tailwind's own unit is 0.25rem, which a 13px root
+   * turns into 3.25px: `p-6` came out 19.5px, not the 24px every design is
+   * drawn at, and every gap, padding and width read about a fifth tight. With
+   * the unit a thirteenth of the root, `p-6` is 24px, `gap-4` 16px, `w-60`
+   * 240px at 13px, and a 16px site scales them as it scales the type.
+   * ---------------------------------------------------------------------- */
+  --spacing: calc(4rem / 13);
+
   --spacing-control-xs: calc(22rem / 13);
   --spacing-control-sm: calc(26rem / 13);
   --spacing-control-md: calc(32rem / 13);

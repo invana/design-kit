@@ -388,8 +388,13 @@ export const NavItems: React.FC<NavItemsProps> = ({
       variant === "nav"
         ? item.label && !showLabels
           ? "px-3 py-1.5"
-          : "px-2 py-2"
+          : isVertical && showLabels
+            ? "px-2 py-1.25"
+            : "px-2 py-2"
         : "";
+    // An open rail's row is a line of a list, not a capsule: hover and the open view are a quiet fill in the
+    // foreground colour, the open one bolder and barred.
+    const listRow = isVertical && showLabels && variant === "nav";
 
     const itemClass = cn(
       `relative inline-flex border-0 items-center justify-center gap-2
@@ -397,10 +402,10 @@ export const NavItems: React.FC<NavItemsProps> = ({
        ring-1 ring-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`,
       V.item,
       padding,
-      isInteractive && !item.disabled && `cursor-pointer ${V.hover}`,
+      isInteractive && !item.disabled && (listRow ? "cursor-pointer hover:bg-secondary/60" : `cursor-pointer ${V.hover}`),
       hasMenu && !asCaret && V.open,
       item.disabled && "pointer-events-none opacity-50",
-      isActive && cn(V.active, item.activeClass),
+      isActive && cn(listRow ? "bg-secondary font-semibold text-foreground" : V.active, item.activeClass),
       // A rail's open view also carries a bar on its leading edge.
       isActive && isVertical && variant === "nav" && "shadow-[inset_2px_0_0_var(--color-primary)]",
       showLabels && "w-full justify-start",

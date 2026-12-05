@@ -30,23 +30,23 @@ const badgeVariants = cva(
           "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
         destructive:
           "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
-        outline: "border-border text-[var(--badge-ink)]",
+        outline: "border-[var(--badge-line,var(--color-border))] text-[var(--badge-ink)]",
         soft:
-          "border-[color-mix(in_srgb,var(--badge-solid)_25%,transparent)] \
-          bg-[color-mix(in_srgb,var(--badge-solid)_15%,transparent)] text-[var(--badge-solid)] \
+          "border-[var(--badge-solid)] \
+          bg-[color-mix(in_srgb,var(--badge-solid)_12%,transparent)] text-[var(--badge-solid)] \
           hover:bg-[color-mix(in_srgb,var(--badge-solid)_22%,transparent)]",
       },
       tone: {
         primary:
           "[--badge-solid:var(--color-primary)] [--badge-on-solid:var(--color-primary-foreground)] [--badge-ink:var(--color-foreground)]",
         success:
-          "[--badge-solid:var(--color-success)] [--badge-on-solid:var(--color-success-foreground)] [--badge-ink:var(--color-success)]",
+          "[--badge-solid:var(--color-success)] [--badge-on-solid:var(--color-success-foreground)] [--badge-ink:var(--color-success)] [--badge-line:var(--color-success)]",
         warning:
-          "[--badge-solid:var(--color-warning)] [--badge-on-solid:var(--color-warning-foreground)] [--badge-ink:var(--color-warning)]",
+          "[--badge-solid:var(--color-warning)] [--badge-on-solid:var(--color-warning-foreground)] [--badge-ink:var(--color-warning)] [--badge-line:var(--color-warning)]",
         info:
-          "[--badge-solid:var(--color-info)] [--badge-on-solid:var(--color-info-foreground)] [--badge-ink:var(--color-info)]",
+          "[--badge-solid:var(--color-info)] [--badge-on-solid:var(--color-info-foreground)] [--badge-ink:var(--color-info)] [--badge-line:var(--color-info)]",
         destructive:
-          "[--badge-solid:var(--color-destructive)] [--badge-on-solid:var(--color-destructive-foreground)] [--badge-ink:var(--color-destructive)]",
+          "[--badge-solid:var(--color-destructive)] [--badge-on-solid:var(--color-destructive-foreground)] [--badge-ink:var(--color-destructive)] [--badge-line:var(--color-destructive)]",
         muted:
           "[--badge-solid:var(--color-muted-foreground)] [--badge-on-solid:var(--color-background)] [--badge-ink:var(--color-muted-foreground)]",
       },

@@ -15,17 +15,28 @@ import { cn } from "../../lib/utils";
  */
 type TabsSize = "default" | "sm";
 
+/**
+ * How a strip looks. `pill` is the inset tray of filled tabs. `underline` is a
+ * page's views: a full-width strip on its own rule, each tab plain text, the
+ * open one bold with a primary rule under it, as a page header's tabs are drawn.
+ */
+type TabsVariant = "pill" | "underline";
+
 const TabsSizeContext = React.createContext<TabsSize>("default");
+const TabsVariantContext = React.createContext<TabsVariant>("pill");
 
 const Tabs = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root> & {
     size?: TabsSize;
+    variant?: TabsVariant;
   }
->(({ size = "default", ...props }, ref) => (
-  <TabsSizeContext.Provider value={size}>
-    <TabsPrimitive.Root ref={ref} {...props} />
-  </TabsSizeContext.Provider>
+>(({ size = "default", variant = "pill", ...props }, ref) => (
+  <TabsVariantContext.Provider value={variant}>
+    <TabsSizeContext.Provider value={size}>
+      <TabsPrimitive.Root ref={ref} {...props} />
+    </TabsSizeContext.Provider>
+  </TabsVariantContext.Provider>
 ));
 Tabs.displayName = TabsPrimitive.Root.displayName;
 
@@ -34,6 +45,7 @@ const TabsList = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>
 >(({ className, ...props }, ref) => {
   const size = React.useContext(TabsSizeContext);
+  const variant = React.useContext(TabsVariantContext);
   return (
     <TabsPrimitive.List
       ref={ref}
@@ -41,7 +53,11 @@ const TabsList = React.forwardRef<
         "inline-flex items-center justify-center text-muted-foreground",
         // The list is the control: its height is on the scale, so it lines up
         // with a button or search beside it. The default's triggers sit inset.
-        size === "sm" ? "h-control-sm gap-1" : "h-control-md rounded-lg bg-muted p-0.5",
+        variant === "underline"
+          ? "flex h-control-lg w-full shrink-0 items-stretch justify-start gap-0.5 border-b px-4"
+          : size === "sm"
+            ? "h-control-sm gap-1"
+            : "h-control-md rounded-lg bg-muted p-0.5",
         className,
       )}
       {...props}
@@ -61,6 +77,21 @@ const TabsTrigger = React.forwardRef<
   }
 >(({ className, count, children, ...props }, ref) => {
   const size = React.useContext(TabsSizeContext);
+  const variant = React.useContext(TabsVariantContext);
+  if (variant === "underline")
+    return (
+      <TabsPrimitive.Trigger
+        ref={ref}
+        className={cn(
+          "inline-flex h-full items-center gap-2 whitespace-nowrap px-3 font-normal text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-[inset_0_-2px_0_var(--color-primary)]",
+          className,
+        )}
+        {...props}
+      >
+        {children}
+        {count != null ? <span className="text-sm font-normal text-muted-foreground">{count}</span> : null}
+      </TabsPrimitive.Trigger>
+    );
   return (
     <TabsPrimitive.Trigger
       ref={ref}
@@ -94,4 +125,4 @@ const TabsContent = React.forwardRef<
 ));
 TabsContent.displayName = TabsPrimitive.Content.displayName;
 
-export { Tabs, TabsList, TabsTrigger, TabsContent };
+export { Tabs, TabsList, TabsTrigger, TabsContent, type TabsVariant };

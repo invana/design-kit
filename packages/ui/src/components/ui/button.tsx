@@ -15,15 +15,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-[hsl(var(--primary)_/_var(--surface-alpha))] glassable text-primary-foreground shadow border border-primary/30 \
-          hover:border-primary/50 hover:shadow-lg \
+          "bg-[hsl(var(--primary)_/_var(--surface-alpha))] glassable text-primary-foreground border border-primary \
+          hover:bg-primary/90 \
           active:bg-[hsl(var(--primary)_/_var(--surface-alpha))]",
         destructive:
           "bg-[hsl(var(--destructive)_/_var(--surface-alpha))] glassable text-destructive-foreground shadow-sm border border-destructive/40 \
           hover:border-destructive/60 \
           active:bg-destructive/70",
         outline:
-          "bg-[hsl(var(--background)_/_var(--surface-alpha))] glassable border border-border \
+          "bg-transparent border border-border \
           hover:bg-[hsl(var(--accent)_/_var(--surface-alpha))] hover:text-accent-foreground \
           active:bg-[hsl(var(--accent)_/_var(--surface-alpha))]",
         secondary:

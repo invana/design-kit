@@ -44,7 +44,7 @@ export const Eyebrow = React.forwardRef<HTMLDivElement, EyebrowProps>(
     <div
       ref={ref}
       className={cn(
-        "flex items-center gap-2 text-sm font-semibold uppercase tracking-wide",
+        "flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em]",
         tone === "muted" && "text-muted-foreground",
         tone === "foreground" && "text-foreground",
         tone === "accent" && "text-primary",
