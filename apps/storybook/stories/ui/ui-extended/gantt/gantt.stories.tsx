@@ -309,6 +309,9 @@ type Story = StoryObj<Args>;
  * worker slot held, what a layer was reached for — each with a `label` written in it and a `note`
  * under it, a `group` that `palette` paints, a `variant` (`outline` for time held, `dashed` for
  * time declared), and a hover card of its own when it has a `summary`, `result`, `error` or `log`.
+ * A surface that colours bars by what they are rather than how they ended sets each bar's
+ * `fill` (`bg-data-aqua` for an LLM call): it wins over the status and the `group`, a refusal
+ * included. `labelWidth` fixes the key column, so one run's axis does not shift from the next's.
  * Pick a row: the key is logged and the row stays lit; pick it again to clear.
  */
 export const GanttStory: Story = {

@@ -4,7 +4,7 @@ import { cn } from "../../lib/utils"
 
 export type LegendSwatchKind =
   | "dot"
-  /** A filled square — a column or a bar. */
+  /** A filled 10px square — a column or a bar. */
   | "box"
   /** A dashed square outline — a plan or a target a column stands inside. */
   | "outline"
@@ -66,7 +66,7 @@ function Swatch({ kind = "dot", color }: { kind?: LegendSwatchKind; color?: stri
       />
     )
   if (kind === "box")
-    return <span aria-hidden style={style} className="h-2 w-2.5 shrink-0 rounded-[1px] bg-current" />
+    return <span aria-hidden style={style} className="size-2.5 shrink-0 rounded-[2px] bg-current" />
   if (kind === "outline")
     return (
       <span

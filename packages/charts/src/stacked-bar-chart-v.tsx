@@ -143,7 +143,8 @@ export const StackedBarChartV = React.forwardRef<HTMLDivElement, StackedBarChart
         labels={data.map((d) => d.label)}
         height={height}
         ticks={ticks}
-        legend={series}
+        // Columns, so a square: a dot would name a mark the chart never draws.
+        legend={series.map((s) => ({ ...s, kind: "box" as const }))}
         empty={blank ? (empty ?? "Nothing counted in this period") : undefined}
         build={build}
         tooltip={(i) => ({

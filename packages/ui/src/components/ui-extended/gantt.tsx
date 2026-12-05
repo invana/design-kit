@@ -62,6 +62,13 @@ export interface GanttBar {
    */
   group?: string
   /**
+   * The class that paints it — `bg-data-aqua` — over its status fill and its
+   * `group`, a failure or a refusal included. For a surface that colours its
+   * bars by what they are (an LLM call, a query, a refused step) rather than
+   * by how they ended: the surface then owns the colour of every bar it sets.
+   */
+  fill?: string
+  /**
    * `solid` (the default) is spent time. `outline` is time held but not spent
    * — queued, waiting on a gate; `dashed` is time that may be spent — declared,
    * not yet dispatched.
@@ -831,8 +838,9 @@ export const Gantt = React.forwardRef<HTMLDivElement, GanttProps>(
                     // refusal keep their own colour over any group's — they are
                     // the bars a reader must not mistake for work done.
                     const fill =
-                      (b.status !== "failed" && b.status !== "refused" && b.bar.group != null && palette?.[b.bar.group]) ||
-                      BAR[b.status]
+                      b.bar.fill ??
+                      ((b.status !== "failed" && b.status !== "refused" && b.bar.group != null && palette?.[b.bar.group]) ||
+                        BAR[b.status])
                     const variant = VARIANT[b.bar.variant ?? "solid"]
                     const inside = contents[i]
                     const title =

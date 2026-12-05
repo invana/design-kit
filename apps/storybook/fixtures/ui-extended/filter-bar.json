@@ -36,6 +36,25 @@
     ]
   },
   {
+    "caption": "Reads all while unset",
+    "width": 560,
+    "summary": "312 runs",
+    "multi": [
+      { "label": "Agent:", "options": ["route-analyst", "flight-desk"], "value": [], "allLabel": "all" },
+      { "label": "Status:", "options": ["running", "answered", "refused"], "value": [], "allLabel": "all" },
+      {
+        "label": "When:",
+        "multiple": false,
+        "options": [
+          { "value": "today", "label": "Today" },
+          { "value": "week", "label": "This week" }
+        ],
+        "value": ["today"],
+        "allLabel": "all"
+      }
+    ]
+  },
+  {
     "caption": "Seamless, over a table",
     "width": 560,
     "seamless": true,

@@ -236,6 +236,21 @@
     ]
   },
   {
+    "caption": "Coloured by kind — a run's trace, the fill set per row",
+    "width": 760,
+    "title": "Steps · 6",
+    "aside": "15s",
+    "labelWidth": 300,
+    "tasks": [
+      { "key": "question", "status": "succeeded", "startMs": 0, "durationMs": 200, "fill": "bg-muted-foreground" },
+      { "key": "anthropic-main", "status": "succeeded", "startMs": 200, "durationMs": 3400, "fill": "bg-data-aqua" },
+      { "key": "case-files · find_records", "status": "succeeded", "startMs": 3600, "durationMs": 380, "fill": "bg-success" },
+      { "key": "anthropic-main · 2", "status": "succeeded", "startMs": 4000, "durationMs": 5200, "fill": "bg-data-aqua" },
+      { "key": "slack › post_message", "status": "refused", "startMs": 9200, "durationMs": 400, "fill": "bg-destructive" },
+      { "key": "answer", "status": "succeeded", "startMs": 9600, "durationMs": 300, "fill": "bg-muted-foreground" }
+    ]
+  },
+  {
     "caption": "Live — a run streaming its steps",
     "width": 420,
     "live": true,

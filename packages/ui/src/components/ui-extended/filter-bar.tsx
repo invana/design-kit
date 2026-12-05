@@ -187,6 +187,13 @@ export interface MultiFilterChipProps {
    * picking a choice replaces the last and picking it again clears it.
    */
   multiple?: boolean
+  /**
+   * What the chip reads while nothing is picked — `all`, `any time`. The chip
+   * then shows the dimension and that word, `Agent: all`, rather than the bare
+   * dimension, so a bar of unset chips still says what each one covers. It is
+   * not a value: the chip stays inactive and carries no ×.
+   */
+  allLabel?: React.ReactNode
 }
 
 /**
@@ -200,13 +207,14 @@ export function MultiFilterChip({
   value,
   onChange,
   multiple = true,
+  allLabel,
 }: MultiFilterChipProps) {
   const choices = options.map((o) =>
     typeof o === "string" ? { value: o, label: o } : { value: o.value, label: o.label ?? o.value },
   )
   const shown =
     value.length === 0
-      ? undefined
+      ? allLabel
       : value.length === 1
         ? (choices.find((c) => c.value === value[0])?.label ?? value[0])
         : `${value.length} selected`

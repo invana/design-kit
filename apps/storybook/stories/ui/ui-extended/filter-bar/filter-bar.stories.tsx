@@ -29,6 +29,8 @@ interface Multi {
   options: FilterChipOption[];
   value: string[];
   multiple?: boolean;
+  /** What the chip reads while unset — `all`. */
+  allLabel?: string;
 }
 
 interface FilterVariant extends Variant {
@@ -59,7 +61,7 @@ interface Args {
 }
 
 const multiCall = (m: Multi, i: number) =>
-  `  <MultiFilterChip label="${m.label}" options={options${i}} value={value${i}} onChange={setValue${i}}${m.multiple === false ? ' multiple={false}' : ''} />`;
+  `  <MultiFilterChip label="${m.label}" options={options${i}} value={value${i}} onChange={setValue${i}}${m.multiple === false ? ' multiple={false}' : ''}${m.allLabel ? ` allLabel="${m.allLabel}"` : ''} />`;
 
 function code(v: FilterVariant) {
   if (v.chips && v.closable)
@@ -195,6 +197,7 @@ function Menus({ v, args, log }: { v: FilterVariant; args: Args; log: Log }) {
             label={m.label}
             options={m.options}
             multiple={m.multiple}
+            allLabel={m.allLabel}
             value={values[i]!}
             onChange={(next) => {
               args.onChange(next);
@@ -235,7 +238,8 @@ function Menus({ v, args, log }: { v: FilterVariant; args: Args; log: Log }) {
  *
  * `MultiFilterChip` is a `FilterChip` with its menu: many picks by default — the chip reads the one
  * value, or `2 selected` — or one at a time with `multiple={false}`, where picking the current
- * choice again clears it. The tables' filter row is built from these.
+ * choice again clears it. The tables' filter row is built from these. With `allLabel` an unset chip
+ * reads `Agent: all` instead of the bare dimension — still inactive, still without a ×.
  *
  * Over a table (`seamless`) the table is the frame: no rule under the bar, and its search and
  * summary flush with the table's edges. Type or pick there and the rows under it narrow.
