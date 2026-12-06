@@ -199,7 +199,9 @@ export interface ComposerBarProps {
 /**
  * The composer, drawn from the spec's `composer`: the context chips, the
  * prompt, the toolbar's controls and readouts, attach, and send as an icon —
- * or stop while a run is in flight. A pick that sets a placeholder or mono
+ * or stop while a run is in flight. Held (`composer.held`), the turn waits on
+ * the person: nothing is sent, the controls are fixed, and the reason shows
+ * beside **Stop**. A pick that sets a placeholder or mono
  * type (a query language) changes the prompt box to match.
  */
 export function ComposerBar({ isRunning, onStop }: ComposerBarProps) {
@@ -208,6 +210,9 @@ export function ComposerBar({ isRunning, onStop }: ComposerBarProps) {
   const controls = composer?.controls ?? []
   const readouts = composer?.readouts ?? []
   const context = composer?.context ?? []
+  const held = composer?.held
+  // In flight or held on the person: nothing is sent, and Stop ends the turn.
+  const busy = isRunning || !!held
   const [draft, setDraft] = React.useState("")
   const [files, setFiles] = React.useState<File[]>([])
   // Only what the analyst picked is held; every other control reads its
@@ -285,7 +290,7 @@ export function ComposerBar({ isRunning, onStop }: ComposerBarProps) {
         onKeyDown={(e) => {
           if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
             e.preventDefault()
-            if (!isRunning) send()
+            if (!busy) send()
           }
         }}
         className={cn(
@@ -302,7 +307,7 @@ export function ComposerBar({ isRunning, onStop }: ComposerBarProps) {
                 control={c}
                 value={settings[c.id] ?? ""}
                 onValueChange={(v) => setting(c.id, v)}
-                disabled={isRunning}
+                disabled={busy}
               />
             </span>
           ))}
@@ -337,7 +342,13 @@ export function ComposerBar({ isRunning, onStop }: ComposerBarProps) {
           </>
         ) : null}
         {spec.budget ? <Budget used={spec.budget.used} limit={spec.budget.limit} /> : null}
-        {isRunning ? (
+        {held ? (
+          <span role="status" className="inline-flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
+            <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-warning" />
+            <span className="truncate">{held}</span>
+          </span>
+        ) : null}
+        {busy ? (
           <Button size="icon-sm" variant="outline" className="shrink-0" onClick={onStop} aria-label="Stop" title="Stop">
             {icons.stop}
           </Button>

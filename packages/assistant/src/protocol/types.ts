@@ -508,4 +508,10 @@ export interface ComposerSpec {
   context?: ComposerContext[]
   /** Offer attaching files; `accept` is the input's accept list. */
   attach?: boolean | { accept?: string; multiple?: boolean }
+  /**
+   * Why the turn is held on the person — `Waiting for your approval`. Set, the
+   * prompt cannot be sent and the controls are fixed; the reason shows beside
+   * **Stop**, which ends the turn. Unset once the turn goes on.
+   */
+  held?: string
 }

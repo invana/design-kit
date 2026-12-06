@@ -113,7 +113,7 @@ export const ApprovalCard = React.forwardRef<HTMLDivElement, ApprovalCardProps>(
         </dl>
         {pending ? (
           <>
-            <span className="flex flex-wrap gap-1.5">
+            <span aria-busy={busy || undefined} className="flex flex-wrap gap-1.5">
               <Button size="xs" disabled={busy} onClick={onApproveOnce}>
                 Approve once
               </Button>

@@ -422,6 +422,8 @@ export interface ApprovalOptions {
   outcome?: string
   /** Offer **Approve for this conversation**. @default true */
   session?: boolean
+  /** A decision is on its way: the buttons wait. */
+  busy?: boolean
 }
 export interface InterpretationOptions {
   question?: string

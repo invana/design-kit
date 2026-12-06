@@ -46,8 +46,9 @@ type Story = StoryObj<Args>;
  * A tool call its job sets to **Ask**, in the thread where the call stands:
  * the tool, its verb and the arguments exactly as they will run. It replies
  * `once` (**Approve once**), `session` (**Approve for this conversation**) or
- * `deny` (**Deny**). Answered or expired, it says what happened; a tool that
- * cannot be undone carries the mark.
+ * `deny` (**Deny**). While the decision is on its way (`busy`) it stays
+ * open and its buttons wait. Answered or expired, it says what happened; a
+ * tool that cannot be undone carries the mark.
  */
 export const Approval: Story = {
   render: ({ variant, onAction }) => (
@@ -62,6 +63,10 @@ export const Approval: Story = {
       await userEvent.click(waiting.getByRole('button', { name: 'Approve once' }));
       await expect(args.onAction).toHaveBeenCalledWith('reply', 'once');
       await expect(waiting.getByText('Approved')).toBeVisible();
+    });
+    await step('While a decision is on its way, every button waits', async () => {
+      for (const name of ['Approve once', 'Approve for this conversation', 'Deny'])
+        await expect(cell('Deciding').getByRole('button', { name })).toBeDisabled();
     });
     await step('A settled request offers nothing', async () => {
       await expect(cell('Approved').queryByRole('button', { name: 'Approve once' })).toBeNull();
