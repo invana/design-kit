@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, within } from 'storybook/test';
 import {
   ChatSession as ChatSessionView,
   type ChatSessionProps,
@@ -15,7 +15,6 @@ import {
 import { CONVERSATIONS, DUB_DELAYS_RUN } from '@invana/assistant/fixtures';
 
 import data from '../../../../fixtures/assistant/chat-session.json';
-import forked from '../../../../fixtures/assistant/forked-conversation.json';
 import { CHAT_ICONS, chatCallbacks } from '../../chat-kit';
 
 /**
@@ -156,7 +155,7 @@ function Host({ spec, run, board, width, json, onEvent, ...handlers }: Args) {
 }
 
 const meta = {
-  title: 'Assistant/Conversations/ChatSession',
+  title: 'Assistant/Conversations/ChatSession/Live Run',
   parameters: { layout: 'padded' },
   args: {
     spec: CONVERSATIONS.dubDelays,
@@ -191,7 +190,7 @@ type Story = StoryObj<Args>;
  * both, or edit the spec, the run or the board in Controls; drop the `agent`
  * control from the spec to see the composer without agents.
  */
-export const ChatSession: Story = {
+export const LiveRun: Story = {
   render: (args) => <Host {...args} />,
   play: async ({ canvasElement, step }) => {
     const c = within(canvasElement);
@@ -202,149 +201,6 @@ export const ChatSession: Story = {
     await step('The composer offers the World’s models, and the budget', async () => {
       await expect(c.getByRole('button', { name: 'Models this World allows' })).toHaveTextContent('claude-opus-5-5');
       await expect(c.getByRole('img', { name: 'Token budget used' })).toBeInTheDocument();
-    });
-  },
-};
-
-/**
- * A forked conversation: the turns it carries on from sit above a **note**, a
- * line across the thread that is nobody's turn, and its own turns follow. The
- * note's link sends `{ type: "action", turn, action }`; here, opening the board
- * it was forked from. A note with no action is words alone, as for turns that
- * were cleared.
- */
-export const Forked: Story = {
-  args: { onEvent: fn() },
-  render: (args) => (
-    <div className="border border-border" style={{ width: 640, height: 640 }}>
-      <ChatSessionView
-        spec={forked as ConversationSpec}
-        icons={CHAT_ICONS}
-        // Offered, not urged: Fork from here shows while an answer is hovered or focused.
-        actions={[{ id: 'fork-here', label: 'Fork from here', icon: '⑂', reveal: 'hover' }, 'copy']}
-        onEvent={args.onEvent}
-      />
-    </div>
-  ),
-  play: async ({ canvasElement, args, step }) => {
-    const c = within(canvasElement);
-    await step('The note runs across the thread between the parent\'s turns and the fork\'s', async () => {
-      await expect(c.getByRole('separator')).toHaveTextContent('Forked after turn 1 from Busiest airports in Europe');
-    });
-    await step('Its link reports the action with the note\'s turn', async () => {
-      await userEvent.click(c.getByRole('button', { name: 'Busiest airports in Europe' }));
-      await expect(args.onEvent).toHaveBeenCalledWith({ type: 'action', turn: 'fork', action: 'open-parent' });
-    });
-    await step('A hover action takes no room until its answer is hovered or focused, then reports its turn', async () => {
-      await expect(c.queryByRole('button', { name: 'Fork from here' })).not.toBeInTheDocument();
-      // Focus inside the answer shows it as hovering does, and is what a keyboard reaches it by.
-      c.getAllByRole('button', { name: 'Copy' })[0]!.focus();
-      const fork = await c.findByRole('button', { name: 'Fork from here' });
-      await userEvent.click(fork);
-      await expect(args.onEvent).toHaveBeenCalledWith({ type: 'action', turn: 'a1', action: 'fork-here' });
-    });
-  },
-};
-
-const AGENT_ICON = 'M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.4 3.4l2 2M10.6 10.6l2 2M3.4 12.6l2-2M10.6 5.4l2-2';
-
-/** The panel's composer when the agent owns its LLM: who you talk to, and what it runs on. */
-const AGENT_COMPOSER: ConversationSpec['composer'] = {
-  placeholder: 'Ask a question',
-  label: 'Ask the assistant',
-  controls: [
-    {
-      id: 'agent',
-      label: 'Agent',
-      icon: AGENT_ICON,
-      value: 'explore',
-      note: 'The page opens its own assistant. Switching starts a new conversation.',
-      options: [
-        { value: 'explore', label: 'Explore', group: 'built in', hint: 'claude-sonnet-5-5' },
-        { value: 'model', label: 'Model', group: 'built in', hint: 'claude-sonnet-5-5' },
-        { value: 'hearing-brief', label: 'hearing-brief', group: 'yours', hint: 'ollama-home · llama3.1:70b' },
-      ],
-    },
-  ],
-  readouts: [
-    {
-      id: 'llm',
-      label: "The agent's LLM, change it on the agent",
-      text: 'claude-sonnet-5-5',
-      tone: 'warning',
-      toneLabel: 'Cloud',
-    },
-  ],
-};
-
-/**
- * The agent owns its LLM, so the composer offers the **agent** and only shows
- * what it runs on: the LLM's name in mono, a dot for where it sends
- * (amber Cloud, green Private). Picking another agent sends `setting`;
- * clicking the LLM sends `readout`, for the host to open the agent's LLM and
- * limits. Drawn at the panel's 400px.
- */
-export const AgentAndLlm: Story = {
-  args: { onEvent: fn() },
-  render: (args) => (
-    <div className="border border-border" style={{ width: 400, height: 520 }}>
-      <ChatSessionView
-        spec={{ ...(forked as ConversationSpec), composer: AGENT_COMPOSER }}
-        icons={CHAT_ICONS}
-        onEvent={args.onEvent}
-      />
-    </div>
-  ),
-  play: async ({ canvasElement, args, step }) => {
-    const c = within(canvasElement);
-    await step('The composer says the agent, and the LLM it runs on', async () => {
-      await expect(c.getByRole('button', { name: 'Agent' })).toHaveTextContent('Explore');
-      await expect(c.getByRole('button', { name: "The agent's LLM, change it on the agent" })).toHaveTextContent(
-        'claude-sonnet-5-5',
-      );
-      await expect(c.getByRole('img', { name: 'Cloud' })).toBeInTheDocument();
-    });
-    await step('The LLM is not a pick: a click reports where to change it', async () => {
-      await userEvent.click(c.getByRole('button', { name: "The agent's LLM, change it on the agent" }));
-      await expect(args.onEvent).toHaveBeenCalledWith({ type: 'readout', id: 'llm' });
-    });
-    await step('Send is an icon at the end of that row', async () => {
-      await expect(c.getByRole('button', { name: 'Send' })).not.toHaveTextContent('Send');
-    });
-  },
-};
-
-/**
- * A turn held on the person — a tool call its job sets to **Ask** — holds the
- * composer: `composer.held` is the reason, shown beside **Stop**. The prompt
- * cannot be sent and the controls are fixed until the host clears it; **Stop**
- * sends `stop` to end the turn.
- */
-export const Held: Story = {
-  args: { onEvent: fn() },
-  render: (args) => (
-    <div className="border border-border" style={{ width: 400, height: 520 }}>
-      <ChatSessionView
-        spec={{ ...(forked as ConversationSpec), composer: { ...AGENT_COMPOSER, held: 'Waiting for your approval' } }}
-        icons={CHAT_ICONS}
-        onEvent={args.onEvent}
-      />
-    </div>
-  ),
-  play: async ({ canvasElement, args, step }) => {
-    const c = within(canvasElement);
-    await step('The composer says why it is held, and offers Stop, not Send', async () => {
-      await expect(c.getByRole('status')).toHaveTextContent('Waiting for your approval');
-      await expect(c.queryByRole('button', { name: 'Send' })).toBeNull();
-      await expect(c.getByRole('button', { name: 'Agent' })).toBeDisabled();
-    });
-    await step('Enter sends nothing while held', async () => {
-      await userEvent.type(c.getByRole('textbox', { name: 'Ask the assistant' }), 'and Leith?{Enter}');
-      await expect(args.onEvent).not.toHaveBeenCalledWith(expect.objectContaining({ type: 'prompt' }));
-    });
-    await step('Stop ends the turn', async () => {
-      await userEvent.click(c.getByRole('button', { name: 'Stop' }));
-      await expect(args.onEvent).toHaveBeenCalledWith({ type: 'stop' });
     });
   },
 };

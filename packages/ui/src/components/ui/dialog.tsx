@@ -32,6 +32,13 @@ const DialogOverlay = React.forwardRef<
 ))
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 
+/**
+ * The dialog's box. It is capped at the viewport's height less a margin, and is a column: put
+ * long content in a `DialogBody` between `DialogHeader` and `DialogFooter` and only the body
+ * scrolls, the header and footer staying on screen. A `<form>` (or a `FieldGroup`) may wrap the
+ * three — every element between the content and its body becomes a shrinking column, so the cap
+ * reaches the body however deep it is nested.
+ */
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
@@ -44,7 +51,7 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-3.5 border border-border bg-popover text-popover-foreground px-5 py-0 shadow-2xl duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-surface",
+        "fixed left-[50%] top-[50%] z-50 flex max-h-[calc(100dvh-4rem)] w-full max-w-lg flex-col [&_:has([data-slot=dialog-body])]:flex [&_:has([data-slot=dialog-body])]:min-h-0 [&_:has([data-slot=dialog-body])]:flex-col translate-x-[-50%] translate-y-[-50%] gap-3.5 border border-border bg-popover text-popover-foreground px-5 py-0 shadow-2xl duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-surface",
         className
       )}
       {...props}
@@ -73,6 +80,24 @@ const DialogHeader = ({
   />
 )
 DialogHeader.displayName = "DialogHeader"
+
+/**
+ * The part of a dialog that scrolls when its content outgrows the cap; `DialogHeader` above it and
+ * `DialogFooter` below it stay put. It is ruled edge to edge like them, and reaches a step past
+ * its own edges (padding pulled back by a negative margin, and as much scroll padding) so a
+ * focused field's ring at the top, bottom or sides is drawn, not clipped by the scroll.
+ */
+const DialogBody = ({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+  <div
+    data-slot="dialog-body"
+    className={cn("-mx-5 -my-1.5 min-h-0 overflow-y-auto px-5 py-1.5 scroll-py-1.5", className)}
+    {...props}
+  />
+)
+DialogBody.displayName = "DialogBody"
 
 const DialogFooter = ({
   className,
@@ -123,6 +148,7 @@ export {
   DialogClose,
   DialogContent,
   DialogHeader,
+  DialogBody,
   DialogFooter,
   DialogTitle,
   DialogDescription,

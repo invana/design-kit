@@ -10,5 +10,29 @@
     ],
     "cancel": "Cancel",
     "submit": "Save changes"
+  },
+  {
+    "caption": "Long content: the body scrolls",
+    "trigger": { "label": "Edit airport", "variant": "outline", "icon": "pencil" },
+    "title": "Edit airport",
+    "description": "Every property of the airport. The header and footer stay on screen; the fields scroll between them.",
+    "fields": [
+      { "id": "airport-code", "label": "Code", "value": "DUB" },
+      { "id": "airport-name", "label": "Name", "value": "Dublin Airport" },
+      { "id": "airport-city", "label": "City", "value": "Dublin" },
+      { "id": "airport-country", "label": "Country", "value": "Ireland" },
+      { "id": "airport-icao", "label": "ICAO", "value": "EIDW" },
+      { "id": "airport-region", "label": "Region", "value": "Leinster" },
+      { "id": "airport-time", "label": "Time zone", "value": "Europe/Dublin" },
+      { "id": "airport-latitude", "label": "Latitude", "value": "53.4213" },
+      { "id": "airport-longitude", "label": "Longitude", "value": "-6.2701" },
+      { "id": "airport-elevation", "label": "Elevation (ft)", "value": "242" },
+      { "id": "airport-runways", "label": "Runways", "value": "2" },
+      { "id": "airport-longest", "label": "Longest runway (ft)", "value": "10200" },
+      { "id": "airport-operator", "label": "Operator", "value": "daa" },
+      { "id": "airport-website", "label": "Website", "value": "dublinairport.com" }
+    ],
+    "cancel": "Cancel",
+    "submit": "Save airport"
   }
 ]
