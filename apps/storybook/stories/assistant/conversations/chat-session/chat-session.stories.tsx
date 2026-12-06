@@ -313,3 +313,38 @@ export const AgentAndLlm: Story = {
     });
   },
 };
+
+/**
+ * A turn held on the person — a tool call its job sets to **Ask** — holds the
+ * composer: `composer.held` is the reason, shown beside **Stop**. The prompt
+ * cannot be sent and the controls are fixed until the host clears it; **Stop**
+ * sends `stop` to end the turn.
+ */
+export const Held: Story = {
+  args: { onEvent: fn() },
+  render: (args) => (
+    <div className="border border-border" style={{ width: 400, height: 520 }}>
+      <ChatSessionView
+        spec={{ ...(forked as ConversationSpec), composer: { ...AGENT_COMPOSER, held: 'Waiting for your approval' } }}
+        icons={CHAT_ICONS}
+        onEvent={args.onEvent}
+      />
+    </div>
+  ),
+  play: async ({ canvasElement, args, step }) => {
+    const c = within(canvasElement);
+    await step('The composer says why it is held, and offers Stop, not Send', async () => {
+      await expect(c.getByRole('status')).toHaveTextContent('Waiting for your approval');
+      await expect(c.queryByRole('button', { name: 'Send' })).toBeNull();
+      await expect(c.getByRole('button', { name: 'Agent' })).toBeDisabled();
+    });
+    await step('Enter sends nothing while held', async () => {
+      await userEvent.type(c.getByRole('textbox', { name: 'Ask the assistant' }), 'and Leith?{Enter}');
+      await expect(args.onEvent).not.toHaveBeenCalledWith(expect.objectContaining({ type: 'prompt' }));
+    });
+    await step('Stop ends the turn', async () => {
+      await userEvent.click(c.getByRole('button', { name: 'Stop' }));
+      await expect(args.onEvent).toHaveBeenCalledWith({ type: 'stop' });
+    });
+  },
+};

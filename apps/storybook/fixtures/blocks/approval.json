@@ -14,6 +14,17 @@
     }
   },
   {
+    "caption": "Deciding",
+    "turn": { "id": "ask-deciding", "label": "answer" },
+    "spec": {
+      "tool": "slack › post_message",
+      "verb": "Create",
+      "args": [{ "name": "channel", "value": "#cases" }],
+      "note": "Sending your decision…",
+      "busy": true
+    }
+  },
+  {
     "caption": "Approved",
     "turn": { "id": "ask-approved", "label": "answer" },
     "state": "answered",

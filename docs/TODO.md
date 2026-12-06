@@ -310,7 +310,7 @@ One renderer file per kind in `blocks/src/blocks/`. `proposed` ids get a spec pa
 | multistep | `Record<askId, value>` | Questionnaire · ui; each step is an ask | `blocks/multistep.tsx` | done | today | 1 |
 | form | `Record<field, value>` — number, text, date, select, textarea, checkbox (`boolean`), radio; `required`, `disabled` | ObjectField · forms | `blocks/form.tsx` | done | next | 1 |
 | weights | `Record<objective, 0–100>` | WeightControl · ui | `blocks/weights.tsx` | todo | today | 4 |
-| approval | `approve \| reject` | ProposalCard · ui | `blocks/approval.tsx` | todo | today | – |
+| approval | `approve \| reject` | ApprovalCard · ui | `blocks/approval.tsx` | done | today | – |
 | interpretation (proposed) | `Record<slot, value>` | InterpretationStrip · blocks | `blocks/interpretation.tsx` | todo | today | 5 |
 | fork (proposed) | `readingId` | InterpretationFork · blocks | `blocks/fork.tsx` | todo | next | 5 |
 | plan (proposed) | `stepId[]` | PlanPreview · blocks | `blocks/plan.tsx` | todo | next | 5 |
