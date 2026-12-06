@@ -475,7 +475,7 @@ export interface ComposerReadout {
   id: string
   /** Its accessible name and tooltip — `The agent's LLM, change it on the agent`. */
   label: string
-  /** What it says, in mono — `anthropic-main · claude-sonnet-5-5`. */
+  /** What it says, in mono — `claude-sonnet-5-5`. */
   text: string
   /** A dot before the text, in a status tone — `warning` for Cloud, `success` for Private. */
   tone?: "success" | "warning" | "info" | "muted"
