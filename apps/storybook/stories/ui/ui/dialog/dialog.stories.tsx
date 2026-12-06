@@ -4,6 +4,7 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import {
   Button,
   Dialog as DialogRoot,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,
@@ -50,7 +51,7 @@ const meta = {
         transform: sourceFor(VARIANTS, (picked) =>
           snippets(
             [
-              "import {\n  Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,\n} from '@invana/ui';",
+              "import {\n  Button, Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,\n} from '@invana/ui';",
               "import { Input } from '@invana/forms';",
               "import { Field, FieldGroup, FieldLabel } from '@invana/forms';",
             ],
@@ -74,12 +75,14 @@ const meta = {
                 `      <DialogTitle>${v.title}</DialogTitle>`,
                 `      <DialogDescription>${v.description}</DialogDescription>`,
                 '    </DialogHeader>',
-                '    <FieldGroup>',
+                '    <DialogBody>',
+                '      <FieldGroup>',
                 ...v.fields.map(
                   (f) =>
-                    `      <Field><FieldLabel htmlFor="${f.id}">${f.label}</FieldLabel><Input id="${f.id}" value={values[${json(f.id)}]} onChange={(e) => setValues({ ...values, ${json(f.id)}: e.target.value })} /></Field>`,
+                    `        <Field><FieldLabel htmlFor="${f.id}">${f.label}</FieldLabel><Input id="${f.id}" value={values[${json(f.id)}]} onChange={(e) => setValues({ ...values, ${json(f.id)}: e.target.value })} /></Field>`,
                 ),
-                '    </FieldGroup>',
+                '      </FieldGroup>',
+                '    </DialogBody>',
                 '    <DialogFooter>',
                 `      <DialogClose asChild><Button variant="outline">${v.cancel}</Button></DialogClose>`,
                 `      <Button onClick={onSubmit}>${v.submit}</Button>`,
@@ -119,18 +122,20 @@ function Live({ v, args, log }: { v: DialogVariant; args: Args; log: Log }) {
           <DialogTitle>{v.title}</DialogTitle>
           <DialogDescription>{v.description}</DialogDescription>
         </DialogHeader>
-        <FieldGroup>
-          {v.fields.map((f) => (
-            <Field key={f.id}>
-              <FieldLabel htmlFor={f.id}>{f.label}</FieldLabel>
-              <Input
-                id={f.id}
-                value={values[f.id]}
-                onChange={(e) => setValues((all) => ({ ...all, [f.id]: e.target.value }))}
-              />
-            </Field>
-          ))}
-        </FieldGroup>
+        <DialogBody>
+          <FieldGroup>
+            {v.fields.map((f) => (
+              <Field key={f.id}>
+                <FieldLabel htmlFor={f.id}>{f.label}</FieldLabel>
+                <Input
+                  id={f.id}
+                  value={values[f.id]}
+                  onChange={(e) => setValues((all) => ({ ...all, [f.id]: e.target.value }))}
+                />
+              </Field>
+            ))}
+          </FieldGroup>
+        </DialogBody>
         <DialogFooter>
           <DialogClose asChild>
             <Button variant="outline">{v.cancel}</Button>
@@ -153,7 +158,9 @@ function Live({ v, args, log }: { v: DialogVariant; args: Args; log: Log }) {
 /**
  * A form over the page, from `fixtures/ui/dialog.json`. Open it from its trigger:
  * `onOpenChange` sends `true`. Edit a field and save: the story reports the values and closes
- * the dialog, as a consumer would; Cancel or Escape closes it with `false`.
+ * the dialog, as a consumer would; Cancel or Escape closes it with `false`. The fields sit in a
+ * `DialogBody`: the dialog is capped at the viewport, so in *Long content* only the body scrolls,
+ * the header and footer stay on screen, and a focused field at the body's edge keeps its ring.
  */
 export const Dialog: Story = {
   render: (args) => (
@@ -178,6 +185,32 @@ export const Dialog: Story = {
       await expect(args.onSubmit).toHaveBeenCalledWith({ 'dialog-name': 'Grace Hopper', 'dialog-username': '@ada' });
       await waitFor(() => expect(page.queryByRole('dialog')).toBeNull());
       await expect(cell.getByRole('list', { name: 'Events' })).toHaveTextContent('"dialog-name": "Grace Hopper"');
+    });
+    const long = VARIANTS[1];
+    await step('Long content: the dialog fits the viewport and only its body scrolls', async () => {
+      const longCell = within(within(canvasElement).getByRole('group', { name: long.caption }));
+      await userEvent.click(longCell.getByRole('button', { name: long.trigger.label }));
+      const dialog = await page.findByRole('dialog');
+      const body = dialog.querySelector<HTMLElement>('[data-slot="dialog-body"]')!;
+      const view = canvasElement.ownerDocument.defaultView!;
+      await waitFor(() => expect(dialog.getBoundingClientRect().bottom).toBeLessThanOrEqual(view.innerHeight));
+      await expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
+      await expect(page.getByRole('heading', { name: long.title })).toBeVisible();
+      await expect(page.getByRole('button', { name: long.submit })).toBeVisible();
+    });
+    await step('A focused field at either edge of the body keeps its ring inside the scroll', async () => {
+      const dialog = page.getByRole('dialog');
+      const body = dialog.querySelector<HTMLElement>('[data-slot="dialog-body"]')!;
+      // A field's ring reaches 4px past its box (the kit's widest: ring 2 + offset 2).
+      const first = page.getByLabelText(long.fields[0].label);
+      first.focus();
+      await expect(first.getBoundingClientRect().top - body.getBoundingClientRect().top).toBeGreaterThanOrEqual(4);
+      const last = page.getByLabelText(long.fields[long.fields.length - 1].label);
+      last.focus();
+      await waitFor(() =>
+        expect(body.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom).toBeGreaterThanOrEqual(4),
+      );
+      await expect(last).toHaveFocus();
     });
   },
 };

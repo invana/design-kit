@@ -1,0 +1,27 @@
+{
+  "placeholder": "Ask a question",
+  "label": "Ask the assistant",
+  "controls": [
+    {
+      "id": "agent",
+      "label": "Agent",
+      "icon": "M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.4 3.4l2 2M10.6 10.6l2 2M3.4 12.6l2-2M10.6 5.4l2-2",
+      "value": "explore",
+      "note": "The page opens its own assistant. Switching starts a new conversation.",
+      "options": [
+        { "value": "explore", "label": "Explore", "group": "built in", "hint": "claude-sonnet-5-5" },
+        { "value": "model", "label": "Model", "group": "built in", "hint": "claude-sonnet-5-5" },
+        { "value": "hearing-brief", "label": "hearing-brief", "group": "yours", "hint": "ollama-home · llama3.1:70b" }
+      ]
+    }
+  ],
+  "readouts": [
+    {
+      "id": "llm",
+      "label": "The agent's LLM, change it on the agent",
+      "text": "claude-sonnet-5-5",
+      "tone": "warning",
+      "toneLabel": "Cloud"
+    }
+  ]
+}

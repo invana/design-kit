@@ -132,9 +132,15 @@ export const AppLayoutV2: React.FC<AppLayoutV2Props> = ({
     setTreeHiddenState(next);
     onTreeHiddenChange?.(next);
   };
-  React.useEffect(() => {
-    if (!folded || !leftSection) setPeekOpen(false);
-  }, [folded, leftSection]);
+  // The peek closes when the rail stops being folded or loses its section, so folding again
+  // starts closed. Adjusted while rendering (React's "state from a prop change"), not in an
+  // effect, so no frame draws a peek that no longer applies.
+  const canPeek = folded && Boolean(leftSection);
+  const [couldPeek, setCouldPeek] = React.useState(canPeek);
+  if (canPeek !== couldPeek) {
+    setCouldPeek(canPeek);
+    if (!canPeek) setPeekOpen(false);
+  }
   React.useEffect(() => {
     if (!peekOpen) return;
     const onKey = (e: KeyboardEvent) => {
