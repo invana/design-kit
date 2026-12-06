@@ -92,5 +92,18 @@
         { "time": "+76.7s", "level": "info", "message": "cursor drained · 1,284 rows · 2.1s" }
       ]
     }
+  },
+  {
+    "caption": "Tool mode",
+    "props": {
+      "aria-label": "Mode for post_message",
+      "value": "ask",
+      "size": "xs",
+      "options": [
+        { "value": "allow", "label": "Allow", "tone": "success" },
+        { "value": "ask", "label": "Ask", "tone": "warning" },
+        { "value": "deny", "label": "Deny", "tone": "destructive" }
+      ]
+    }
   }
 ]

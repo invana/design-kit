@@ -245,3 +245,68 @@ export const Forked: Story = {
     });
   },
 };
+
+const AGENT_ICON = 'M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.4 3.4l2 2M10.6 10.6l2 2M3.4 12.6l2-2M10.6 5.4l2-2';
+
+/** The panel's composer when the agent owns its LLM: who you talk to, and what it runs on. */
+const AGENT_COMPOSER: ConversationSpec['composer'] = {
+  placeholder: 'Ask a question',
+  label: 'Ask the assistant',
+  controls: [
+    {
+      id: 'agent',
+      label: 'Agent',
+      icon: AGENT_ICON,
+      value: 'explore',
+      note: 'The page opens its own assistant. Switching starts a new conversation.',
+      options: [
+        { value: 'explore', label: 'Explore', group: 'built in', hint: 'anthropic-main · claude-sonnet-5-5' },
+        { value: 'model', label: 'Model', group: 'built in', hint: 'anthropic-main · claude-sonnet-5-5' },
+        { value: 'hearing-brief', label: 'hearing-brief', group: 'yours', hint: 'ollama-home · llama3.1:70b' },
+      ],
+    },
+  ],
+  readouts: [
+    {
+      id: 'llm',
+      label: "The agent's LLM, change it on the agent",
+      text: 'anthropic-main · claude-sonnet-5-5',
+      tone: 'warning',
+      toneLabel: 'Cloud',
+    },
+  ],
+};
+
+/**
+ * The agent owns its LLM, so the composer offers the **agent** and only shows
+ * what it runs on: the connection and LLM in mono, a dot for where it sends
+ * (amber Cloud, green Private). Picking another agent sends `setting`;
+ * clicking the LLM sends `readout`, for the host to open the agent's LLM and
+ * limits. Drawn at the panel's 400px.
+ */
+export const AgentAndLlm: Story = {
+  args: { onEvent: fn() },
+  render: (args) => (
+    <div className="border border-border" style={{ width: 400, height: 520 }}>
+      <ChatSessionView
+        spec={{ ...(forked as ConversationSpec), composer: AGENT_COMPOSER }}
+        icons={CHAT_ICONS}
+        onEvent={args.onEvent}
+      />
+    </div>
+  ),
+  play: async ({ canvasElement, args, step }) => {
+    const c = within(canvasElement);
+    await step('The composer says the agent, and the LLM it runs on', async () => {
+      await expect(c.getByRole('button', { name: 'Agent' })).toHaveTextContent('Explore');
+      await expect(c.getByRole('button', { name: "The agent's LLM, change it on the agent" })).toHaveTextContent(
+        'anthropic-main · claude-sonnet-5-5',
+      );
+      await expect(c.getByRole('img', { name: 'Cloud' })).toBeInTheDocument();
+    });
+    await step('The LLM is not a pick: a click reports where to change it', async () => {
+      await userEvent.click(c.getByRole('button', { name: "The agent's LLM, change it on the agent" }));
+      await expect(args.onEvent).toHaveBeenCalledWith({ type: 'readout', id: 'llm' });
+    });
+  },
+};

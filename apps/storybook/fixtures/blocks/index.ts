@@ -2,6 +2,7 @@ import type { AskState, BlockKind, BlockOptionsByKind, PageSpec, PatchScript } f
 import type { AnswerTurn } from '@invana/assistant';
 
 import activity from './activity.json';
+import approval from './approval.json';
 import bars from './bars.json';
 import cannot from './cannot.json';
 import caveat from './caveat.json';
@@ -93,6 +94,7 @@ export const BLOCK_VARIANTS = {
   multistep: as('multistep', multistep),
   narrative: as('narrative', narrative),
   proposal: as('proposal', proposal),
+  approval: as('approval', approval),
   quick: as('quick', quick),
   ranked: as('ranked', ranked),
   record: as('record', record),

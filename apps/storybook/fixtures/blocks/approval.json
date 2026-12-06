@@ -1,0 +1,52 @@
+[
+  {
+    "caption": "Waiting for you",
+    "turn": { "id": "ask-post", "label": "answer" },
+    "spec": {
+      "tool": "slack › post_message",
+      "verb": "Create",
+      "reason": "Ask in Case analysts: Explore wants to call it with",
+      "args": [
+        { "name": "channel", "value": "#cases" },
+        { "name": "text", "value": "Due next week, case 114: Anna Berg on 8 Dec, Tom Reid on 9 Dec, Leith Sheriff Court" }
+      ],
+      "note": "Expires in 23 h. Slack gets PERSON_1 and PERSON_2: its cap holds Person.name at Masked."
+    }
+  },
+  {
+    "caption": "Approved",
+    "turn": { "id": "ask-approved", "label": "answer" },
+    "state": "answered",
+    "value": "once",
+    "spec": {
+      "tool": "slack › post_message",
+      "verb": "Create",
+      "args": [{ "name": "channel", "value": "#cases" }],
+      "outcome": "Approved once by you · 09:03 · sent to Slack"
+    }
+  },
+  {
+    "caption": "Denied, a tool that cannot be undone",
+    "turn": { "id": "ask-denied", "label": "answer" },
+    "state": "answered",
+    "value": "deny",
+    "spec": {
+      "tool": "slack › delete_message",
+      "verb": "Delete",
+      "destructive": true,
+      "args": [{ "name": "ts", "value": "1733481600.000200" }],
+      "outcome": "Denied by you · 09:05 · nothing was sent"
+    }
+  },
+  {
+    "caption": "Expired",
+    "turn": { "id": "ask-expired", "label": "answer" },
+    "state": "expired",
+    "spec": {
+      "tool": "slack › post_message",
+      "verb": "Create",
+      "args": [{ "name": "channel", "value": "#cases" }],
+      "outcome": "Expired after 24 h · nothing was sent · the turn stopped"
+    }
+  }
+]

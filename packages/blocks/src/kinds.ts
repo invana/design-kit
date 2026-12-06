@@ -21,7 +21,7 @@ export const BLOCKS = [
   { id: "multistep", name: "Multi-step", returns: "Record<id, value>", tier: "today" },
   { id: "form", name: "Form", returns: "Record<field, value>", tier: "next" },
   { id: "weights", name: "Weights", returns: "Record<objective, 0–100>", tier: "today" },
-  { id: "approval", name: "Approval", returns: "approve | reject", tier: "today" },
+  { id: "approval", name: "Approval", returns: "once | session | deny", tier: "today" },
   { id: "interpretation", name: "Interpretation", returns: "Record<slot, value>", tier: "today" },
   { id: "fork", name: "Reading fork", returns: "readingId", tier: "next" },
   { id: "plan", name: "Plan preview", returns: "stepId[]", tier: "next" },

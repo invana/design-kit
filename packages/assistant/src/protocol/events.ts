@@ -2,8 +2,8 @@
  * Everything the analyst can do, as data. The component never acts on a
  * conversation itself: it reports an event, and the API answers with patches.
  *
- * Every event but `prompt`, `stop`, `setting`, `remove-context`, `history`, `new-conversation` and
- * `open-conversation` names the turn it came from.
+ * Every event but `prompt`, `stop`, `setting`, `readout`, `remove-context`, `history`,
+ * `new-conversation` and `open-conversation` names the turn it came from.
  */
 export type ConversationEvent =
   /**
@@ -42,6 +42,8 @@ export type ConversationEvent =
   | { type: "open-run"; turn: string; step?: string }
   /** A composer control changed — the mode, the model, the timeout. */
   | { type: "setting"; id: string; value: string }
+  /** A composer readout was clicked: the host opens where it is changed. */
+  | { type: "readout"; id: string }
   /** An answer's words were copied, as `text`. */
   | { type: "copy"; turn: string; text: string }
   /** An answer's steps were opened or folded. */
@@ -73,6 +75,7 @@ export const EVENT_TYPES = [
   "retry",
   "open-run",
   "setting",
+  "readout",
   "copy",
   "toggle-steps",
   "remove-context",

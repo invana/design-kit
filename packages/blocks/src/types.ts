@@ -399,10 +399,29 @@ export interface WeightsOptions {
   total?: number
   hint?: string
 }
+/**
+ * A tool call its job sets to **Ask**: the call exactly as it will run, for the
+ * person to approve once, for the conversation, or deny. Answered `once` or
+ * `session` it reads as approved, `deny` as denied; `expired` when nobody
+ * decided in time.
+ */
 export interface ApprovalOptions {
-  rows: { label: string; value: string }[]
-  consequence: string
-  actions: ActionOption[]
+  /** The tool, with its server when it has one — `slack › post_message`. */
+  tool: string
+  /** What the tool does to things — `Create`. */
+  verb?: string
+  /** The tool says it cannot be undone. */
+  destructive?: boolean
+  /** Why it waits — `Ask in Case analysts: Explore wants to call it with`. */
+  reason?: string
+  /** The arguments exactly as they will run, stand-ins swapped back for the reader. */
+  args: { name: string; value: string }[]
+  /** Under the buttons while it waits — when it expires, what the server gets. */
+  note?: string
+  /** Once settled, what happened — `Approved once by you · 09:03`. */
+  outcome?: string
+  /** Offer **Approve for this conversation**. @default true */
+  session?: boolean
 }
 export interface InterpretationOptions {
   question?: string
@@ -500,7 +519,7 @@ export interface AskValueByKind {
   multistep: Record<string, unknown>
   form: Record<string, unknown>
   weights: Record<string, number>
-  approval: "approve" | "reject"
+  approval: "once" | "session" | "deny"
   interpretation: Record<string, string>
   fork: string
   plan: string[]
