@@ -466,6 +466,23 @@ export interface ComposerControl {
   placeholder?: string
 }
 
+/**
+ * A fact the composer shows but does not offer — the LLM the picked agent runs
+ * on. Clicking it sends `readout` with its id, so the host can open where it is
+ * changed.
+ */
+export interface ComposerReadout {
+  id: string
+  /** Its accessible name and tooltip — `The agent's LLM, change it on the agent`. */
+  label: string
+  /** What it says, in mono — `anthropic-main · claude-sonnet-5-5`. */
+  text: string
+  /** A dot before the text, in a status tone — `warning` for Cloud, `success` for Private. */
+  tone?: "success" | "warning" | "info" | "muted"
+  /** What the dot means, read by screen readers — `Cloud`. */
+  toneLabel?: string
+}
+
 /** Something the analyst added for the assistant to look at — a type, a stitch — as a chip above the composer. */
 export interface ComposerContext {
   /** Sent with each prompt's `context`, and with `remove-context`. */
@@ -481,6 +498,8 @@ export interface ComposerSpec {
   /** The text box's accessible name — `Ask the assistant`. @default "Message" */
   label?: string
   controls?: ComposerControl[]
+  /** Facts after the controls, read-only — the LLM an agent runs on. */
+  readouts?: ComposerReadout[]
   /**
    * What the next prompt is about, as removable chips above the composer.
    * Their ids go with the prompt as `context`; a chip's × sends

@@ -2,7 +2,7 @@ import * as React from "react"
 import { Button, cn, Popover, PopoverContent, PopoverTrigger } from "@invana/ui"
 import { colorVarByString } from "@invana/styling/color"
 
-import type { ComposerContext, ComposerControl, ComposerSpec } from "../../protocol/types"
+import type { ComposerContext, ComposerControl, ComposerReadout, ComposerSpec } from "../../protocol/types"
 import { useChatSessionContext } from "./context"
 import { LABEL } from "./steps"
 
@@ -162,6 +162,35 @@ export function initialSettings(composer: ComposerSpec | undefined): Record<stri
   return out
 }
 
+const READOUT_DOT = {
+  success: "bg-success",
+  warning: "bg-warning",
+  info: "bg-info",
+  muted: "bg-muted-foreground",
+} as const
+
+/** A composer fact, read-only: a dot in its tone and the text in mono; a click sends `readout`. */
+export function Readout({ readout, onOpen }: { readout: ComposerReadout; onOpen: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label={readout.label}
+      title={readout.label}
+      onClick={onOpen}
+      className="inline-flex min-w-0 items-center gap-1.5 rounded-control px-1 py-0.5 text-muted-foreground hover:bg-accent hover:text-foreground"
+    >
+      {readout.tone ? (
+        <span
+          role="img"
+          aria-label={readout.toneLabel ?? readout.tone}
+          className={cn("size-1.5 shrink-0 rounded-full", READOUT_DOT[readout.tone])}
+        />
+      ) : null}
+      <span className="truncate font-mono text-xs">{readout.text}</span>
+    </button>
+  )
+}
+
 export interface ComposerBarProps {
   isRunning: boolean
   onStop: () => void
@@ -177,6 +206,7 @@ export function ComposerBar({ isRunning, onStop }: ComposerBarProps) {
   const { spec, emit, icons, setComposer } = useChatSessionContext()
   const composer = spec.composer
   const controls = composer?.controls ?? []
+  const readouts = composer?.readouts ?? []
   const context = composer?.context ?? []
   const [draft, setDraft] = React.useState("")
   const [files, setFiles] = React.useState<File[]>([])
@@ -264,15 +294,22 @@ export function ComposerBar({ isRunning, onStop }: ComposerBarProps) {
         )}
       />
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-        {controls.map((c) => (
-          <ControlMenu
-            key={c.id}
-            control={c}
-            value={settings[c.id] ?? ""}
-            onValueChange={(v) => setting(c.id, v)}
-            disabled={isRunning}
-          />
-        ))}
+        {/* One row that shrinks: a readout truncates beside the controls rather than wrapping under them. */}
+        <div className="flex min-w-0 flex-1 items-center gap-x-3">
+          {controls.map((c) => (
+            <span key={c.id} className="flex shrink-0">
+              <ControlMenu
+                control={c}
+                value={settings[c.id] ?? ""}
+                onValueChange={(v) => setting(c.id, v)}
+                disabled={isRunning}
+              />
+            </span>
+          ))}
+          {readouts.map((r) => (
+            <Readout key={r.id} readout={r} onOpen={() => emit({ type: "readout", id: r.id })} />
+          ))}
+        </div>
         {attach ? (
           <>
             <input
@@ -299,7 +336,6 @@ export function ComposerBar({ isRunning, onStop }: ComposerBarProps) {
             </button>
           </>
         ) : null}
-        <span className="grow" />
         {spec.budget ? <Budget used={spec.budget.used} limit={spec.budget.limit} /> : null}
         {isRunning ? (
           <Button size="sm" variant="outline" onClick={onStop}>

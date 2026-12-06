@@ -2,6 +2,7 @@ export * from './absence-note';
 export * from './access-level';
 export * from './access-level-picker';
 export * from './address-chip';
+export * from './approval-card';
 export * from './agent-chip';
 export * from './agent-header';
 export * from './annotation-card';

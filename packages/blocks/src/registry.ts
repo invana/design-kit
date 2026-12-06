@@ -19,6 +19,7 @@ import { MultiAsk } from "./blocks/multi"
 import { MultistepAsk } from "./blocks/multistep"
 import { NarrativeBlock } from "./blocks/narrative"
 import { ProposalBlock } from "./blocks/proposal"
+import { ApprovalAsk } from "./blocks/approval"
 import { QuickAsk } from "./blocks/quick"
 import { RankedBlock } from "./blocks/ranked"
 import { RecordBlock } from "./blocks/record"
@@ -49,7 +50,7 @@ export const BLOCK_RENDERERS: BlockRenderers = {
   multistep: MultistepAsk,
   form: FormAsk,
   weights: null,
-  approval: null,
+  approval: ApprovalAsk,
   interpretation: null,
   fork: null,
   plan: null,

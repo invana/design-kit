@@ -1,0 +1,15 @@
+{
+  "tool": "slack › post_message",
+  "verb": "Create",
+  "reason": "Ask in Case analysts: Explore wants to call it with",
+  "args": [
+    { "name": "channel", "value": "#cases" },
+    { "name": "text", "value": "Due next week, case 114: Anna Berg on 8 Dec, Tom Reid on 9 Dec, Leith Sheriff Court" }
+  ],
+  "note": "Expires in 23 h. Slack gets PERSON_1 and PERSON_2: its cap holds Person.name at Masked.",
+  "outcomes": {
+    "approved": "Approved once by you · 09:03 · sent to Slack",
+    "denied": "Denied by you · 09:03 · nothing was sent",
+    "expired": "Expired after 24 h · nothing was sent · the turn stopped"
+  }
+}
