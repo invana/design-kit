@@ -198,8 +198,8 @@ export interface ComposerBarProps {
 
 /**
  * The composer, drawn from the spec's `composer`: the context chips, the
- * prompt, the toolbar's controls at the start and end, attach, and send — or
- * stop while a run is in flight. A pick that sets a placeholder or mono
+ * prompt, the toolbar's controls and readouts, attach, and send as an icon —
+ * or stop while a run is in flight. A pick that sets a placeholder or mono
  * type (a query language) changes the prompt box to match.
  */
 export function ComposerBar({ isRunning, onStop }: ComposerBarProps) {
@@ -338,12 +338,19 @@ export function ComposerBar({ isRunning, onStop }: ComposerBarProps) {
         ) : null}
         {spec.budget ? <Budget used={spec.budget.used} limit={spec.budget.limit} /> : null}
         {isRunning ? (
-          <Button size="sm" variant="outline" onClick={onStop}>
-            Stop
+          <Button size="icon-sm" variant="outline" className="shrink-0" onClick={onStop} aria-label="Stop" title="Stop">
+            {icons.stop}
           </Button>
         ) : (
-          <Button size="sm" onClick={send} disabled={!draft.trim() && !files.length}>
-            Send
+          <Button
+            size="icon-sm"
+            className="shrink-0"
+            onClick={send}
+            disabled={!draft.trim() && !files.length}
+            aria-label="Send"
+            title="Send"
+          >
+            {icons.send}
           </Button>
         )}
       </div>

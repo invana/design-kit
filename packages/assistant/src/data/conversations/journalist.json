@@ -571,6 +571,27 @@
           }
         ]
       },
+      { "id": "t16a", "role": "analyst", "text": "Email the legal desk that the Offshore links board is ready for review." },
+      {
+        "id": "t16b",
+        "role": "assistant",
+        "kind": "ask",
+        "stage": "act",
+        "state": "answered",
+        "ask": {
+          "kind": "approval",
+          "tool": "mail › send_message",
+          "verb": "Create",
+          "reason": "Ask in Story team: the assistant wants to call it with",
+          "args": [
+            { "name": "to", "value": "legal-desk@harrow-story.example" },
+            { "name": "subject", "value": "Ready for review: Offshore links" },
+            { "name": "body", "value": "The Offshore links board in Harrow care contracts is ready for review by 9 Oct." }
+          ],
+          "outcome": "Approved once by you · 16:12 · sent"
+        },
+        "value": "once"
+      },
       {
         "id": "t17",
         "role": "assistant",
