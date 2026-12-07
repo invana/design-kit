@@ -300,5 +300,40 @@
         ]
       }
     ]
+  },
+  {
+    "caption": "Tiles — tabs that hold any content",
+    "wide": true,
+    "groups": [
+      {
+        "variant": "tiles",
+        "tabs": [
+          {
+            "value": "model",
+            "label": "Model",
+            "description": "Your datasets, stitched into one model.",
+            "body": "Define it once. Every dataset, person and agent uses it."
+          },
+          {
+            "value": "ask",
+            "label": "Ask",
+            "description": "Plain words in, a live board out.",
+            "body": "Every number in the narrative points at a live panel."
+          },
+          {
+            "value": "trust",
+            "label": "Trust",
+            "description": "Allow, ask or deny every tool an agent can call.",
+            "body": "You decide, tool by tool: Allow, Ask or Deny."
+          },
+          {
+            "value": "privacy",
+            "label": "Privacy",
+            "description": "You decide what each agent sees, and where it is sent.",
+            "body": "Each agent sees only what its policy allows, and goes only where you send it."
+          }
+        ]
+      }
+    ]
   }
 ]

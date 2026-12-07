@@ -19,8 +19,11 @@ type TabsSize = "default" | "sm";
  * How a strip looks. `pill` is the inset tray of filled tabs. `underline` is a
  * page's views: a full-width strip on its own rule, each tab plain text, the
  * open one bold with a primary rule under it, as a page header's tabs are drawn.
+ * `tiles` is a strip whose tabs hold any content — a title over a line, an
+ * icon, a figure — laid out as given and wrapping; the open tile is tinted
+ * primary with the primary rule under it, so a tall tab still reads as chosen.
  */
-type TabsVariant = "pill" | "underline";
+type TabsVariant = "pill" | "underline" | "tiles";
 
 const TabsSizeContext = React.createContext<TabsSize>("default");
 const TabsVariantContext = React.createContext<TabsVariant>("pill");
@@ -55,7 +58,9 @@ const TabsList = React.forwardRef<
         // with a button or search beside it. The default's triggers sit inset.
         variant === "underline"
           ? "flex h-control-lg w-full shrink-0 items-stretch justify-start gap-0.5 border-b px-4"
-          : size === "sm"
+          : variant === "tiles"
+            ? "flex h-auto w-full items-stretch justify-start gap-0.5 border-b"
+            : size === "sm"
             ? "h-control-sm gap-1"
             : "h-control-md rounded-lg bg-muted p-0.5",
         className,
@@ -78,6 +83,20 @@ const TabsTrigger = React.forwardRef<
 >(({ className, count, children, ...props }, ref) => {
   const size = React.useContext(TabsSizeContext);
   const variant = React.useContext(TabsVariantContext);
+  if (variant === "tiles")
+    return (
+      <TabsPrimitive.Trigger
+        ref={ref}
+        className={cn(
+          "flex flex-1 basis-0 flex-col items-stretch justify-start gap-1 whitespace-normal px-3 py-3 text-left font-normal text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/10 data-[state=active]:text-foreground data-[state=active]:shadow-[inset_0_-2px_0_var(--color-primary)]",
+          className,
+        )}
+        {...props}
+      >
+        {children}
+        {count != null ? <span className="text-sm font-normal text-muted-foreground">{count}</span> : null}
+      </TabsPrimitive.Trigger>
+    );
   if (variant === "underline")
     return (
       <TabsPrimitive.Trigger

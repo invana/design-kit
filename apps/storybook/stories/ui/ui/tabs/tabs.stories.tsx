@@ -23,6 +23,8 @@ interface Tab {
   label: string;
   /** A muted figure after the label: what the view holds. */
   count?: string;
+  /** Story data, not a prop: a muted line under the label, passed as the tab's own content. */
+  description?: string;
   body: string;
 }
 
@@ -35,8 +37,8 @@ interface Group {
   /** The list stretches to the container and the triggers share it. */
   fullWidth?: boolean;
   size?: 'default' | 'sm';
-  /** `underline`: a page's views on their own rule. */
-  variant?: 'pill' | 'underline';
+  /** `underline`: a page's views on their own rule. `tiles`: tabs that hold any content. */
+  variant?: 'pill' | 'underline' | 'tiles';
   tabs: Tab[];
 }
 
@@ -70,7 +72,10 @@ function code(g: Group) {
     `<Tabs${g.size ? ` size="${g.size}"` : ''}${g.variant ? ` variant="${g.variant}"` : ''} value={value} onValueChange={onValueChange}>`,
     `  <TabsList${stretch}>`,
     ...g.tabs.map(
-      (t) => `    <TabsTrigger value="${t.value}"${t.count ? ` count="${t.count}"` : ''}${grow}>${t.label}</TabsTrigger>`,
+      (t) =>
+        t.description
+          ? `    <TabsTrigger value="${t.value}"${grow}>\n      <span>${t.label}</span>\n      <TypographyMuted>${t.description}</TypographyMuted>\n    </TabsTrigger>`
+          : `    <TabsTrigger value="${t.value}"${t.count ? ` count="${t.count}"` : ''}${grow}>${t.label}</TabsTrigger>`,
     ),
     '  </TabsList>',
     ...g.tabs.map((t) => `  <TabsContent value="${t.value}">\n${body(t)}\n  </TabsContent>`),
@@ -133,7 +138,14 @@ function LiveTabs({ group, onValueChange, log }: { group: Group; onValueChange: 
             count={t.count}
             className={group.fullWidth ? 'flex-1' : undefined}
           >
-            {t.label}
+            {t.description ? (
+              <>
+                <span>{t.label}</span>
+                <TypographyMuted>{t.description}</TypographyMuted>
+              </>
+            ) : (
+              t.label
+            )}
           </TabsTrigger>
         ))}
       </TabsList>
