@@ -17,9 +17,13 @@ import { cn } from "../../lib/utils"
  * control radius, `rounded-control` (see `@invana/styling` › border radius).
  * Where round *is* the object — a count bubble on a nav item, a state marker —
  * that is `StatusDot` or an explicit `rounded-full`, never a badge variant.
+ *
+ * One line, always. A badge has a fixed height, so wrapped text would be cut off;
+ * in a narrow cell it keeps its width (`whitespace-nowrap`, `shrink-0`) and the
+ * cell's other content gives way.
  */
 const badgeVariants = cva(
-  "inline-flex items-center rounded-control border font-semibold transition-colors \
+  "inline-flex shrink-0 items-center whitespace-nowrap rounded-control border font-semibold transition-colors \
   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
   {
     variants: {

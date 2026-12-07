@@ -16,6 +16,8 @@ interface BadgeVariant extends Variant {
   sizes?: { badge: BadgeSpec; why: string }[];
   /** `variant` (the treatment) crossed with `tone` (the meaning). */
   tones?: { variants: Treatment[]; tones: Tone[] };
+  /** Drawn in a cell narrower than the badge: it stays on one line. */
+  narrow?: boolean;
 }
 
 const VARIANTS = data as BadgeVariant[];
@@ -60,7 +62,8 @@ type Story = StoryObj<Args>;
  * A short label on a thing — each treatment, both sizes, `variant` crossed with `tone`, and
  * the sets real screens use (status, priority, tags, counts), from `fixtures/ui/badge.json`.
  * `tone` is the meaning and `variant` the treatment; `secondary` and `destructive` are
- * already a colour, so `tone` does not apply to them. A badge takes no callbacks.
+ * already a colour, so `tone` does not apply to them. A badge takes no callbacks. A badge is
+ * always one line: in a cell narrower than its text it keeps its width instead of wrapping.
  */
 export const Badge: Story = {
   render: ({ variant }) => (
@@ -90,7 +93,7 @@ export const Badge: Story = {
             ))}
           </PropertyList>
         ) : (
-          <div>
+          <div className={v.narrow ? 'w-16' : undefined}>
             <Badges badges={v.badges ?? []} />
           </div>
         )
@@ -103,5 +106,7 @@ export const Badge: Story = {
       const cell = canvas.getByRole('group', { name: v.caption });
       for (const b of v.badges ?? []) await expect(cell).toHaveTextContent(b.label);
     }
+    const narrow = within(canvas.getByRole('group', { name: 'In a narrow space' })).getByText('index not declared');
+    await expect(narrow.scrollHeight).toBeLessThanOrEqual(narrow.clientHeight);
   },
 };
