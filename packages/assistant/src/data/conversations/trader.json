@@ -448,6 +448,14 @@
         },
         "blocks": [
           {
+            "kind": "alert",
+            "tone": "warning",
+            "title": "2 fields of order are hidden from the assistant by Desk cap.",
+            "cause": "counterparty · trader",
+            "actions": [{ "id": "open-policy", "label": "Open policy" }],
+            "code": "access.field"
+          },
+          {
             "kind": "table",
             "columns": [
               {

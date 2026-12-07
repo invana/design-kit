@@ -21,7 +21,7 @@ export const ANSWER_INTENTS = [
   { id: "spread", name: "The shape of the values", kinds: ["histogram", "box", "quantiles", "survival"] },
   { id: "relate", name: "How things connect", kinds: ["scatter", "correlation", "subgraph"] },
   { id: "stats", name: "Test and model results", kinds: ["test", "coef", "forest", "evidence", "modeleval"] },
-  { id: "trust", name: "Method, sources, scope and limits", kinds: ["method", "citations", "scope", "caveat", "cannot", "checks"] },
+  { id: "trust", name: "Method, sources, scope and limits", kinds: ["method", "citations", "scope", "caveat", "cannot", "alert", "checks"] },
   { id: "act", name: "A proposed action, or a file", kinds: ["proposal", "files"] },
   { id: "run.steps", name: "What the run did, in order", kinds: ["trace", "gantt"] },
   { id: "run.activity", name: "Which layers were busy", kinds: ["activity"] },

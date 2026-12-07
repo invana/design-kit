@@ -2,6 +2,7 @@ import type { AskState, BlockKind, BlockOptionsByKind, PageSpec, PatchScript } f
 import type { AnswerTurn } from '@invana/assistant';
 
 import activity from './activity.json';
+import alert from './alert.json';
 import approval from './approval.json';
 import bars from './bars.json';
 import cannot from './cannot.json';
@@ -76,6 +77,7 @@ const as = <K extends BlockKind>(_kind: K, data: unknown) => data as BlockVarian
 /** Every built kind's variants, keyed by kind. */
 export const BLOCK_VARIANTS = {
   activity: as('activity', activity),
+  alert: as('alert', alert),
   bars: as('bars', bars),
   cannot: as('cannot', cannot),
   caveat: as('caveat', caveat),

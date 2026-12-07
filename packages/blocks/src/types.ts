@@ -644,6 +644,22 @@ export interface FiltersOptions {
   actions: ActionOption[]
 }
 
+export type AlertTone = "error" | "warning" | "info"
+
+/** A problem the person can fix: who cannot do what, what blocks it, the fix first, the code small. */
+export interface AlertOptions {
+  /** `error` (the default) did not happen until fixed; `warning` happened partly; `info` waits on the person. */
+  tone?: AlertTone
+  /** Who cannot do what — `Claude can't reach Landscape.` */
+  title: string
+  /** What blocks it — `Cloud safe, the cap on rrmerugu-api-key, does not include it.` */
+  cause?: string
+  /** The fix first, then the rest — each sent as an `action` event with its id. An error's first is primary. */
+  actions?: ActionOption[]
+  /** The engine's code, small, for support — `access.hidden · cap`. */
+  code?: string
+}
+
 export interface CannotOptions {
   reason: string
   remedy: string
@@ -964,6 +980,7 @@ export interface AnswerOptionsByKind extends SharedAnswerOptions {
   markdown: MarkdownOptions
   filters: FiltersOptions
   cannot: CannotOptions
+  alert: AlertOptions
   caveat: CaveatOptions
   scope: ScopeOptions
   checks: { rows: { label: string; ok: boolean; count?: Figure }[] }
