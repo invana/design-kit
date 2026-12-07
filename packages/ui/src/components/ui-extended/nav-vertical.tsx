@@ -211,7 +211,7 @@ export const NavVertical: React.FC<NavVerticalProps> = ({
                         {expanded && group.label != null ? (
                           <Eyebrow className="truncate">{group.label}</Eyebrow>
                         ) : (
-                          <span className="mb-1 h-px w-5 bg-border" />
+                          <span className="mb-1 h-px w-4 bg-border" />
                         )}
                       </div>
                     ) : null}

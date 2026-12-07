@@ -273,9 +273,7 @@ export const NavItems: React.FC<NavItemsProps> = ({
   items,
   orientation = "horizontal",
   tooltipSide = orientation === "vertical" ? "right" : "bottom",
-  iconClassName = orientation === "vertical"
-    ? "w-5 h-5"
-    : "w-4 h-4 flex-shrink-0",
+  iconClassName = "size-4 shrink-0",
   variant = "nav",
   activeKey,
   onActiveChange,
@@ -382,14 +380,14 @@ export const NavItems: React.FC<NavItemsProps> = ({
     const isInteractive = Boolean(
       item.href || item.onClick || hasMenu || isTabs,
     );
-    // An expanded rail keeps the icon-only padding, so its icons sit where the
-    // folded rail's do and the rows keep their height.
+    // A rail's row is one fixed height, folded or open, so its icons sit where
+    // they are and only the label comes and goes.
     const padding =
       variant === "nav"
-        ? item.label && !showLabels
-          ? "px-3 py-1.5"
-          : isVertical && showLabels
-            ? "px-2 py-1.25"
+        ? isVertical
+          ? "h-8 px-2"
+          : item.label
+            ? "px-3 py-1.5"
             : "px-2 py-2"
         : "";
     // An open rail's row is a line of a list, not a capsule: hover and the open view are a quiet fill in the
@@ -422,8 +420,7 @@ export const NavItems: React.FC<NavItemsProps> = ({
     const label = text && (
       <span
         className={cn(
-          // `leading-5` is the icon's own height (`w-5 h-5`), so the label
-          // adds no height and the row — and its icon — sit as when folded.
+          // The row's height is fixed (`h-8`), so the label adds none.
           showLabels && "min-w-0 flex-1 truncate text-left leading-5",
           item.labelClassName,
         )}
