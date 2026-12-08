@@ -1,0 +1,41 @@
+[
+  {
+    "caption": "A model hidden by the LLM's cap",
+    "turn": { "id": "hidden-cap", "label": "alert" },
+    "spec": {
+      "tone": "error",
+      "title": "Claude can't reach Landscape.",
+      "cause": "Cloud safe, the cap on rrmerugu-api-key, does not include it.",
+      "actions": [
+        { "id": "fix", "label": "Fix: add Landscape at Metadata only" },
+        { "id": "open-policy", "label": "Open policy" },
+        { "id": "change-llm", "label": "Change the LLM" }
+      ],
+      "code": "access.hidden · cap"
+    }
+  },
+  {
+    "caption": "Fields hidden by their level",
+    "turn": { "id": "fields", "label": "alert" },
+    "spec": {
+      "tone": "warning",
+      "title": "2 fields of airport are hidden from Claude by Cloud safe.",
+      "cause": "owner · phone",
+      "actions": [{ "id": "open-policy", "label": "Open policy" }],
+      "code": "access.field"
+    }
+  },
+  {
+    "caption": "Another board's conversation",
+    "turn": { "id": "board", "label": "alert" },
+    "spec": {
+      "tone": "info",
+      "title": "Each board has its own conversation; this one belongs to Ports.",
+      "actions": [
+        { "id": "open-ports", "label": "Open Ports' conversation" },
+        { "id": "start-here", "label": "Start one on this board" }
+      ],
+      "code": "assistant.board_conversation"
+    }
+  }
+]

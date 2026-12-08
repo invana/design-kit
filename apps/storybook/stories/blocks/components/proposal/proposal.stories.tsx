@@ -48,8 +48,8 @@ type Story = StoryObj<Args>;
 /**
  * Something to write and what writing it does, with its actions, each sent as its id. A proposal of
  * several changes lists them as steps, each accepted or rejected on its own (`accept` / `reject`
- * with the step's id), with `Accept all` while more than one is open; a stale step says why, an
- * issue sits under its step. Bare: a conversation draws it in its own card, a board in a panel.
+ * with the step's id), with `Accept all` while more than one is open; a stale step says why and offers
+ * `ask-again`, a step may list what it would do as rows, an issue sits under its step. Bare: a conversation draws it in its own card, a board in a panel.
  */
 export const Proposal: Story = {
   render: ({ variant, onAction }) => (
@@ -71,6 +71,13 @@ export const Proposal: Story = {
       await expect(args.onAction).toHaveBeenCalledWith('accept', '1');
       await userEvent.click(steps.getByRole('button', { name: 'Reject airport.terminals: int' }));
       await expect(args.onAction).toHaveBeenCalledWith('reject', '3');
+    });
+    await step('Ask again on a stale step; a step lists what it would do', async () => {
+      const stale = cell('A stale step, an issue');
+      await userEvent.click(stale.getByRole('button', { name: 'Ask again AirRoutes.Terminal' }));
+      await expect(args.onAction).toHaveBeenCalledWith('ask-again', '1');
+      await expect(stale.getByText('Rows', { exact: true })).toBeVisible();
+      await expect(stale.getByText('10', { exact: true })).toBeVisible();
     });
     await step('Accept all, while more than one is open', async () => {
       await userEvent.click(steps.getByRole('button', { name: 'Accept all 3' }));

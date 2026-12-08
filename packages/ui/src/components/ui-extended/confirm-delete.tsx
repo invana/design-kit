@@ -45,6 +45,7 @@ export interface ConfirmDeleteProps {
   onOpenChange: (open: boolean) => void;
   /** `Delete Graph airways?` */
   title: React.ReactNode;
+  /** A string is the muted line; any other node, such as an alert, is drawn in a block, not a paragraph. */
   description?: React.ReactNode;
   /** What it owns and takes with it, as the engine counted it. The kit never counts. */
   goesWith?: ConfirmDeleteGoesWith[];
@@ -65,7 +66,10 @@ export interface ConfirmDeleteProps {
   label?: React.ReactNode;
   /** The call is in flight: Delete is off and says so. */
   pending?: boolean;
-  /** The engine's `detail` when the delete was refused or failed; the dialog stays open. */
+  /**
+   * The engine's `detail` when the delete was refused or failed; the dialog stays open. A string is drawn
+   * as the red line; any other node, such as an alert block with its fix, is drawn as it is.
+   */
   error?: React.ReactNode;
   /**
    * Runs the delete. The dialog does not close itself: a refused or failed call
@@ -178,9 +182,16 @@ const Body: React.FC<Omit<ConfirmDeleteProps, "open"> & { inline?: boolean }> = 
         />
         <div className="flex min-w-0 flex-col gap-1">
           <Title className="m-0 text-base font-semibold">{title}</Title>
-          {description && (
-            <Description className={cn("m-0", MUTED)}>{description}</Description>
-          )}
+          {description &&
+            (typeof description === "string" ? (
+              <Description className={cn("m-0", MUTED)}>{description}</Description>
+            ) : inline ? (
+              <div className={cn("m-0", MUTED)}>{description}</div>
+            ) : (
+              <AlertDialogDescription asChild>
+                <div className={cn("m-0", MUTED)}>{description}</div>
+              </AlertDialogDescription>
+            ))}
         </div>
       </AlertDialogHeader>
 
@@ -278,10 +289,12 @@ const Body: React.FC<Omit<ConfirmDeleteProps, "open"> & { inline?: boolean }> = 
           </label>
         )}
 
-        {error && (
+        {typeof error === "string" ? (
           <p role="alert" className="m-0 text-sm text-destructive">
             {error}
           </p>
+        ) : (
+          error
         )}
 
         <span className={cn(MUTED, "flex items-center gap-1.5")}>

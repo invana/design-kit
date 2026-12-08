@@ -24,6 +24,7 @@ export * from "./parts/suggestion-chips"
 // Each block, for a shell that wraps one.
 export { ActivityBlock } from "./blocks/activity"
 export { BarsBlock } from "./blocks/bars"
+export { AlertBlock } from "./blocks/alert"
 export { CannotBlock } from "./blocks/cannot"
 export { CaveatBlock } from "./blocks/caveat"
 export { CitationsBlock, type CitationsBlockProps } from "./blocks/citations"

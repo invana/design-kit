@@ -6,6 +6,7 @@ import type {
 import type {
   AnswerKind,
   ActionOption,
+  AlertOptions,
   AnswerOptionsByKind,
   ApprovalOptions,
   AskOptionsByKind,
@@ -514,4 +515,11 @@ export interface ComposerSpec {
    * **Stop**, which ends the turn. Unset once the turn goes on.
    */
   held?: string
+  /**
+   * Problems the person must fix before the assistant can do what they ask —
+   * `Claude can't reach Landscape.` — as the `alert` block draws them, above
+   * the prompt, until the host takes them away. An action is sent as an
+   * `action` event whose `turn` is `composer`.
+   */
+  alerts?: AlertOptions[]
 }

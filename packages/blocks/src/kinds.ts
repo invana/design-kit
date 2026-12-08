@@ -50,6 +50,7 @@ export const BLOCKS = [
   { id: "files", name: "Files", tier: "today" },
   { id: "proposal", name: "Proposal", tier: "today" },
   { id: "cannot", name: "Cannot answer", tier: "today" },
+  { id: "alert", name: "Alert", tier: "today" },
   { id: "caveat", name: "Caveat", tier: "today" },
   { id: "scope", name: "Scope line", tier: "today" },
   { id: "filters", name: "Filters", tier: "today" },

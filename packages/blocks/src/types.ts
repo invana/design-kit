@@ -591,6 +591,8 @@ export interface ProposalStep {
   what: string
   /** A line under it — what it sets, or, once stale, why. */
   note?: string
+  /** What it would do, label by label under the note — `Rows 12`, `New 10`, `code → code`. */
+  rows?: { label: string; value: string }[]
   /** What was found wrong when it was proposed, each a warning under the note. */
   issues?: string[]
   state: ProposalStepState
@@ -642,6 +644,22 @@ export interface FiltersOptions {
   noteTone?: Tone
   /** Apply, Clear — each sent as an `action` event with its id. */
   actions: ActionOption[]
+}
+
+export type AlertTone = "error" | "warning" | "info"
+
+/** A problem the person can fix: who cannot do what, what blocks it, the fix first, the code small. */
+export interface AlertOptions {
+  /** `error` (the default) did not happen until fixed; `warning` happened partly; `info` waits on the person. */
+  tone?: AlertTone
+  /** Who cannot do what — `Claude can't reach Landscape.` */
+  title: string
+  /** What blocks it — `Cloud safe, the cap on rrmerugu-api-key, does not include it.` */
+  cause?: string
+  /** The fix first, then the rest — each sent as an `action` event with its id. An error's first is primary. */
+  actions?: ActionOption[]
+  /** The engine's code, small, for support — `access.hidden · cap`. */
+  code?: string
 }
 
 export interface CannotOptions {
@@ -964,6 +982,7 @@ export interface AnswerOptionsByKind extends SharedAnswerOptions {
   markdown: MarkdownOptions
   filters: FiltersOptions
   cannot: CannotOptions
+  alert: AlertOptions
   caveat: CaveatOptions
   scope: ScopeOptions
   checks: { rows: { label: string; ok: boolean; count?: Figure }[] }

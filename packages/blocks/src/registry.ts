@@ -2,6 +2,7 @@ import type * as React from "react"
 
 import { ActivityBlock } from "./blocks/activity"
 import { BarsBlock } from "./blocks/bars"
+import { AlertBlock } from "./blocks/alert"
 import { CannotBlock } from "./blocks/cannot"
 import { CaveatBlock } from "./blocks/caveat"
 import { CitationsBlock } from "./blocks/citations"
@@ -79,6 +80,7 @@ export const BLOCK_RENDERERS: BlockRenderers = {
   files: FilesBlock,
   proposal: ProposalBlock,
   cannot: CannotBlock,
+  alert: AlertBlock,
   caveat: CaveatBlock,
   scope: ScopeBlock,
   filters: FiltersBlock,

@@ -85,15 +85,37 @@ function StepRow({
             {step.waitingSince ? <WaitingTimer since={step.waitingSince} /> : null}
           </>
         ) : (
-          <Badge variant="soft" size="xs" tone={STATE_TONE[step.state]}>
-            {step.state}
-          </Badge>
+          <>
+            <Badge variant="soft" size="xs" tone={STATE_TONE[step.state]}>
+              {step.state}
+            </Badge>
+            {step.state === "stale" ? (
+              <Button
+                size="xs"
+                variant="outline"
+                aria-label={`Ask again ${step.what}`}
+                onClick={() => onAction?.("ask-again", step.id)}
+              >
+                Ask again
+              </Button>
+            ) : null}
+          </>
         )}
       </span>
       {step.note ? (
         <span className={cn("text-sm", step.state === "stale" ? "text-warning" : "text-muted-foreground")}>
           {step.note}
         </span>
+      ) : null}
+      {step.rows?.length ? (
+        <dl aria-label={`${step.what} would`} className="m-0 flex flex-wrap gap-x-4 gap-y-0.5 text-sm">
+          {step.rows.map((row) => (
+            <div key={row.label} className="flex gap-1.5">
+              <dt className="text-muted-foreground">{row.label}</dt>
+              <dd className="m-0 font-mono">{row.value}</dd>
+            </div>
+          ))}
+        </dl>
       ) : null}
       {step.issues?.map((issue) => (
         <span key={issue} className="text-sm text-warning">
@@ -112,7 +134,8 @@ function StepRow({
  *
  * A proposal of several changes lists them as `steps`, each decided on its
  * own: `accept` and `reject` with the step's id, and `accept-all` while more
- * than one is open. What a step becomes is the shell's to say, by its `state`.
+ * than one is open. A stale step offers `ask-again` with its id: the shell asks for it again against what
+ * is there now. What a step becomes is the shell's to say, by its `state`.
  */
 export function ProposalBlock({ spec, onAction }: BlockProps<"proposal">) {
   const steps = spec.steps ?? []

@@ -45,8 +45,8 @@ const CARRIED: Record<string, (a: AnswerTurn) => boolean> = {
   trace: (a) => !!a.trace?.length,
 }
 
-/** Blocks any answer may add to its pattern: the words and the sources. */
-const ANYWHERE = new Set(["narrative", "citations"])
+/** Blocks any answer may add to its pattern: the words, the sources, and a problem the person can fix. */
+const ANYWHERE = new Set(["narrative", "citations", "alert"])
 
 function checkPattern(turn: AnswerTurn, issues: ValidationIssue[]) {
   if (!turn.pattern) return

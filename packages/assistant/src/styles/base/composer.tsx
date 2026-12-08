@@ -1,4 +1,5 @@
 import * as React from "react"
+import { AlertBlock } from "@invana/blocks"
 import { Button, cn, Popover, PopoverContent, PopoverTrigger } from "@invana/ui"
 import { colorVarByString } from "@invana/styling/color"
 
@@ -199,7 +200,8 @@ export interface ComposerBarProps {
 /**
  * The composer, drawn from the spec's `composer`: the context chips, the
  * prompt, the toolbar's controls and readouts, attach, and send as an icon —
- * or stop while a run is in flight. Held (`composer.held`), the turn waits on
+ * or stop while a run is in flight. Alerts (`composer.alerts`) sit above the
+ * prompt, each action sent as an `action` whose `turn` is `composer`. Held (`composer.held`), the turn waits on
  * the person: nothing is sent, the controls are fixed, and the reason shows
  * beside **Stop**. A pick that sets a placeholder or mono
  * type (a query language) changes the prompt box to match.
@@ -211,6 +213,7 @@ export function ComposerBar({ isRunning, onStop }: ComposerBarProps) {
   const readouts = composer?.readouts ?? []
   const context = composer?.context ?? []
   const held = composer?.held
+  const alerts = composer?.alerts ?? []
   // In flight or held on the person: nothing is sent, and Stop ends the turn.
   const busy = isRunning || !!held
   const [draft, setDraft] = React.useState("")
@@ -256,6 +259,13 @@ export function ComposerBar({ isRunning, onStop }: ComposerBarProps) {
 
   return (
     <div ref={setComposer} className="relative flex shrink-0 flex-col gap-2 border-t border-border px-3 py-3 @md:px-6">
+      {alerts.map((a, i) => (
+        <AlertBlock
+          key={`${a.code ?? ""}${i}`}
+          spec={a}
+          onAction={(_, id) => emit({ type: "action", turn: "composer", action: String(id) })}
+        />
+      ))}
       {context.length || files.length ? (
         <div className="flex max-h-16 flex-wrap items-center gap-1.5 overflow-y-auto">
           {context.map((c) => (
