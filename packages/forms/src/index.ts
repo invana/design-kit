@@ -46,6 +46,14 @@ export { SliderNumber } from './fields/slider-number';
 export { IconInput } from './fields/icon-input';
 export { FileDrop, type FileDropProps } from './fields/file-drop';
 export { TagsInput, type TagsInputProps, type TagSuggestion } from './fields/tags-input';
+export {
+  ConditionBuilder,
+  type Condition,
+  type ConditionBuilderProps,
+  type ConditionFilter,
+  type ConditionOp,
+  type ConditionProperty,
+} from './fields/condition-builder';
 
 export * from './components';
 
