@@ -125,8 +125,9 @@ export const ConfirmDelete: Story = {
 };
 
 /**
- * A refused delete whose reason is an alert, not a line: `error` takes any node, so an app that words its problems
- * as alerts with a fix (here a plain `Alert`) shows the same one in the dialog, which stays open.
+ * A refused delete whose reason is an alert, not a line: `error` and `description` take any node, so an app that
+ * words its problems as alerts with a fix (here a plain `Alert`) shows the same one in the dialog, which stays open.
+ * A node is drawn in a block, never inside a paragraph.
  */
 export const RefusedAsAlert: Story = {
   render: (args) => (
@@ -134,7 +135,12 @@ export const RefusedAsAlert: Story = {
       open
       onOpenChange={fn()}
       title="Delete guardrail never-leaves-owner?"
-      description="airport.owner stops being kept in the Graph in every World."
+      description={
+        <Alert variant="destructive">
+          <AlertTitle>The impact could not be read</AlertTitle>
+          <AlertDescription>Nothing is known about what goes with it; try again.</AlertDescription>
+        </Alert>
+      }
       light
       error={
         <Alert variant="destructive">
@@ -148,6 +154,7 @@ export const RefusedAsAlert: Story = {
   play: async ({ canvasElement }) => {
     const dialog = await within(canvasElement.ownerDocument.body).findByRole('alertdialog');
     await expect(within(dialog).getByText('Delete refused')).toBeVisible();
+    await expect(within(dialog).getByText('The impact could not be read')).toBeVisible();
     await expect(within(dialog).getByRole('button', { name: 'Delete' })).toBeEnabled();
   },
 };

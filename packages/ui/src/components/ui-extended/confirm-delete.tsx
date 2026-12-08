@@ -45,6 +45,7 @@ export interface ConfirmDeleteProps {
   onOpenChange: (open: boolean) => void;
   /** `Delete Graph airways?` */
   title: React.ReactNode;
+  /** A string is the muted line; any other node, such as an alert, is drawn in a block, not a paragraph. */
   description?: React.ReactNode;
   /** What it owns and takes with it, as the engine counted it. The kit never counts. */
   goesWith?: ConfirmDeleteGoesWith[];
@@ -181,9 +182,16 @@ const Body: React.FC<Omit<ConfirmDeleteProps, "open"> & { inline?: boolean }> = 
         />
         <div className="flex min-w-0 flex-col gap-1">
           <Title className="m-0 text-base font-semibold">{title}</Title>
-          {description && (
-            <Description className={cn("m-0", MUTED)}>{description}</Description>
-          )}
+          {description &&
+            (typeof description === "string" ? (
+              <Description className={cn("m-0", MUTED)}>{description}</Description>
+            ) : inline ? (
+              <div className={cn("m-0", MUTED)}>{description}</div>
+            ) : (
+              <AlertDialogDescription asChild>
+                <div className={cn("m-0", MUTED)}>{description}</div>
+              </AlertDialogDescription>
+            ))}
         </div>
       </AlertDialogHeader>
 
