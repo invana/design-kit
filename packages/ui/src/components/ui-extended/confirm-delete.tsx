@@ -65,7 +65,10 @@ export interface ConfirmDeleteProps {
   label?: React.ReactNode;
   /** The call is in flight: Delete is off and says so. */
   pending?: boolean;
-  /** The engine's `detail` when the delete was refused or failed; the dialog stays open. */
+  /**
+   * The engine's `detail` when the delete was refused or failed; the dialog stays open. A string is drawn
+   * as the red line; any other node, such as an alert block with its fix, is drawn as it is.
+   */
   error?: React.ReactNode;
   /**
    * Runs the delete. The dialog does not close itself: a refused or failed call
@@ -278,10 +281,12 @@ const Body: React.FC<Omit<ConfirmDeleteProps, "open"> & { inline?: boolean }> = 
           </label>
         )}
 
-        {error && (
+        {typeof error === "string" ? (
           <p role="alert" className="m-0 text-sm text-destructive">
             {error}
           </p>
+        ) : (
+          error
         )}
 
         <span className={cn(MUTED, "flex items-center gap-1.5")}>

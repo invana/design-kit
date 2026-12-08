@@ -1,7 +1,7 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
-import { Button, ConfirmDelete as Component, ConfirmDeleteInline, type ConfirmDeleteProps } from '@invana/ui';
+import { Alert, AlertDescription, AlertTitle, Button, ConfirmDelete as Component, ConfirmDeleteInline, type ConfirmDeleteProps } from '@invana/ui';
 
 import VARIANTS_JSON from '../../../../fixtures/ui-extended/confirm-delete.json';
 import { snippets, sourceFor, variantArg } from '../../../_story/source';
@@ -121,6 +121,34 @@ export const ConfirmDelete: Story = {
       await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
       await waitFor(() => expect(page.queryByRole('alertdialog')).toBeNull());
     });
+  },
+};
+
+/**
+ * A refused delete whose reason is an alert, not a line: `error` takes any node, so an app that words its problems
+ * as alerts with a fix (here a plain `Alert`) shows the same one in the dialog, which stays open.
+ */
+export const RefusedAsAlert: Story = {
+  render: (args) => (
+    <Component
+      open
+      onOpenChange={fn()}
+      title="Delete guardrail never-leaves-owner?"
+      description="airport.owner stops being kept in the Graph in every World."
+      light
+      error={
+        <Alert variant="destructive">
+          <AlertTitle>Delete refused</AlertTitle>
+          <AlertDescription>The guardrail is used by 2 Worlds; let go of them first.</AlertDescription>
+        </Alert>
+      }
+      onConfirm={args.onConfirm}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole('alertdialog');
+    await expect(within(dialog).getByText('Delete refused')).toBeVisible();
+    await expect(within(dialog).getByRole('button', { name: 'Delete' })).toBeEnabled();
   },
 };
 
