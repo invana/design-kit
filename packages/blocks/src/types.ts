@@ -591,6 +591,8 @@ export interface ProposalStep {
   what: string
   /** A line under it — what it sets, or, once stale, why. */
   note?: string
+  /** What it would do, label by label under the note — `Rows 12`, `New 10`, `code → code`. */
+  rows?: { label: string; value: string }[]
   /** What was found wrong when it was proposed, each a warning under the note. */
   issues?: string[]
   state: ProposalStepState

@@ -94,6 +94,38 @@
             "No type named Terminal in AirRoutes."
           ],
           "state": "open"
+        },
+        {
+          "id": "3",
+          "kind": "load.run",
+          "what": "lake · airports.jsonl → AirRoutes.airport",
+          "state": "open",
+          "rows": [
+            {
+              "label": "Rows",
+              "value": "12"
+            },
+            {
+              "label": "New",
+              "value": "10"
+            },
+            {
+              "label": "Updated",
+              "value": "1"
+            },
+            {
+              "label": "Unchanged",
+              "value": "1"
+            },
+            {
+              "label": "Refused",
+              "value": "0"
+            },
+            {
+              "label": "code",
+              "value": "→ code"
+            }
+          ]
         }
       ],
       "consequence": "Ask again to propose against the draft as it is now",
