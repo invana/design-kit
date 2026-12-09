@@ -1,10 +1,11 @@
+import { Lock, type LucideIcon } from "lucide-react"
 import * as React from "react"
 
 import { cn } from "../../lib/utils"
 import { Badge } from "../ui/badge"
 
 /** How much of one field a reader gets, least first. */
-export type FieldLevel = "hidden" | "metadata_only" | "masked" | "readable"
+export type FieldLevel = "sealed" | "hidden" | "metadata_only" | "masked" | "readable"
 
 /** How much of one file path a reader gets, least first. */
 export type FileAccess = "none" | "read" | "read_write"
@@ -14,21 +15,25 @@ export type AccessLevel = FieldLevel | FileAccess
 /** Which ladder a level is a rung of: a model's fields, or a file store's paths. */
 export type AccessLadder = "fields" | "files"
 
-export type AccessTone = "destructive" | "muted" | "info" | "warning"
+export type AccessTone = "foreground" | "destructive" | "muted" | "info" | "warning"
 
 export interface AccessRung {
   level: AccessLevel
   label: string
   tone: AccessTone
+  /** Drawn before the name, where a rung needs more than its colour: Sealed's lock. */
+  icon?: LucideIcon
 }
 
 /**
  * The two ladders, least first, each rung with its name and colour. The colour
- * says how much leaves: destructive for nothing, muted for names only, info
- * for stand-ins or reading, warning for real values or writing.
+ * says how much leaves: foreground with a lock for nothing that a read may even
+ * use, destructive for nothing, muted for names only, info for stand-ins or
+ * reading, warning for real values or writing.
  */
 export const ACCESS_LADDERS: Record<AccessLadder, AccessRung[]> = {
   fields: [
+    { level: "sealed", label: "Sealed", tone: "foreground", icon: Lock },
     { level: "hidden", label: "Hidden", tone: "destructive" },
     { level: "metadata_only", label: "Metadata only", tone: "muted" },
     { level: "masked", label: "Masked", tone: "info" },
@@ -57,7 +62,7 @@ export interface AccessLevelBadgeProps extends Omit<React.HTMLAttributes<HTMLDiv
 }
 
 /**
- * One rung of an access ladder: what a reader gets of a field (Hidden ·
+ * One rung of an access ladder: what a reader gets of a field (Sealed · Hidden ·
  * Metadata only · Masked · Readable) or of a path (None · Read · Read and
  * write).
  *
@@ -68,14 +73,16 @@ export interface AccessLevelBadgeProps extends Omit<React.HTMLAttributes<HTMLDiv
  */
 export function AccessLevelBadge({ level, size = "xs", label, className, ...props }: AccessLevelBadgeProps) {
   const rung = accessRung(level)
+  const Icon = rung.icon
   return (
     <Badge
       variant="soft"
       tone={rung.tone}
       size={size}
-      className={cn("whitespace-nowrap font-normal", className)}
+      className={cn("gap-1 whitespace-nowrap font-normal", className)}
       {...props}
     >
+      {Icon ? <Icon className="size-3" aria-hidden /> : null}
       {label ?? rung.label}
     </Badge>
   )

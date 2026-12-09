@@ -51,6 +51,8 @@ const badgeVariants = cva(
           "[--badge-solid:var(--color-info)] [--badge-on-solid:var(--color-info-foreground)] [--badge-ink:var(--color-info)] [--badge-line:var(--color-info)]",
         destructive:
           "[--badge-solid:var(--color-destructive)] [--badge-on-solid:var(--color-destructive-foreground)] [--badge-ink:var(--color-destructive)] [--badge-line:var(--color-destructive)]",
+        foreground:
+          "[--badge-solid:var(--color-foreground)] [--badge-on-solid:var(--color-background)] [--badge-ink:var(--color-foreground)] [--badge-line:var(--color-foreground)]",
         muted:
           "[--badge-solid:var(--color-muted-foreground)] [--badge-on-solid:var(--color-background)] [--badge-ink:var(--color-muted-foreground)]",
       },

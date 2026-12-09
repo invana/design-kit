@@ -114,7 +114,8 @@
         "success",
         "warning",
         "info",
-        "muted"
+        "muted",
+        "foreground"
       ]
     }
   },

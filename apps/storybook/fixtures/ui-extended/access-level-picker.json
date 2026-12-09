@@ -14,6 +14,6 @@
   },
   {
     "caption": "Read only",
-    "props": { "aria-label": "Level of Person.national_id", "ladder": "fields", "value": "hidden", "readOnly": true }
+    "props": { "aria-label": "Level of Person.national_id", "ladder": "fields", "value": "sealed", "readOnly": true }
   }
 ]

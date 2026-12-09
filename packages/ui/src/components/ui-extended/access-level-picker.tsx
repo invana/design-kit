@@ -5,13 +5,13 @@ import { ACCESS_LADDERS, type AccessLadder, type AccessLevel } from "./access-le
 
 export interface AccessLevelPickerProps
   extends Omit<SegmentedControlProps, "options" | "value" | "defaultValue" | "onValueChange" | "variant" | "stretch"> {
-  /** `fields` (Hidden · Metadata only · Masked · Readable) or `files` (None · Read · Read and write). */
+  /** `fields` (Sealed · Hidden · Metadata only · Masked · Readable) or `files` (None · Read · Read and write). */
   ladder: AccessLadder
   value: AccessLevel | null
   onValueChange?: (level: AccessLevel) => void
   /**
-   * Rungs that cannot be picked here — above what people may see, or a level
-   * a free-text field never takes (Masked). Drawn, so the ladder still reads
+   * Rungs that cannot be picked here — a level a free-text field never takes
+   * (Masked). Drawn, so the ladder still reads
    * whole.
    */
   disabledLevels?: AccessLevel[]
@@ -30,9 +30,16 @@ export const AccessLevelPicker = React.forwardRef<HTMLDivElement, AccessLevelPic
     <SegmentedControl
       ref={ref}
       size={size}
-      options={ACCESS_LADDERS[ladder].map((rung) => ({
+      options={ACCESS_LADDERS[ladder].map(({ icon: Icon, ...rung }) => ({
         value: rung.level,
-        label: rung.label,
+        label: Icon ? (
+          <span className="inline-flex items-center gap-1">
+            <Icon className="size-3" aria-hidden />
+            {rung.label}
+          </span>
+        ) : (
+          rung.label
+        ),
         tone: rung.tone,
         disabled: disabledLevels.includes(rung.level),
       }))}

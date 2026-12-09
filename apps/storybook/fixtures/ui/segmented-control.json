@@ -32,6 +32,7 @@
       "size": "xs",
       "value": "masked",
       "options": [
+        { "value": "sealed", "label": "Sealed", "tone": "foreground" },
         { "value": "hidden", "label": "Hidden", "tone": "destructive" },
         { "value": "metadata_only", "label": "Metadata only", "tone": "muted" },
         { "value": "masked", "label": "Masked", "tone": "info" },

@@ -2,6 +2,7 @@
   {
     "caption": "Fields",
     "rows": [
+      { "props": { "level": "sealed" }, "note": "nothing, and a read may not use it" },
       { "props": { "level": "hidden" }, "note": "nothing, not even its name" },
       { "props": { "level": "metadata_only" }, "note": "its name and kind, never a value" },
       { "props": { "level": "masked" }, "note": "a stand-in per value" },

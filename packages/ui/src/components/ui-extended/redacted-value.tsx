@@ -24,7 +24,7 @@ export interface RedactedValueProps extends Omit<React.HTMLAttributes<HTMLSpanEl
  * - **Readable** — the value as stored.
  * - **Masked** — the stand-in sent in its place (`PERSON_1`).
  * - **Metadata only** — the field's name and kind (`phone: string`), never a value.
- * - **Hidden** — nothing at all, not even its name.
+ * - **Hidden** and **Sealed** — nothing at all, not even its name.
  *
  * Monospace for what was sent, so it reads as the wire, not as prose; Hidden is
  * muted prose because nothing went. The level's badge sits beside it, as an
@@ -32,7 +32,7 @@ export interface RedactedValueProps extends Omit<React.HTMLAttributes<HTMLSpanEl
  */
 export const RedactedValue = React.forwardRef<HTMLSpanElement, RedactedValueProps>(
   ({ level, field, type, value, token, hiddenText = "not sent, not even its name", className, ...props }, ref) => {
-    if (level === "hidden") {
+    if (level === "hidden" || level === "sealed") {
       return (
         <span ref={ref} className={cn("text-muted-foreground italic", className)} {...props}>
           {hiddenText}

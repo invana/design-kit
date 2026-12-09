@@ -18,7 +18,7 @@ export interface SegmentedOption {
 }
 
 /** A picked option's colour: the status palette, less the dot. */
-export type SegmentedTone = "muted" | "info" | "success" | "warning" | "destructive"
+export type SegmentedTone = "foreground" | "muted" | "info" | "success" | "warning" | "destructive"
 
 export interface SegmentedControlProps
   extends Omit<
@@ -61,6 +61,7 @@ export interface SegmentedControlProps
 const GROUP_HEIGHT = { xs: "h-control-xs", sm: "h-control-sm", md: "h-control-md" } as const
 // A toned pick: the tint and text of `tint`, the fill of `solid`.
 const TONE_TINT: Record<SegmentedTone, string> = {
+  foreground: "bg-foreground/12 font-medium text-foreground",
   muted: "bg-muted-foreground/15 font-medium text-foreground",
   info: "bg-info/12 font-medium text-info",
   success: "bg-success/12 font-medium text-success",
@@ -68,6 +69,7 @@ const TONE_TINT: Record<SegmentedTone, string> = {
   destructive: "bg-destructive/12 font-medium text-destructive",
 }
 const TONE_SOLID: Record<SegmentedTone, string> = {
+  foreground: "bg-foreground text-background",
   muted: "bg-muted-foreground text-background",
   info: "bg-info text-info-foreground",
   success: "bg-success text-success-foreground",
