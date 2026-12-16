@@ -1,0 +1,111 @@
+[
+  {
+    "caption": "Chips — a plain label",
+    "wide": true,
+    "spec": {
+      "title": "Busiest airports in Europe",
+      "header": {
+        "crumbs": [
+          "Busiest airports in Europe"
+        ],
+        "chips": [
+          {
+            "label": "EU · H1 2026",
+            "variant": "outline"
+          },
+          {
+            "label": "Read 10:42 · 3 min ago",
+            "tone": "muted"
+          }
+        ],
+        "actions": [
+          {
+            "id": "refresh",
+            "label": "Refresh",
+            "variant": "outline"
+          }
+        ]
+      },
+      "rows": []
+    }
+  },
+  {
+    "caption": "A World chip — what the board reads",
+    "wide": true,
+    "spec": {
+      "title": "Busiest airports in Europe",
+      "header": {
+        "crumbs": [
+          "Busiest airports in Europe"
+        ],
+        "chips": [
+          {
+            "label": "World",
+            "world": {
+              "name": "EU · H1 2026",
+              "description": "Airports and news in Europe, first half of 2026",
+              "holds": "Holds 1,204 airports · 3,912 routes · 2,118 articles",
+              "sees": {
+                "value": "AirRoutes · NewsArticles",
+                "note": "2 of 4 models"
+              },
+              "time": {
+                "window": "1 Jan – 30 Jun 2026",
+                "note": "UTC · airport by opened"
+              },
+              "place": {
+                "box": {
+                  "west": -25,
+                  "south": 34,
+                  "east": 45,
+                  "north": 72
+                }
+              },
+              "where": [
+                {
+                  "type": "airport",
+                  "condition": {
+                    "text": "country in EU members"
+                  }
+                },
+                {
+                  "type": "route",
+                  "condition": {
+                    "op": "any",
+                    "children": [
+                      {
+                        "text": "carrier in EI, FR, LH"
+                      },
+                      {
+                        "text": "codeshare = true"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "action": {
+                "id": "open-world",
+                "label": "Open this World in Model"
+              },
+              "leavesOut": {
+                "value": "NewsArticles.Source"
+              }
+            }
+          },
+          {
+            "label": "Read 10:42 · 3 min ago",
+            "tone": "muted"
+          }
+        ],
+        "actions": [
+          {
+            "id": "refresh",
+            "label": "Refresh",
+            "variant": "outline"
+          }
+        ]
+      },
+      "rows": []
+    }
+  }
+]

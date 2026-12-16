@@ -567,7 +567,7 @@ function SpecHeader({
       size={header.size}
       tone={header.tone}
       crumbs={crumbs}
-      chips={<SpecChips chips={header.chips} />}
+      chips={<SpecChips chips={header.chips} onAction={onAction} />}
       actions={<SpecActions actions={header.actions} onAction={onAction} icons={icons} />}
     />
   )

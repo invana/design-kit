@@ -15,6 +15,23 @@
     ]
   },
   {
+    "caption": "A switch — chevron=\"up-down\": the pick moves where you are (a World)",
+    "selects": [
+      {
+        "label": "World",
+        "triggerAriaLabel": "World",
+        "triggerIcon": "globe",
+        "chevron": "up-down",
+        "value": "eu",
+        "options": [
+          { "value": "default", "label": "Default", "description": "Every model, filters nothing" },
+          { "value": "eu", "label": "EU · H1 2026", "description": "AirRoutes in Europe, January to June" },
+          { "value": "q4", "label": "Q4 audit snapshot", "description": "As of 31 December" }
+        ]
+      }
+    ]
+  },
+  {
     "caption": "Multiple — checkboxes and counts",
     "selects": [
       {

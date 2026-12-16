@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown, ChevronsUpDown } from "lucide-react"
 
 import { Badge } from "../ui/badge"
 import { Button } from "../ui/button"
@@ -102,6 +102,12 @@ export interface RichSelectProps {
   appearance?: "field" | "inline"
   /** Glyph before the selected value on the trigger — a globe for a world. */
   triggerIcon?: React.ElementType
+  /**
+   * The trigger's end glyph. `down` (default) is a choice among values. `up-down`
+   * is a switch of where the reader is — a Graph, a World — so a picker that
+   * moves the page reads differently from one that fills a field.
+   */
+  chevron?: "down" | "up-down"
   /** A short tag after the value on the trigger — `next ask only`. */
   triggerTag?: React.ReactNode
   /** Settings that scope the choice; rendered below the options. */
@@ -174,6 +180,7 @@ export function RichSelect({
   disabled,
   appearance = "field",
   triggerIcon: TriggerIcon,
+  chevron = "down",
   triggerTag,
   triggerAriaLabel,
   toggles,
@@ -236,7 +243,11 @@ export function RichSelect({
           {triggerTag}
         </Badge>
       )}
-      <ChevronDown className="h-4 w-4 shrink-0 opacity-60" />
+      {chevron === "up-down" ? (
+        <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 opacity-60" />
+      ) : (
+        <ChevronDown className="h-4 w-4 shrink-0 opacity-60" />
+      )}
     </Button>
   )
 

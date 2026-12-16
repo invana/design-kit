@@ -1,0 +1,6 @@
+[
+  { "caption": "On a board", "variant": "board", "align": "start" },
+  { "caption": "On a board, at the right edge", "variant": "board", "align": "end" },
+  { "caption": "Inline: Reads in", "variant": "inline", "align": "start", "prefix": "Reads in" },
+  { "caption": "Open", "variant": "board", "align": "start", "open": true, "height": 520 }
+]

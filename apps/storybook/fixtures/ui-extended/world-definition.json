@@ -1,0 +1,363 @@
+[
+  {
+    "caption": "Default",
+    "note": "Not stored: every read with no World runs here",
+    "width": 380,
+    "world": {
+      "name": "Default",
+      "description": "Every model, filters nothing",
+      "sees": {
+        "value": "every model of air-demos",
+        "note": "and any added later"
+      },
+      "action": {
+        "id": "open-worlds",
+        "label": "Worlds in Model"
+      }
+    }
+  },
+  {
+    "caption": "Models only",
+    "note": "A World that lists models and nothing else",
+    "width": 380,
+    "world": {
+      "name": "Fleet desk",
+      "description": "Aircraft and crew, no routes",
+      "holds": "Holds 38 aircraft · 412 crew · counted 10:02",
+      "sees": {
+        "value": "Fleet",
+        "note": "1 of 4 models"
+      },
+      "action": {
+        "id": "open-world",
+        "label": "Open this World in Model"
+      }
+    }
+  },
+  {
+    "caption": "Left-out types",
+    "note": "Seen models, less single types",
+    "width": 380,
+    "world": {
+      "name": "No news sources",
+      "description": "Routes and news, without who wrote it",
+      "holds": "Holds 3,504 airports · 9,210 articles",
+      "sees": {
+        "value": "AirRoutes · NewsArticles",
+        "note": "2 of 4 models"
+      },
+      "action": {
+        "id": "open-world",
+        "label": "Open this World in Model"
+      },
+      "leavesOut": {
+        "value": "NewsArticles.Source · NewsArticles.cites",
+        "note": "and their edges"
+      }
+    }
+  },
+  {
+    "caption": "Time window",
+    "note": "One time field, or a start–end pair, per type",
+    "width": 380,
+    "world": {
+      "name": "Q4 audit snapshot",
+      "description": "Routes as they stood in the last quarter",
+      "sees": {
+        "value": "AirRoutes"
+      },
+      "time": {
+        "window": "1 Oct – 31 Dec 2026",
+        "note": "UTC",
+        "fields": "airport by opened · route by valid_from – valid_to (overlap)"
+      },
+      "missing": "kept: a record with no date stays in",
+      "unfiltered": {
+        "value": "country, continent",
+        "note": "no time field"
+      },
+      "action": {
+        "id": "open-world",
+        "label": "Open this World in Model"
+      }
+    }
+  },
+  {
+    "caption": "Geo box",
+    "note": "A box read from each type's own geo",
+    "width": 380,
+    "world": {
+      "name": "Nordics",
+      "description": "Everything inside the Nordic box",
+      "holds": "Holds 214 airports · 1,032 routes",
+      "sees": {
+        "value": "AirRoutes"
+      },
+      "place": {
+        "box": {
+          "west": 4,
+          "south": 54,
+          "east": 32,
+          "north": 71
+        }
+      },
+      "unfiltered": {
+        "value": "country, route",
+        "note": "no geo"
+      },
+      "action": {
+        "id": "open-world",
+        "label": "Open this World in Model"
+      }
+    }
+  },
+  {
+    "caption": "Regions",
+    "note": "A region field per type, its value in a list",
+    "width": 380,
+    "world": {
+      "name": "UK and Ireland",
+      "description": "Two countries, by the country code",
+      "holds": "Holds 61 airports · 487 routes",
+      "sees": {
+        "value": "AirRoutes"
+      },
+      "place": {
+        "regions": [
+          "GB",
+          "IE"
+        ],
+        "fields": "airport by country · route by origin_country"
+      },
+      "missing": "dropped: a record with no region is out",
+      "action": {
+        "id": "open-world",
+        "label": "Open this World in Model"
+      }
+    }
+  },
+  {
+    "caption": "Conditions",
+    "note": "Per type, a tree of all / any on its properties; the first few lines show",
+    "width": 380,
+    "world": {
+      "name": "Big EU hubs",
+      "description": "Busy European airports and their long routes",
+      "holds": "Holds 72 airports · 640 routes",
+      "sees": {
+        "value": "AirRoutes"
+      },
+      "where": [
+        {
+          "type": "airport",
+          "condition": {
+            "op": "any",
+            "children": [
+              {
+                "text": "country in DE, FR, NL"
+              },
+              {
+                "op": "all",
+                "children": [
+                  {
+                    "text": "runways ≥ 3"
+                  },
+                  {
+                    "text": "passengers ≥ 20,000,000"
+                  },
+                  {
+                    "text": "type = large_airport"
+                  }
+                ]
+              },
+              {
+                "op": "all",
+                "children": [
+                  {
+                    "text": "country = ES"
+                  },
+                  {
+                    "text": "runways ≥ 4"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "route",
+          "condition": {
+            "text": "distance ≥ 1,000"
+          }
+        },
+        {
+          "type": "country",
+          "condition": {
+            "text": "continent = EU"
+          }
+        }
+      ],
+      "action": {
+        "id": "open-world",
+        "label": "Open this World in Model"
+      }
+    }
+  },
+  {
+    "caption": "Neighbourhood",
+    "note": "A seed and what lies within a few hops of it",
+    "width": 380,
+    "world": {
+      "name": "Around DUB",
+      "description": "Dublin and the airports two flights away",
+      "holds": "1 seed · 64 members at the last read",
+      "sees": {
+        "value": "AirRoutes"
+      },
+      "around": {
+        "value": "airport where code = DUB"
+      },
+      "reach": {
+        "value": "2 hops · both ways · over route"
+      },
+      "cap": {
+        "value": "5,000 members"
+      },
+      "action": {
+        "id": "open-world",
+        "label": "Open this World in Model"
+      }
+    }
+  },
+  {
+    "caption": "Everything together",
+    "note": "Models, left-out types, time, box and conditions",
+    "width": 380,
+    "world": {
+      "name": "EU · H1 2026",
+      "description": "Airports and news in Europe, first half of 2026",
+      "holds": "Holds 1,204 airports · 3,912 routes · 2,118 articles",
+      "sees": {
+        "value": "AirRoutes · NewsArticles",
+        "note": "2 of 4 models"
+      },
+      "time": {
+        "window": "1 Jan – 30 Jun 2026",
+        "note": "UTC · airport by opened"
+      },
+      "place": {
+        "box": {
+          "west": -25,
+          "south": 34,
+          "east": 45,
+          "north": 72
+        }
+      },
+      "where": [
+        {
+          "type": "airport",
+          "condition": {
+            "text": "country in EU members"
+          }
+        },
+        {
+          "type": "route",
+          "condition": {
+            "op": "any",
+            "children": [
+              {
+                "text": "carrier in EI, FR, LH"
+              },
+              {
+                "text": "codeshare = true"
+              }
+            ]
+          }
+        }
+      ],
+      "action": {
+        "id": "open-world",
+        "label": "Open this World in Model"
+      },
+      "leavesOut": {
+        "value": "NewsArticles.Source"
+      }
+    }
+  },
+  {
+    "caption": "Broken",
+    "note": "A publish removed a field the World reads",
+    "width": 380,
+    "world": {
+      "name": "Legacy routes",
+      "description": "Routes valid before the 2025 schedule change",
+      "warning": {
+        "kind": "broken",
+        "title": "route.since is gone",
+        "message": "after AirRoutes v20. Every read in this World is refused until a time field is picked again."
+      },
+      "sees": {
+        "value": "AirRoutes"
+      },
+      "time": {
+        "window": "before 1 Jan 2025",
+        "note": "route by since (gone)"
+      },
+      "action": {
+        "id": "fix-world",
+        "label": "Fix in Model"
+      }
+    }
+  },
+  {
+    "caption": "Too large",
+    "note": "A neighbourhood past the 5,000 cap",
+    "width": 380,
+    "world": {
+      "name": "Around big hubs",
+      "description": "Every airport near a large hub",
+      "warning": {
+        "kind": "too-large",
+        "title": "Too large:",
+        "message": "the last read reached 5,000 members and stopped, so it returned nothing. Narrow the seed or take fewer hops."
+      },
+      "sees": {
+        "value": "AirRoutes"
+      },
+      "around": {
+        "value": "airport where runways ≥ 4",
+        "note": "31 seeds"
+      },
+      "reach": {
+        "value": "2 hops · both ways · over route"
+      },
+      "action": {
+        "id": "edit-world",
+        "label": "Edit in Model"
+      }
+    }
+  },
+  {
+    "caption": "Nothing to seed",
+    "note": "A seed that matches no node",
+    "width": 380,
+    "world": {
+      "name": "Around SXF",
+      "description": "The closed Berlin Schönefeld",
+      "holds": "0 seeds: this World is empty, not broken",
+      "sees": {
+        "value": "AirRoutes"
+      },
+      "around": {
+        "value": "airport where code = SXF"
+      },
+      "reach": {
+        "value": "1 hop · out · over route"
+      },
+      "action": {
+        "id": "open-world",
+        "label": "Open this World in Model"
+      }
+    }
+  }
+]

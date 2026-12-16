@@ -57,6 +57,7 @@ interface SelectData {
   align?: 'start' | 'end';
   triggerAriaLabel?: string;
   triggerIcon?: string;
+  chevron?: 'down' | 'up-down';
   /** `person` — the story's `renderOption` / `renderValue` pair. */
   render?: string;
   value: string | string[];
@@ -111,6 +112,7 @@ function SelectLive({ s, log, args }: { s: SelectData; log: Log; args: Omit<Args
       align={s.align}
       triggerAriaLabel={s.triggerAriaLabel}
       triggerIcon={icon(s.triggerIcon)}
+      chevron={s.chevron}
       triggerTag={tag}
       value={value}
       onChange={(v) => {
@@ -175,6 +177,7 @@ function selectCall(s: SelectData, i: number, many: boolean) {
     align: s.align ? { literal: s.align } : undefined,
     triggerAriaLabel: s.triggerAriaLabel ? { literal: s.triggerAriaLabel } : undefined,
     triggerIcon: s.triggerIcon ? `ICONS.${s.triggerIcon}` : undefined,
+    chevron: s.chevron ? { literal: s.chevron } : undefined,
     triggerTag: s.toggles ? `checked["${s.toggles[0].id}"] ? "${s.toggles[0].tag}" : undefined` : undefined,
     options: `options${n}`,
     value: `value${n}`,

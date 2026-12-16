@@ -2,7 +2,7 @@ import type * as React from "react"
 import type { AskState, BlockKind, BlockOptionsByKind, SpecStream } from "@invana/blocks"
 
 import type { BoardPatch } from "./stream"
-import type { Bound, StatusDotProps } from "@invana/ui"
+import type { Bound, StatusDotProps, WorldDefinitionData } from "@invana/ui"
 
 /**
  * A board is **data**. Everything in this file is JSON-serialisable, with
@@ -30,6 +30,13 @@ export interface ChipSpec {
   swatch?: string
   tone?: Tone
   variant?: "default" | "outline" | "secondary" | "destructive"
+  /**
+   * Makes the chip the World the board reads, drawn as a `WorldChip`: its name,
+   * and a click opens what it sees. Read-only — the board does not switch its
+   * World here. The definition's link dispatches `onAction(world.action.id)`.
+   * `label` is ignored; the World's `name` is the chip's text.
+   */
+  world?: WorldDefinitionData
 }
 
 /**

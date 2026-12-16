@@ -1,0 +1,28 @@
+[
+  {
+    "caption": "In the Assistant: under",
+    "variant": "inline",
+    "align": "start",
+    "prefix": "under"
+  },
+  {
+    "caption": "On a board",
+    "variant": "board",
+    "align": "start"
+  },
+  {
+    "caption": "Steps it blocked",
+    "variant": "inline",
+    "align": "start",
+    "prefix": "under",
+    "blocked": 2
+  },
+  {
+    "caption": "Open",
+    "variant": "inline",
+    "align": "start",
+    "prefix": "under",
+    "open": true,
+    "height": 560
+  }
+]

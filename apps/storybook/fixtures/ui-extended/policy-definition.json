@@ -1,0 +1,507 @@
+[
+  {
+    "caption": "Metadata only",
+    "note": "The built-in starter: names and kinds, never a value",
+    "width": 380,
+    "policy": {
+      "name": "Metadata only",
+      "tags": [
+        {
+          "label": "Built-in"
+        }
+      ],
+      "description": "The starter: names and kinds, never a value",
+      "meta": "Your Assistant's job until you attach another · can't be changed",
+      "reads": [
+        {
+          "target": "every model of every Graph you own",
+          "level": "metadata_only",
+          "note": "no value is sent; counts and filters still run on the real values"
+        }
+      ],
+      "files": [],
+      "calls": {
+        "own": true
+      },
+      "sendsTo": {
+        "destination": "anthropic-main",
+        "model": "claude-sonnet-5-5",
+        "where": "cloud",
+        "cap": "Cloud safe"
+      },
+      "action": {
+        "id": "open-policy",
+        "label": "View in Access"
+      }
+    }
+  },
+  {
+    "caption": "Job",
+    "note": "Everything on Readable and Masked fields, files, tools on",
+    "width": 380,
+    "policy": {
+      "name": "Airways analysts",
+      "tags": [
+        {
+          "label": "Job"
+        }
+      ],
+      "description": "What the airways desk needs",
+      "meta": "Changed 2 Dec by you · v4",
+      "reads": [
+        {
+          "target": "airways › AirRoutes",
+          "level": "readable"
+        },
+        {
+          "target": "airways › NewsArticles",
+          "level": "masked",
+          "note": "sent as stand-ins, AUTHOR_NAME_1"
+        },
+        {
+          "target": "every other model",
+          "level": "hidden"
+        }
+      ],
+      "files": [
+        {
+          "path": "case-store › reports/**",
+          "access": "read"
+        }
+      ],
+      "calls": {
+        "tools": [
+          {
+            "name": "slack › post_message",
+            "state": "on"
+          },
+          {
+            "name": "jira › create_issue",
+            "state": "on"
+          }
+        ],
+        "own": true
+      },
+      "sendsTo": {
+        "destination": "anthropic-main",
+        "model": "claude-sonnet-5-5",
+        "where": "cloud",
+        "cap": "Cloud safe"
+      },
+      "action": {
+        "id": "open-policy",
+        "label": "Open in Access"
+      }
+    }
+  },
+  {
+    "caption": "A tool off, one that asks",
+    "note": "post_message off; create_issue asks you first",
+    "width": 380,
+    "policy": {
+      "name": "Case analysts",
+      "tags": [
+        {
+          "label": "Job"
+        }
+      ],
+      "description": "Reads routes and news; posts nothing",
+      "meta": "Changed 9 Dec by you · v7",
+      "reads": [
+        {
+          "target": "airways › AirRoutes · NewsArticles",
+          "level": "readable"
+        },
+        {
+          "target": "every other model",
+          "level": "hidden"
+        }
+      ],
+      "files": [],
+      "calls": {
+        "tools": [
+          {
+            "name": "jira › create_issue",
+            "state": "asks"
+          },
+          {
+            "name": "slack › post_message",
+            "state": "off"
+          }
+        ],
+        "own": true
+      },
+      "sendsTo": {
+        "destination": "anthropic-main",
+        "model": "claude-sonnet-5-5",
+        "where": "cloud",
+        "cap": "Cloud safe"
+      },
+      "action": {
+        "id": "open-policy",
+        "label": "Open in Access"
+      }
+    }
+  },
+  {
+    "caption": "The cap lowers it",
+    "note": "A Cloud cap strips the values and files the job gives",
+    "width": 380,
+    "policy": {
+      "name": "Route planners",
+      "tags": [
+        {
+          "label": "Job"
+        }
+      ],
+      "description": "Routes and the planning folder",
+      "capLowers": {
+        "title": "The cap lowers this.",
+        "message": "Cloud safe, on anthropic-main, lets no route value or file leave. What is sent is the stricter of the job and the cap."
+      },
+      "reads": [
+        {
+          "target": "airways › AirRoutes",
+          "level": "readable",
+          "sent": "metadata_only"
+        }
+      ],
+      "files": [
+        {
+          "path": "case-store › planning/**",
+          "access": "read",
+          "sent": "none"
+        }
+      ],
+      "calls": {
+        "own": true
+      },
+      "sendsTo": {
+        "destination": "anthropic-main",
+        "model": "claude-sonnet-5-5",
+        "where": "cloud",
+        "cap": "Cloud safe"
+      },
+      "action": {
+        "id": "check-access",
+        "label": "Check access in Access"
+      }
+    }
+  },
+  {
+    "caption": "Private LLM",
+    "note": "Job and cap in one; nothing leaves your network",
+    "width": 380,
+    "policy": {
+      "name": "In-house desk",
+      "tags": [
+        {
+          "label": "Job and cap"
+        }
+      ],
+      "description": "Full reads, kept on your own machines",
+      "reads": [
+        {
+          "target": "airways › every model",
+          "level": "readable"
+        }
+      ],
+      "files": [
+        {
+          "path": "case-store › **",
+          "access": "read_write"
+        }
+      ],
+      "calls": {
+        "own": true
+      },
+      "sendsTo": {
+        "destination": "ollama-home",
+        "model": "llama3.1:70b",
+        "where": "private",
+        "note": "stays in your network",
+        "cap": "this policy"
+      },
+      "action": {
+        "id": "open-policy",
+        "label": "Open in Access"
+      }
+    }
+  },
+  {
+    "caption": "Which records",
+    "note": "A filter per type, counted by the engine",
+    "width": 380,
+    "policy": {
+      "name": "Live routes only",
+      "tags": [
+        {
+          "label": "Job"
+        }
+      ],
+      "description": "Routes still flown, nothing retired",
+      "reads": [
+        {
+          "target": "airways › AirRoutes",
+          "level": "readable"
+        }
+      ],
+      "records": [
+        {
+          "type": "route",
+          "condition": {
+            "text": "status ≠ retired"
+          },
+          "note": "1,902 of 1,940"
+        },
+        {
+          "type": "airport",
+          "note": "all records"
+        }
+      ],
+      "files": [],
+      "calls": {
+        "own": true
+      },
+      "sendsTo": {
+        "destination": "anthropic-main",
+        "model": "claude-sonnet-5-5",
+        "where": "cloud",
+        "cap": "Cloud safe"
+      },
+      "action": {
+        "id": "open-policy",
+        "label": "Open in Access"
+      }
+    }
+  },
+  {
+    "caption": "Sees nothing",
+    "note": "No job attached: every step is refused",
+    "width": 380,
+    "policy": {
+      "name": "No policy",
+      "description": "case-assistant has no job",
+      "warning": {
+        "kind": "no-job",
+        "title": "Sees nothing.",
+        "message": "No policy is attached as this agent's job, so every step is refused (access.no_job): not even a field's name is sent."
+      },
+      "reads": [],
+      "calls": {},
+      "sendsTo": {
+        "destination": "anthropic-main",
+        "model": "claude-sonnet-5-5",
+        "note": "gets no field"
+      },
+      "action": {
+        "id": "attach-policy",
+        "label": "Attach a policy in Access"
+      }
+    }
+  },
+  {
+    "caption": "No cap where it sends",
+    "note": "The LLM has no cap: every LLM step is refused",
+    "width": 380,
+    "policy": {
+      "name": "EU analysts",
+      "tags": [
+        {
+          "label": "Job"
+        }
+      ],
+      "description": "Routes for the EU desk",
+      "warning": {
+        "kind": "no-cap",
+        "title": "No cap on mistral-eu.",
+        "message": "Nothing may be sent there until a policy is attached as its cap, so every LLM step is refused (access.no_cap)."
+      },
+      "reads": [
+        {
+          "target": "airways › AirRoutes",
+          "level": "readable"
+        }
+      ],
+      "calls": {
+        "own": true
+      },
+      "sendsTo": {
+        "destination": "mistral-eu",
+        "model": "mistral-large",
+        "where": "cloud",
+        "uncapped": true
+      },
+      "action": {
+        "id": "attach-cap",
+        "label": "Attach a cap in Access"
+      }
+    }
+  },
+  {
+    "caption": "Detached mid-conversation",
+    "note": "A policy in use can't be deleted, only detached",
+    "width": 380,
+    "policy": {
+      "name": "Night shift",
+      "tags": [
+        {
+          "label": "Detached",
+          "tone": "destructive"
+        }
+      ],
+      "description": "Routes after hours",
+      "warning": {
+        "kind": "detached",
+        "title": "Detached 10:41 by you.",
+        "message": "case-assistant has no job now, so its next step is refused. The answers above were read under this policy."
+      },
+      "reads": [
+        {
+          "target": "airways › AirRoutes",
+          "level": "readable",
+          "note": "until 10:41"
+        }
+      ],
+      "sendsTo": {
+        "destination": "anthropic-main",
+        "model": "claude-sonnet-5-5",
+        "where": "cloud",
+        "cap": "Cloud safe"
+      },
+      "action": {
+        "id": "attach-policy",
+        "label": "Attach it again in Access"
+      }
+    }
+  },
+  {
+    "caption": "Changed mid-conversation",
+    "note": "A new version, and a lower limit for this conversation",
+    "width": 380,
+    "policy": {
+      "name": "Desk review",
+      "tags": [
+        {
+          "label": "Job"
+        }
+      ],
+      "description": "Routes and news for the weekly review",
+      "meta": "Changed 10:41 by you · v5 → v6",
+      "warning": {
+        "kind": "changed",
+        "title": "Changed during this conversation.",
+        "message": "NewsArticles.author Readable → Masked. Steps from now use v6; the steps above used v5."
+      },
+      "reads": [
+        {
+          "target": "airways › AirRoutes",
+          "level": "readable"
+        },
+        {
+          "target": "airways › NewsArticles",
+          "level": "masked",
+          "note": "author"
+        }
+      ],
+      "files": [
+        {
+          "path": "case-store › reports/**",
+          "access": "read"
+        }
+      ],
+      "lowered": {
+        "value": "Files: none",
+        "note": "this conversation only; it can lower, never raise"
+      },
+      "sendsTo": {
+        "destination": "anthropic-main",
+        "model": "claude-sonnet-5-5",
+        "where": "cloud",
+        "cap": "Cloud safe"
+      },
+      "action": {
+        "id": "policy-history",
+        "label": "See its history in Access"
+      }
+    }
+  },
+  {
+    "caption": "Shared",
+    "note": "The job of three agents and the cap of one LLM",
+    "width": 380,
+    "policy": {
+      "name": "Shared desk",
+      "tags": [
+        {
+          "label": "Job and cap"
+        }
+      ],
+      "description": "One policy for the whole desk",
+      "meta": "The job of 3 agents and the cap of ollama-home · a change here changes all four",
+      "reads": [
+        {
+          "target": "airways › AirRoutes · NewsArticles",
+          "level": "readable"
+        }
+      ],
+      "calls": {
+        "tools": [
+          {
+            "name": "slack › post_message",
+            "state": "on"
+          }
+        ]
+      },
+      "sendsTo": {
+        "destination": "anthropic-main",
+        "model": "claude-sonnet-5-5",
+        "where": "cloud",
+        "cap": "Cloud safe"
+      },
+      "action": {
+        "id": "open-policy",
+        "label": "Open in Access"
+      }
+    }
+  },
+  {
+    "caption": "This Graph not covered",
+    "note": "The policy names other Graphs only",
+    "width": 380,
+    "policy": {
+      "name": "Customer care",
+      "tags": [
+        {
+          "label": "Job"
+        }
+      ],
+      "description": "Tickets and customers",
+      "warning": {
+        "kind": "not-covered",
+        "title": "Covers customer-care, not airways.",
+        "message": "Every airways model is Hidden, so the assistant gets no type or field here: it answers from your own words only."
+      },
+      "reads": [
+        {
+          "target": "customer-care › Tickets · Customers",
+          "level": "readable"
+        }
+      ],
+      "graphs": {
+        "value": "customer-care",
+        "note": "1 of your 2 Graphs"
+      },
+      "sendsTo": {
+        "destination": "anthropic-main",
+        "model": "claude-sonnet-5-5",
+        "where": "cloud",
+        "cap": "Cloud safe"
+      },
+      "action": {
+        "id": "add-graph",
+        "label": "Add airways in Access"
+      }
+    }
+  }
+]

@@ -18,12 +18,25 @@ import {
   DropdownMenuTrigger,
   ToggleGroup,
   ToggleGroupItem,
+  WorldChip,
 } from "@invana/ui"
 
 import type { ActionContext, ActionSpec, ChipSpec } from "./types"
 
-/** A chip from its spec — a bound renders as a `BoundChip`, everything else as a `Badge`. */
-export function SpecChip({ chip }: { chip: ChipSpec }) {
+/**
+ * A chip from its spec — a World as a `WorldChip`, a bound as a `BoundChip`,
+ * everything else as a `Badge`. A World chip's link dispatches `onAction(id)`;
+ * given no `onAction`, its definition still opens and its link does nothing.
+ */
+export function SpecChip({
+  chip,
+  onAction,
+}: {
+  chip: ChipSpec
+  onAction?: (id: string, ctx?: ActionContext) => void
+}) {
+  if (chip.world)
+    return <WorldChip world={chip.world} variant="board" onAction={onAction && ((id) => onAction(id))} />
   if (chip.bound)
     return <BoundChip bound={chip.bound} swatch={chip.swatch} />
   return (
@@ -37,12 +50,18 @@ export function SpecChip({ chip }: { chip: ChipSpec }) {
   )
 }
 
-export function SpecChips({ chips }: { chips?: ChipSpec[] }) {
+export function SpecChips({
+  chips,
+  onAction,
+}: {
+  chips?: ChipSpec[]
+  onAction?: (id: string, ctx?: ActionContext) => void
+}) {
   if (!chips?.length) return null
   return (
     <>
       {chips.map((chip, i) => (
-        <SpecChip key={i} chip={chip} />
+        <SpecChip key={i} chip={chip} onAction={onAction} />
       ))}
     </>
   )
