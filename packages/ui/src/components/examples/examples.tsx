@@ -176,38 +176,36 @@ export function GovernExample() {
             </Button>
           }
         />
-        <div className="rounded-control border border-border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Target</TableHead>
-                <TableHead>Kind</TableHead>
-                <TableHead>Rule</TableHead>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Target</TableHead>
+              <TableHead>Kind</TableHead>
+              <TableHead>Rule</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {[
+              ["salary", "Property", "Mask as •••", "success"],
+              ["passport_no", "Property", "Never leaves", "warning"],
+              ["pii", "Tag", "Mask as •••", "success"],
+            ].map(([target, kind, rule, tone]) => (
+              <TableRow key={target}>
+                <TableCell className="font-mono">{target}</TableCell>
+                <TableCell>{kind}</TableCell>
+                <TableCell>
+                  <Badge
+                    variant="soft"
+                    size="sm"
+                    tone={tone as "success" | "warning"}
+                  >
+                    {rule}
+                  </Badge>
+                </TableCell>
               </TableRow>
-            </TableHeader>
-            <TableBody>
-              {[
-                ["salary", "Property", "Mask as •••", "success"],
-                ["passport_no", "Property", "Never leaves", "warning"],
-                ["pii", "Tag", "Mask as •••", "success"],
-              ].map(([target, kind, rule, tone]) => (
-                <TableRow key={target}>
-                  <TableCell className="font-mono">{target}</TableCell>
-                  <TableCell>{kind}</TableCell>
-                  <TableCell>
-                    <Badge
-                      variant="soft"
-                      size="sm"
-                      tone={tone as "success" | "warning"}
-                    >
-                      {rule}
-                    </Badge>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+            ))}
+          </TableBody>
+        </Table>
       </Part>
       <Part n={3}>
         <span className="text-muted-foreground text-sm">
@@ -351,32 +349,30 @@ export function AskExample() {
           <MetricTile label="Routes" value="50,637" caption="read live" />
           <MetricTile label="Busiest" value="ATL" caption="232 routes" />
         </MetricGrid>
-        <div className="rounded-control border border-border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Code</TableHead>
-                <TableHead>Airport</TableHead>
-                <TableHead>Routes</TableHead>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Code</TableHead>
+              <TableHead>Airport</TableHead>
+              <TableHead>Routes</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {[
+              ["ATL", "Atlanta", "232"],
+              ["ORD", "Chicago", "198"],
+              ["DFW", "Dallas–Fort Worth", "184"],
+            ].map(([code, name, routes]) => (
+              <TableRow key={code}>
+                <TableCell className="font-mono font-semibold">
+                  {code}
+                </TableCell>
+                <TableCell>{name}</TableCell>
+                <TableCell>{routes}</TableCell>
               </TableRow>
-            </TableHeader>
-            <TableBody>
-              {[
-                ["ATL", "Atlanta", "232"],
-                ["ORD", "Chicago", "198"],
-                ["DFW", "Dallas–Fort Worth", "184"],
-              ].map(([code, name, routes]) => (
-                <TableRow key={code}>
-                  <TableCell className="font-mono font-semibold">
-                    {code}
-                  </TableCell>
-                  <TableCell>{name}</TableCell>
-                  <TableCell>{routes}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+            ))}
+          </TableBody>
+        </Table>
       </Part>
       <Part n={3}>
         <div className="flex flex-wrap items-center gap-2">
@@ -419,45 +415,39 @@ export function TraceExample() {
             </span>
           }
         />
-        <div className="rounded-control border border-border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>#</TableHead>
-                <TableHead>Step</TableHead>
-                <TableHead>Kind</TableHead>
-                <TableHead>Tokens in / out</TableHead>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>#</TableHead>
+              <TableHead>Step</TableHead>
+              <TableHead>Kind</TableHead>
+              <TableHead>Tokens in / out</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {[
+              ["1", "Plan the question", "LLM call", "1,840 / 210"],
+              ["▸ 2", "run_query", "Tool call", "–"],
+              ["3", "read_model", "Tool call", "–"],
+              ["4", "Write the narrative", "LLM call", "2,280 / 402"],
+            ].map(([n, step, kind, tokens]) => (
+              <TableRow key={n}>
+                <TableCell className={n.startsWith("▸") ? "font-semibold" : ""}>
+                  {n}
+                </TableCell>
+                <TableCell className={kind === "Tool call" ? "font-mono" : ""}>
+                  {step}
+                </TableCell>
+                <TableCell>
+                  <Badge variant="outline" size="sm">
+                    {kind}
+                  </Badge>
+                </TableCell>
+                <TableCell>{tokens}</TableCell>
               </TableRow>
-            </TableHeader>
-            <TableBody>
-              {[
-                ["1", "Plan the question", "LLM call", "1,840 / 210"],
-                ["▸ 2", "run_query", "Tool call", "–"],
-                ["3", "read_model", "Tool call", "–"],
-                ["4", "Write the narrative", "LLM call", "2,280 / 402"],
-              ].map(([n, step, kind, tokens]) => (
-                <TableRow key={n}>
-                  <TableCell
-                    className={n.startsWith("▸") ? "font-semibold" : ""}
-                  >
-                    {n}
-                  </TableCell>
-                  <TableCell
-                    className={kind === "Tool call" ? "font-mono" : ""}
-                  >
-                    {step}
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant="outline" size="sm">
-                      {kind}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>{tokens}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+            ))}
+          </TableBody>
+        </Table>
       </Part>
       <Part n={3}>
         <Heading
