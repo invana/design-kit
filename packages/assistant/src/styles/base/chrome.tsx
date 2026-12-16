@@ -11,13 +11,16 @@ const HEADER_BUTTON =
 
 /**
  * The session's title bar: what the thread is about and, on a wide panel, the
- * World it reads; at the right History (one step back, to the list of
+ * World it reads — unless `access.world` is set, when `SessionAccess` names it
+ * under the header instead; at the right History (one step back, to the list of
  * conversations), New and close — each drawn only when the host handles it
  * (`onHistory`, `onNewConversation`, `onClose`).
  */
 export function SessionHeader({ onClose, className }: { onClose?: () => void; className?: string }) {
   const ctx = useChatSessionContext()
-  const world = ctx.spec.access?.kind === "world" ? ctx.spec.access.label : undefined
+  // Once the strip under the header names the World (`access.world`), the header doesn't say it again.
+  const access = ctx.spec.access
+  const world = access?.kind === "world" && !access.world ? access.label : undefined
   return (
     <header
       className={cn(

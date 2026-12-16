@@ -4,6 +4,7 @@ import { ChatSessionFrame } from "../../conversations/thread"
 import type { AnswerTurn } from "../../protocol/types"
 import { AskView } from "../base/ask"
 import { BlockView, OutcomeView, splitBlocks } from "../base/blocks"
+import { SessionAccess } from "../base/access"
 import { AnswerActions, SessionHeader } from "../base/chrome"
 import { ComposerBar } from "../base/composer"
 import { useChatSessionContext } from "../base/context"
@@ -192,9 +193,21 @@ export interface WebSessionProps {
  */
 export function WebSession({ running, onStop, header, onClose, emptyState, className }: WebSessionProps) {
   const ctx = useChatSessionContext()
+  const access = ctx.spec.access
   return (
     <div className={cn("@container flex h-full min-h-0 flex-col bg-chrome", className)}>
       {header === true ? <SessionHeader onClose={onClose} /> : header || null}
+      {access?.world || access?.policy ? (
+        // Where it reads, under whichever header the host gave it — or none.
+        <div className="shrink-0 border-b border-border px-3 py-2 @md:px-6">
+          <SessionAccess
+            world={access.world}
+            policy={access.policy}
+            blocked={access.blocked}
+            onAction={(id) => ctx.emit({ type: "action", turn: "session", action: id })}
+          />
+        </div>
+      ) : null}
       <ChatSessionFrame
         className="min-h-0 flex-1"
         autoScrollKey={ctx.spec.turns.length}

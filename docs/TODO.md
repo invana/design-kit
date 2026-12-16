@@ -23,6 +23,7 @@ Everything here is only meaningful relative to a prompt. ChatSession is the pare
 | ChatSession (`variant="cli" \| "web"`) | `packages/assistant/src/styles/chat-session.tsx` | new | done | today |
 | ChatSession base (blocks, asks, steps, composer, chrome, view model) | `packages/assistant/src/styles/base/` | new | done | today |
 | ChatSession CLI variant | `packages/assistant/src/styles/cli/` | new | done | today |
+| SessionAccess ("Reads in 🧭 World under 🛡 Policy", from `access.world` / `.policy` / `.blocked`) | `packages/assistant/src/styles/base/access.tsx` | new | done | today |
 | ChatSession web variant, ChatSessionTurn | `packages/assistant/src/styles/web/` | new | done | today |
 | useChatSession | `packages/assistant/src/styles/use-chat-session.ts` | new | done | today |
 | Stream sources (NDJSON, SSE, scripts, deltas, stop) | `packages/assistant/src/protocol/stream.ts` | extend (transport → `@invana/blocks`, typed for the conversation) | done | today |

@@ -1,0 +1,41 @@
+[
+  {
+    "caption": "World only",
+    "note": "No policy given: the line ends at the World",
+    "world": "Everything together"
+  },
+  {
+    "caption": "World and policy",
+    "note": "As the Assistant draws it under its header",
+    "world": "Everything together",
+    "policy": "A tool off, one that asks"
+  },
+  {
+    "caption": "A broken World",
+    "note": "Every read is refused until it is fixed; the chip is tinted",
+    "world": "Broken",
+    "policy": "A tool off, one that asks"
+  },
+  {
+    "caption": "Policy with no job",
+    "note": "Detached mid-conversation: the next step is refused",
+    "world": "Everything together",
+    "policy": "Detached mid-conversation"
+  },
+  {
+    "caption": "2 blocked steps",
+    "note": "The policy stopped two steps in this conversation",
+    "world": "Everything together",
+    "policy": "A tool off, one that asks",
+    "blocked": 2
+  },
+  {
+    "caption": "In a ChatSession",
+    "note": "Under the session's header, which no longer names the World",
+    "world": "Everything together",
+    "policy": "A tool off, one that asks",
+    "conversation": "dubDelays",
+    "wide": true,
+    "panelHeight": 560
+  }
+]

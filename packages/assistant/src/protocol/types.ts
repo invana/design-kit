@@ -1,3 +1,4 @@
+import type { PolicyDefinitionData, WorldDefinitionData } from "@invana/ui"
 import type {
   FlowId,
   PatternId,
@@ -413,6 +414,19 @@ export interface AccessSpec {
   /** `Accounts graph`, `Finance-EU`. */
   label: string
   models?: AccessModel[]
+  /**
+   * The World the session reads in — its **scope**: what a read is about. Drawn
+   * as the strip's `Reads in` chip; when set, the header stops naming the World,
+   * so it is said once. Never carries disclosure: that is `policy`.
+   */
+  world?: WorldDefinitionData
+  /**
+   * The policy the session works under — its **disclosure**: what may leave, and
+   * to whom. Drawn as the strip's `under` chip. Never repeats the World's scope.
+   */
+  policy?: PolicyDefinitionData
+  /** Steps the policy blocked in this conversation, counted on its chip. */
+  blocked?: number
 }
 
 export interface GovernanceSpec {

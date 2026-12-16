@@ -120,7 +120,9 @@ export interface ChatSessionProps extends ChatSessionHandlers {
    * The header. `true` draws the session's own — title, the World, History
    * (when `onHistory` is set), New (`onNewConversation`) and close;
    * `false` draws none; any node is drawn in its place, so a host composes
-   * its own header from whatever it needs. @default true when the spec has a title
+   * its own header from whatever it needs. Whatever it is, `SessionAccess`
+   * ("Reads in … under …") follows it when `spec.access` has a World or policy.
+   * @default true when the spec has a title
    */
   header?: boolean | React.ReactNode
   /** Shown when the spec has no turns yet. */
