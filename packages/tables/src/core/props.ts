@@ -5,6 +5,7 @@ import type {
   OnChangeFn,
   RowData,
   SortingState,
+  VisibilityState,
 } from "@tanstack/react-table";
 import type { TableDensity } from "@invana/ui";
 import type { CellEditHandler, FilterValues, TableFilter } from "../types";
@@ -38,8 +39,17 @@ export interface TableBaseProps<TData extends RowData> {
   onSortingChange?: OnChangeFn<SortingState>;
   /** The sort to start from, when `sorting` is not controlled. */
   defaultSorting?: SortingState;
-  /** Offer the column picker — the icon at the end of the toolbar. */
+  /**
+   * Offer the column picker at the end of the toolbar: an icon while every
+   * column shows, *Columns · n hidden* once any is hidden.
+   */
   enableColumnVisibility?: boolean;
+  /** Controlled column visibility, by column id: `false` hides one. */
+  columnVisibility?: VisibilityState;
+  /** Called with each change in the picker, so a caller can keep the choice (per person, per table). */
+  onColumnVisibilityChange?: OnChangeFn<VisibilityState>;
+  /** The columns to start from, when `columnVisibility` is not controlled: a wide table hides all but its first few. */
+  defaultColumnVisibility?: VisibilityState;
   /** Drag a header by its grip to move the column. */
   enableColumnReordering?: boolean;
   /** Drag a header's right edge to resize the column. */

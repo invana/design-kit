@@ -35,6 +35,24 @@
     "props": { "enableColumnPinning": true, "minWidth": 1200 }
   },
   {
+    "caption": "Column picker",
+    "wide": true,
+    "columns": "people",
+    "data": "people",
+    "limit": 8,
+    "rowId": "id",
+    "props": { "enableColumnVisibility": true }
+  },
+  {
+    "caption": "Columns hidden",
+    "wide": true,
+    "columns": "people",
+    "data": "people",
+    "limit": 8,
+    "rowId": "id",
+    "props": { "enableColumnVisibility": true, "defaultColumnVisibility": { "email": false, "team": false } }
+  },
+  {
     "caption": "Resizable Columns",
     "wide": true,
     "columns": "people",

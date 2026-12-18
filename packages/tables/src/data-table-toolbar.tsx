@@ -75,6 +75,9 @@ export function DataTableToolbar<TData>({
     ? leafColumns.filter((c) => c.getCanPin())
     : [];
   const showVisibility = enableColumnVisibility && toggleableCols.length > 0;
+  const hidden = showVisibility
+    ? toggleableCols.filter((c) => !c.getIsVisible()).length
+    : 0;
   const showMenu = showVisibility || pinnableCols.length > 0;
 
   // Nothing to put in it: no row at all, or its padding opens a gap above
@@ -97,15 +100,21 @@ export function DataTableToolbar<TData>({
   const menu = showMenu ? (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          className="shrink-0"
-          aria-label="Columns"
-          title="Columns"
-        >
-          <Settings2 aria-hidden />
-        </Button>
+        {hidden > 0 ? (
+          <Button variant="ghost" size="sm" className="shrink-0">
+            <Settings2 aria-hidden /> Columns · {hidden} hidden
+          </Button>
+        ) : (
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            className="shrink-0"
+            aria-label="Columns"
+            title="Columns"
+          >
+            <Settings2 aria-hidden />
+          </Button>
+        )}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">
         {showVisibility && (
