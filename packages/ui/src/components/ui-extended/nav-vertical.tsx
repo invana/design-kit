@@ -47,6 +47,8 @@ export interface NavVerticalToggle {
   expandLabel?: string
   /** Defaults to "Collapse". */
   collapseLabel?: string
+  /** A key hint (`⌘B`) shown after the label while the rail is open; folded, the rail drops it. Display only. */
+  shortcut?: string
 }
 
 /** The expanded rail's head: its title, its buttons, and a slot under them (a picker card). */
@@ -124,7 +126,8 @@ export interface NavVerticalProps {
    * Items in groups, after `topNavItems`. Each group has a head of one height:
    * its `label` when expanded, a short rule when folded (or when it has no
    * label), so the icons keep their place as the rail flips. Folded, an item
-   * whose `count` has a `countTone` shows a dot of that tone on its icon.
+   * whose `dotTone` (or, with a `count`, its `countTone`) is not muted shows a
+   * dot of that tone on its icon.
    */
   groups?: NavVerticalGroup[];
   /** The expanded rail's title, its buttons and a slot under them; hidden when folded. */
@@ -171,21 +174,19 @@ export const NavVertical: React.FC<NavVerticalProps> = ({
   const items = (list: NavVerticalItem[]) => (
     <NavVerticalItems items={list} activeKey={activeKey} expanded={expanded} />
   )
-  // Expanded, sections stretch so each row fills the rail. Both states share
-  // the rail's padding (`px-2.5`), so an icon's x is that padding plus the
-  // item's own — the same whether the rail is folded or open. Folded, the rail
-  // is exactly padding + one item + padding (`w-fit`), so nothing is centred
-  // and a border cannot shift the icon by a fraction.
-  const section = expanded ? "items-stretch" : undefined
+  // Sections stretch so each row fills the rail. Both states share the rail's
+  // padding (`px-2.5`), so an icon's x is that padding plus the item's own — the
+  // same whether the rail is folded (56px) or open (220px).
+  const section = "items-stretch"
   const hasStart = top || header || topNavItems || groups?.length
 
   return (
     <NavBase
       orientation="vertical"
-      className={cn("shrink-0 px-2.5", expanded ? "w-60 items-stretch" : "w-fit", className)}
+      className={cn("shrink-0 px-2.5", expanded ? "w-55" : "w-14", "items-stretch", className)}
       sections={{
         start: hasStart ? {
-          className: section,
+          className: cn(section, "gap-1.5 py-0.5"),
           content: (
             <>
               {top}
@@ -205,13 +206,13 @@ export const NavVertical: React.FC<NavVerticalProps> = ({
                 // down when the rail flips — only the text comes and goes.
                 const head = group.label != null || i > 0 || Boolean(topNavItems?.length)
                 return (
-                  <div key={i} className="flex flex-col gap-1">
+                  <div key={i} className="flex flex-col gap-0.5">
                     {head ? (
-                      <div aria-hidden={!expanded || group.label == null} className="flex shrink-0 items-end px-2 pt-3 pb-1">
+                      <div aria-hidden={!expanded || group.label == null} className="flex h-6.5 shrink-0 items-end px-2 pb-1">
                         {expanded && group.label != null ? (
                           <Eyebrow className="truncate">{group.label}</Eyebrow>
                         ) : (
-                          <span className="mb-1 h-px w-4 bg-border" />
+                          <span className="mb-0.75 h-px w-5 bg-border" />
                         )}
                       </div>
                     ) : null}
@@ -224,7 +225,8 @@ export const NavVertical: React.FC<NavVerticalProps> = ({
         } : undefined,
         center: middle ? { content: middle } : undefined,
         end: (bottom || bottomNavItems || toggle) ? {
-          className: section,
+          // The foot is ruled off from the views and runs the rail's full width.
+          className: cn(section, "-mx-2.5 gap-0.5 border-t px-2.5 py-1.5"),
           content: (
             <>
               {bottomNavItems && items(bottomNavItems)}
@@ -238,6 +240,7 @@ export const NavVertical: React.FC<NavVerticalProps> = ({
                     key: "nav-vertical-toggle",
                     name: expanded ? (toggle.collapseLabel ?? "Collapse") : (toggle.expandLabel ?? "Expand"),
                     icon: expanded ? toggle.collapseIcon : toggle.expandIcon,
+                    count: expanded ? toggle.shortcut : undefined,
                     onClick: () => setExpanded(!expanded),
                   }]}
                 />

@@ -30,6 +30,11 @@ export interface TreeItem {
   title?: string
   /** Draws the row as a link to this address. */
   href?: string
+  /**
+   * The row's label is semibold, with or without children: a model in a tree of models
+   * (boards `tree.global`, `tree.health`). Rows with children are medium weight without it.
+   */
+  strong?: boolean
 }
 
 export interface TreeViewProps {
@@ -253,6 +258,7 @@ export const TreeItem: React.FC<{ item: TreeItem; depth?: number }> = ({ item, d
       "flex w-full items-center text-left text-foreground no-underline outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring",
       column ? "min-h-7 gap-1.5 pr-3" : "gap-2 rounded-control px-2 py-1",
       hasChildren && "cursor-pointer font-medium",
+      item.strong && "font-semibold",
       active && "bg-accent font-semibold shadow-[inset_2px_0_0_var(--color-primary)]",
     ),
     // Column rows indent by depth instead of nesting under guide lines.

@@ -32,5 +32,22 @@
       },
       { "id": "messages", "label": "Messages", "icon": "mail", "shortcut": "⌘M" }
     ]
+  },
+  {
+    "caption": "With descriptions",
+    "menuItems": [
+      {
+        "id": "detail",
+        "label": "Detail",
+        "icon": "settings",
+        "children": [
+          { "id": "circles", "label": "Circles", "description": "a model folds to one node" },
+          { "id": "cards", "label": "Cards", "description": "each type is a card with its fields" },
+          { "id": "schema", "label": "Schema", "description": "every field and key, drawn as a table" }
+        ]
+      },
+      { "id": "export", "label": "Export", "icon": "file", "shortcut": "⌘E", "description": "save the model as JSON" },
+      { "id": "plain", "label": "No description", "icon": "mail" }
+    ]
   }
 ]

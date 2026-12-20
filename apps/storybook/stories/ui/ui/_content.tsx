@@ -32,6 +32,7 @@ import { Checkbox, Input, Switch } from '@invana/forms';
 // so its family is imported from its file (a kit gap, reported).
 import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel } from '@invana/forms';
 import {
+  Activity,
   AlertCircle,
   AlertTriangle,
   Bell,
@@ -41,6 +42,7 @@ import {
   CalendarDays,
   CheckCircle2,
   CreditCard,
+  Database,
   Download,
   Info,
   Italic,
@@ -66,6 +68,7 @@ import {
 
 /** Icons by the name JSON gives them. */
 export const ICONS = {
+  activity: Activity,
   'alert-circle': AlertCircle,
   'alert-triangle': AlertTriangle,
   bell: Bell,
@@ -75,6 +78,7 @@ export const ICONS = {
   'calendar-days': CalendarDays,
   'check-circle': CheckCircle2,
   'credit-card': CreditCard,
+  database: Database,
   download: Download,
   info: Info,
   italic: Italic,

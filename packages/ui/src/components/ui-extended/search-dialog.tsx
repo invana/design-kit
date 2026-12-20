@@ -1,7 +1,7 @@
 import * as React from "react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { Command as CommandPrimitive } from "cmdk"
-import { Search, X } from "lucide-react"
+import { ChevronDown, Search, X } from "lucide-react"
 
 import { cn } from "../../lib/utils"
 import { DialogOverlay, DialogPortal } from "../ui/dialog"
@@ -162,11 +162,36 @@ export function SearchDialogInput({
         onKeyDown={(e) => {
           if (e.key === "Backspace" && value === "" && chip && onChipRemove) onChipRemove()
         }}
-        className="h-full min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-muted-foreground"
+        className="h-full min-w-0 flex-1 bg-transparent text-2xl caret-primary outline-none placeholder:text-muted-foreground"
       />
       {trailing}
       <Kbd className="font-mono text-xs">esc</Kbd>
     </div>
+  )
+}
+
+export interface SearchScopeProps {
+  /** What the search covers: `In airways`. */
+  label: React.ReactNode
+  /** Opens the host's picker for another scope. Leave it out for a fixed scope. */
+  onClick?: () => void
+}
+
+/**
+ * The scope chip at the right of the input: where the search looks (`In airways ▾`). Pass it to
+ * `SearchDialogInput`'s `trailing`, or to `SearchPalette`'s `scope`.
+ */
+export function SearchScope({ label, onClick }: SearchScopeProps) {
+  return (
+    <button
+      type="button"
+      data-slot="search-scope"
+      onClick={onClick}
+      className="inline-flex h-control-sm shrink-0 items-center gap-1 rounded-control border border-border bg-card px-2 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring [&_svg]:size-3"
+    >
+      {label}
+      {onClick ? <ChevronDown aria-hidden="true" /> : null}
+    </button>
   )
 }
 
@@ -278,11 +303,11 @@ export function SearchList({ header, preview, empty, children }: SearchListProps
     <CommandPrimitive.List className="max-h-[min(600px,calc(100vh-240px))] overflow-y-auto overflow-x-hidden">
       {header}
       {empty ? <CommandPrimitive.Empty className="px-4 py-6 text-muted-foreground">{empty}</CommandPrimitive.Empty> : null}
-      <div className="flex min-h-[260px]">
+      <div className={cn("flex", header ? "min-h-[300px]" : "min-h-[470px]")}>
         <div className="min-w-0 flex-1 pb-2">{children}</div>
         {preview ? (
           <aside className="hidden w-[300px] shrink-0 self-stretch border-l border-border bg-card md:block">
-            <div className="sticky top-0 p-4">{preview}</div>
+            <div className="sticky top-0 flex h-full min-h-[260px] flex-col p-4">{preview}</div>
           </aside>
         ) : null}
       </div>
@@ -341,6 +366,47 @@ export function SearchCards({ heading = "Jump back in", aside, items, onSelect }
           </CommandPrimitive.Item>
         )
       })}
+    </CommandPrimitive.Group>
+  )
+}
+
+/** One suggestion: a thing to do next, drawn as a chip. */
+export interface SearchSuggestion {
+  value: string
+  title: string
+  icon?: React.ElementType
+  /** A CSS colour for the icon. */
+  color?: string
+  disabled?: boolean
+}
+
+export interface SearchSuggestedProps {
+  heading: React.ReactNode
+  items: SearchSuggestion[]
+  onSelect: (value: string) => void
+}
+
+/** Suggested actions as one wrapping row of chips, moved through like rows. */
+export function SearchSuggested({ heading, items, onSelect }: SearchSuggestedProps) {
+  if (!items.length) return null
+  return (
+    <CommandPrimitive.Group
+      heading={<GroupHeading>{heading}</GroupHeading>}
+      data-slot="search-suggested"
+      className="[&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:pt-2.5 [&_[cmdk-group-items]]:flex [&_[cmdk-group-items]]:flex-wrap [&_[cmdk-group-items]]:gap-1.5 [&_[cmdk-group-items]]:px-4 [&_[cmdk-group-items]]:pb-1"
+    >
+      {items.map(({ value, title, icon: Icon, color, disabled }) => (
+        <CommandPrimitive.Item
+          key={value}
+          value={value}
+          disabled={disabled}
+          onSelect={() => onSelect(value)}
+          className="inline-flex h-6 cursor-default items-center gap-1 rounded-control text-sm outline-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-accent [&_svg]:size-3"
+        >
+          {Icon ? <Icon aria-hidden="true" style={color ? { color } : undefined} /> : null}
+          {title}
+        </CommandPrimitive.Item>
+      ))}
     </CommandPrimitive.Group>
   )
 }
@@ -476,7 +542,7 @@ export interface SearchPreviewProps {
 /** The highlighted item, beside the list. */
 export function SearchPreview({ title, icon: Icon, color, detail, children, actions }: SearchPreviewProps) {
   return (
-    <div className="flex flex-col gap-3.5">
+    <div className="flex flex-1 flex-col gap-3.5">
       <div className="flex flex-col gap-1">
         <span className="flex items-center gap-2 text-base font-semibold [&_svg]:size-4" style={color ? { color } : undefined}>
           {Icon ? <Icon aria-hidden="true" /> : null}
@@ -485,7 +551,7 @@ export function SearchPreview({ title, icon: Icon, color, detail, children, acti
         {detail ? <span className="text-sm text-muted-foreground">{detail}</span> : null}
       </div>
       {children}
-      {actions ? <div className="flex flex-wrap gap-1.5">{actions}</div> : null}
+      {actions ? <div className="mt-auto flex flex-wrap gap-1.5 pt-3.5">{actions}</div> : null}
     </div>
   )
 }
@@ -494,6 +560,8 @@ export function SearchPreview({ title, icon: Icon, color, detail, children, acti
 export interface SearchHint {
   keys: string[]
   label: string
+  /** Keys drawn after the label: `from the first row: the filter row, then ← →`. */
+  then?: string[]
 }
 
 export interface SearchFooterProps {
@@ -507,12 +575,13 @@ export function SearchFooter({ hints, aside }: SearchFooterProps) {
     <div className="flex min-h-8 flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border bg-chrome px-4 py-1 text-xs text-muted-foreground">
       {hints.map((hint) => (
         <span key={hint.label} className="inline-flex items-center gap-1.5">
-          {hint.keys.map((k) => (
+          {hint.keys.map((k) => (k === "…" ? <span key={k}>…</span> : <Kbd key={k} className="font-mono text-xs">{k}</Kbd>))}
+          {hint.label}
+          {hint.then?.map((k) => (
             <Kbd key={k} className="font-mono text-xs">
               {k}
             </Kbd>
           ))}
-          {hint.label}
         </span>
       ))}
       {aside ? <span className="ml-auto">{aside}</span> : null}

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { TriangleAlert } from "lucide-react";
+import { TriangleAlert, X } from "lucide-react";
 
 import { cn } from "../../lib/utils";
 import {
@@ -62,6 +62,11 @@ export interface ConfirmDeleteProps {
   light?: boolean;
   /** The warning line. Default: `This can’t be undone.` */
   undoNote?: React.ReactNode;
+  /**
+   * Why Delete is off while something blocks it, beside the buttons: `Delete turns on when no board reads it.`
+   * Default: `Delete turns on when nothing uses it.`
+   */
+  blockedNote?: React.ReactNode;
   /** The Delete button. Default `Delete`. */
   label?: React.ReactNode;
   /** The call is in flight: Delete is off and says so. */
@@ -79,6 +84,7 @@ export interface ConfirmDeleteProps {
 }
 
 const MUTED = "text-sm text-muted-foreground";
+const LINK = "text-info hover:text-foreground";
 
 /**
  * The one confirmation for every delete.
@@ -150,6 +156,7 @@ const Body: React.FC<Omit<ConfirmDeleteProps, "open"> & { inline?: boolean }> = 
   confirmName,
   light,
   undoNote = "This can’t be undone.",
+  blockedNote = "Delete turns on when nothing uses it.",
   label = "Delete",
   pending,
   error,
@@ -163,7 +170,7 @@ const Body: React.FC<Omit<ConfirmDeleteProps, "open"> & { inline?: boolean }> = 
   const nameOk = !confirmName || typed === confirmName;
   const off = blocked || !nameOk || !!pending;
   const why = blocked
-    ? "Delete turns on when nothing uses it."
+    ? blockedNote
     : !nameOk
       ? "Delete turns on when the name matches."
       : undefined;
@@ -176,11 +183,11 @@ const Body: React.FC<Omit<ConfirmDeleteProps, "open"> & { inline?: boolean }> = 
           light ? "px-4 py-3" : "px-5 py-4",
         )}
       >
-        <TriangleAlert
+        <span
           aria-hidden
-          className="mt-0.5 size-4 shrink-0 text-destructive"
+          className="w-0.5 shrink-0 self-stretch bg-destructive"
         />
-        <div className="flex min-w-0 flex-col gap-1">
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
           <Title className="m-0 text-base font-semibold">{title}</Title>
           {description &&
             (typeof description === "string" ? (
@@ -193,6 +200,16 @@ const Body: React.FC<Omit<ConfirmDeleteProps, "open"> & { inline?: boolean }> = 
               </AlertDialogDescription>
             ))}
         </div>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          aria-label="Close"
+          title="Close"
+          onClick={() => onOpenChange(false)}
+        >
+          <X aria-hidden className="size-3.5" />
+        </Button>
       </AlertDialogHeader>
 
       <div
@@ -217,12 +234,24 @@ const Body: React.FC<Omit<ConfirmDeleteProps, "open"> & { inline?: boolean }> = 
               <TableBody>
                 {blockedBy!.map((b) => (
                   <TableRow key={b.key}>
-                    <TableCell>{b.name}</TableCell>
+                    <TableCell>
+                      {b.href ? (
+                        <a className={LINK} href={b.href}>
+                          {b.name}
+                        </a>
+                      ) : b.onSelect ? (
+                        <button type="button" className={LINK} onClick={b.onSelect}>
+                          {b.name}
+                        </button>
+                      ) : (
+                        b.name
+                      )}
+                    </TableCell>
                     <TableCell>{b.kind}</TableCell>
                     <TableCell>
                       {b.href ? (
                         <a
-                          className="text-info hover:text-foreground"
+                          className={LINK}
                           href={b.href}
                         >
                           {b.fix ?? "Open"}
@@ -230,7 +259,7 @@ const Body: React.FC<Omit<ConfirmDeleteProps, "open"> & { inline?: boolean }> = 
                       ) : (
                         <button
                           type="button"
-                          className="text-info hover:text-foreground"
+                          className={LINK}
                           onClick={b.onSelect}
                         >
                           {b.fix ?? "Open"}
@@ -304,10 +333,7 @@ const Body: React.FC<Omit<ConfirmDeleteProps, "open"> & { inline?: boolean }> = 
       </div>
 
       <AlertDialogFooter
-        className={cn(
-          "items-center gap-2 border-t sm:space-x-0",
-          light ? "px-4 py-2.5" : "px-5 py-3",
-        )}
+        className="items-center gap-2 border-t px-5 py-3 sm:space-x-0"
       >
         {why && <span className={cn(MUTED, "me-auto")}>{why}</span>}
         <Button variant="outline" size="sm" onClick={() => onOpenChange(false)}>

@@ -1,77 +1,96 @@
 import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "../../lib/utils"
 import { StatusDot } from "../ui/status-dot"
 
-const stateVariants = cva("inline-flex shrink-0 items-center gap-1.5 font-medium", {
-  variants: {
-    tone: {
-      active: "text-success",
-      running: "text-primary",
-      draft: "text-muted-foreground",
-      review: "text-warning",
-      error: "text-destructive",
-    },
-  },
-  defaultVariants: { tone: "active" },
-})
+type DotTone = "success" | "warning" | "error" | "running" | "muted"
+
+const DOT_FOR_TONE: Record<string, DotTone> = {
+  active: "success",
+  running: "running",
+  draft: "muted",
+  review: "warning",
+  error: "error",
+}
 
 export interface AppStatusBarProps
-  extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof stateVariants> {
-  /** The session's state — `ACTIVE`, `DRAFT`, `RUNNING`, `REVIEW`. */
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
+  /** The dot's tone for `state`: `active` (default, green), `running`, `draft`, `review`, `error`. */
+  tone?: "active" | "running" | "draft" | "review" | "error" | null
+  /**
+   * Left: what the session is — `airways · Neo4j · healthy`. A status dot (set by
+   * `tone`) then the text, which stays muted: the dot carries the state.
+   */
   state?: React.ReactNode
-  /** What the session currently holds — `26 nodes · 41 edges · 60 fps`. */
+  /** Middle: what the session holds — `4 models · 13 node · 27 edge types`. */
   children?: React.ReactNode
-  /** Right-hand slot. The build version, usually. */
+  /**
+   * A coloured note after the middle — `valid`, `staged`, `invalid`: a dot and
+   * text in the `flagTone` colour. Absent by default.
+   */
+  flag?: React.ReactNode
+  /** Tone of `flag`. Defaults to `success`. */
+  flagTone?: "success" | "warning" | "error"
+  /** Loads running now, right-hand: a pulsing dot and "*N* running". Hidden at 0 or unset. */
+  running?: number
+  /** The theme name (or a theme menu) at the right, after a rule. */
+  theme?: React.ReactNode
+  /** Right-hand slot after the theme, behind a rule. The build version, usually. */
   end?: React.ReactNode
 }
 
 /**
- * The `sm` line at the bottom of the window — a control's height.
+ * The `sm` line at the bottom of the window — a control's height, on the
+ * chrome surface.
+ *
+ * Left to right: the session (dot + text), what it holds, an optional coloured
+ * flag, then — pushed right — loads running, the theme, and the build.
  *
  * It describes the **session**, not the screen: what is loaded, what state it
  * is in, which build is running. That is why it barely changes as you navigate
  * — a status bar that flickered with every route would stop being somewhere the
  * eye can rest.
- *
- * Generalised from `ChatSessionStatusBar`, which is the same bar scoped to a
- * thread. This one adds the state marker, because at the application level
- * "what state is this in" is the first question and a bare row of counters does
- * not answer it.
  */
 export const AppStatusBar = React.forwardRef<HTMLDivElement, AppStatusBarProps>(
-  ({ state, tone, end, className, children, ...props }, ref) => (
+  (
+    { state, tone, flag, flagTone = "success", running, theme, end, className, children, ...props },
+    ref,
+  ) => (
     <div
       ref={ref}
       className={cn(
-        "flex h-control-sm shrink-0 items-center gap-2 border-t border-border bg-chrome px-2 text-sm text-muted-foreground",
+        "flex h-control-sm shrink-0 items-center gap-4 whitespace-nowrap border-t border-border bg-chrome px-3 text-sm text-muted-foreground",
         className,
       )}
       {...props}
     >
       {state != null ? (
-        <span className={cn(stateVariants({ tone }))}>
-          <StatusDot
-            tone={
-              tone === "error"
-                ? "error"
-                : tone === "review"
-                  ? "warning"
-                  : tone === "running"
-                    ? "running"
-                    : tone === "draft"
-                      ? "muted"
-                      : "success"
-            }
-          />
+        <span className="inline-flex shrink-0 items-center gap-1.5">
+          <StatusDot size="xs" tone={DOT_FOR_TONE[tone ?? "active"]} />
           {state}
         </span>
       ) : null}
-      {state != null && children ? <span aria-hidden>•</span> : null}
-      <span className="min-w-0 flex-1 truncate">{children}</span>
-      {end != null ? <span className="shrink-0">{end}</span> : null}
+      {children ? <span className="min-w-0 truncate">{children}</span> : null}
+      {flag != null ? (
+        <span
+          className={cn(
+            "inline-flex shrink-0 items-center gap-1.5",
+            flagTone === "warning" ? "text-warning" : flagTone === "error" ? "text-destructive" : "text-success",
+          )}
+        >
+          <StatusDot size="xs" tone={flagTone} />
+          {flag}
+        </span>
+      ) : null}
+      <span className="flex-1" />
+      {running ? (
+        <span className="inline-flex shrink-0 items-center gap-1.5">
+          <StatusDot size="xs" tone="running" />
+          {running} running
+        </span>
+      ) : null}
+      {theme != null ? <span className="shrink-0 border-l border-border pl-3">{theme}</span> : null}
+      {end != null ? <span className="shrink-0 border-l border-border pl-3">{end}</span> : null}
     </div>
   ),
 )

@@ -5,6 +5,7 @@ export * from './select';
 export * from './checkbox';
 export * from './switch';
 export * from './radio-group';
+export * from './radio-card-group';
 export * from './slider';
 export * from './label';
 export * from './field';

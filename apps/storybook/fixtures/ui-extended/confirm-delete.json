@@ -1,6 +1,6 @@
 [
   {
-    "caption": "Type the name · a Graph",
+    "caption": "Type the name · a Graph (del1a)",
     "trigger": "Delete Graph",
     "props": {
       "title": "Delete Graph airways?",
@@ -32,7 +32,7 @@
     }
   },
   {
-    "caption": "Blocked · a model that Worlds see",
+    "caption": "Blocked · a model that Worlds see (del1b)",
     "trigger": "Delete model",
     "props": {
       "title": "Delete model AirRoutes?",
@@ -65,11 +65,82 @@
           "names": "airport↔country · carrier↔route"
         }
       ],
-      "confirmName": "AirRoutes"
+      "confirmName": "AirRoutes",
+      "blockedNote": "Delete turns on when nothing uses it."
     }
   },
   {
-    "caption": "Confirm · a board",
+    "caption": "Blocked · a connection that Graphs use (del1c)",
+    "trigger": "Delete connection",
+    "props": {
+      "title": "Delete connection neo4j-main?",
+      "description": "A Graph needs its database. Move or delete the Graphs first.",
+      "blockedBy": [
+        {
+          "key": "g1",
+          "name": "Graph · airways",
+          "kind": "Graph",
+          "href": "#g-airways",
+          "fix": "Delete or re-point it"
+        },
+        {
+          "key": "g2",
+          "name": "Graph · demo",
+          "kind": "Graph",
+          "href": "#g-demo",
+          "fix": "Delete or re-point it"
+        }
+      ],
+      "goesWith": [
+        {
+          "kind": "Sign-in tokens",
+          "count": 1,
+          "names": "—"
+        },
+        {
+          "kind": "Tool switches",
+          "count": 4,
+          "names": "read · create · update · delete"
+        }
+      ],
+      "confirmName": "neo4j-main",
+      "blockedNote": "Delete turns on when no Graph is on it."
+    }
+  },
+  {
+    "caption": "Blocked · a World that boards read (del2b)",
+    "trigger": "Delete World",
+    "props": {
+      "title": "Delete World EU · H1 2026?",
+      "description": "Boards read it. Point them at another World first.",
+      "blockedBy": [
+        {
+          "key": "b1",
+          "name": "Board · Routes by country",
+          "kind": "Board",
+          "href": "#b1",
+          "fix": "Open the board"
+        },
+        {
+          "key": "b2",
+          "name": "Board · Hubs",
+          "kind": "Board",
+          "href": "#b2",
+          "fix": "Open the board"
+        },
+        {
+          "key": "b3",
+          "name": "Board · Delays",
+          "kind": "Board",
+          "href": "#b3",
+          "fix": "Open the board"
+        }
+      ],
+      "blockedNote": "Delete turns on when no board reads it."
+    }
+  },
+  {
+    "caption": "Confirm · a board (del2a)",
     "trigger": "Delete board",
     "props": {
       "title": "Delete board Routes by country?",
@@ -77,7 +148,7 @@
     }
   },
   {
-    "caption": "Light · a panel",
+    "caption": "Light · a panel (del3a)",
     "trigger": "Remove panel",
     "props": {
       "title": "Remove the Hubs table from this board?",

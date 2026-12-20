@@ -1,0 +1,4 @@
+[
+  { "caption": "Small", "size": "sm", "values": [0, 25, 50, 75, 100] },
+  { "caption": "Medium", "size": "md", "values": [0, 25, 50, 75, 100] }
+]

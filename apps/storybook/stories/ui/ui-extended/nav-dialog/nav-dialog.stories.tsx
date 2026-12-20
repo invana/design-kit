@@ -28,6 +28,7 @@ interface NavDialogVariant extends Variant {
   title: string;
   description?: string;
   searchable?: boolean;
+  searchPlaceholder?: string;
   groups: { label?: string; items: Item[] }[];
   /** Each section's body, by its key. */
   sections: Record<string, Block[]>;
@@ -82,6 +83,7 @@ const meta = {
                 `  title="${v.title}"`,
                 v.description ? `  description="${v.description}"` : '',
                 v.searchable === false ? '  searchable={false}' : '',
+                v.searchPlaceholder ? `  searchPlaceholder="${v.searchPlaceholder}"` : '',
                 '  groups={groups}',
                 '  activeKey={section}',
                 '  // the picked row\'s key',
@@ -129,6 +131,7 @@ function Live({ v, args, log }: { v: NavDialogVariant; args: Args; log: Log }) {
         title={v.title}
         description={v.description}
         searchable={v.searchable}
+        searchPlaceholder={v.searchPlaceholder}
         groups={groupsOf(v)}
         activeKey={section}
         onSelect={select}

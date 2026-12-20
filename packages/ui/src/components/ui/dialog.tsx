@@ -42,10 +42,10 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
-    /** An ✕ in the corner. Left out: none — Cancel, Escape and the overlay close it. */
+    /** The ✕ in the corner; every dialog has one. Pass `false` only for a surface that closes by Escape alone, such as a palette. */
     closeButton?: boolean
   }
->(({ className, children, closeButton = false, ...props }, ref) => (
+>(({ className, children, closeButton = true, ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content

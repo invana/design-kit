@@ -170,5 +170,43 @@
         "tone": "muted"
       }
     ]
+  },
+  {
+    "caption": "Strong rows: a model in a tree of models, with and without children",
+    "items": [
+      {
+        "id": "m1",
+        "label": "AirRoutes",
+        "icon": "folder",
+        "strong": true,
+        "meta": "v2",
+        "isExpanded": true,
+        "children": [
+          {
+            "id": "m1a",
+            "label": "Airport",
+            "icon": "node"
+          },
+          {
+            "id": "m1b",
+            "label": "ROUTE",
+            "icon": "edge"
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "label": "Deals",
+        "icon": "folder",
+        "strong": true,
+        "meta": "v1"
+      },
+      {
+        "id": "m3",
+        "label": "Fleet",
+        "icon": "folder",
+        "meta": "v1"
+      }
+    ]
   }
 ]

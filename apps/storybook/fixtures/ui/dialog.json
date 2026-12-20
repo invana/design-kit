@@ -34,5 +34,29 @@
     ],
     "cancel": "Cancel",
     "submit": "Save airport"
+  },
+  {
+    "caption": "New Graph, frame (n1a)",
+    "trigger": {
+      "label": "New Graph",
+      "variant": "outline",
+      "icon": "pencil"
+    },
+    "title": "New Graph",
+    "description": "A named home for models, Worlds and boards, over one graph database.",
+    "fields": [
+      {
+        "id": "ng-name",
+        "label": "Name",
+        "value": "markets"
+      },
+      {
+        "id": "ng-desc",
+        "label": "Description",
+        "value": "Companies, tickers, news and investors"
+      }
+    ],
+    "cancel": "Cancel",
+    "submit": "Create Graph"
   }
 ]

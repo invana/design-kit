@@ -184,7 +184,8 @@ export const SearchPalette: Story = {
 
     await step('Everything on: the footer shows every key, and 1 chooses the first card', async () => {
       const dialog = await open(0);
-      for (const hint of ['Next filter', 'Jump', 'New tab', 'Pin']) await expect(within(dialog).getByText(hint)).toBeInTheDocument();
+      for (const hint of ['Back to Hub routes', 'Jump', 'Pin']) await expect(within(dialog).getByText(hint)).toBeInTheDocument();
+      await expect(within(dialog).queryByText('New tab')).toBeNull();
       await userEvent.keyboard('1');
       await expect(args.onSelect).toHaveBeenCalledWith('board:hub-routes', { newTab: false });
       await waitFor(() => expect(page.queryByRole('dialog')).toBeNull());

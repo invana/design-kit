@@ -9,10 +9,12 @@ import {
   SearchGroup,
   SearchItem,
   SearchList,
+  SearchSuggested,
   readSearchPrefix,
   type SearchCard,
   type SearchFilterItem,
   type SearchHint,
+  type SearchSuggestion,
 } from "./search-dialog"
 
 /**
@@ -27,13 +29,15 @@ import {
  *
  * | Key                | Does                                              | Shown when            |
  * |--------------------|---------------------------------------------------|-----------------------|
- * | Tab · Shift+Tab    | the next or previous filter, from the input       | there are filters     |
+ * | Tab · Shift+Tab    | the next or previous filter, from the input       | never (the filter row is on screen) |
  * | 1–9                | chooses that card, while nothing is typed         | there are cards       |
- * | ← →                | moves between the cards                           | there are cards       |
- * | ⌘↵ · ⌘-click       | chooses with `newTab`                             | always                |
- * | ⌘D                 | `onPin` with the highlighted `value`              | `onPin` is passed     |
+ * | ← →                | moves between the cards                           | never (Move shows ↑ ↓) |
+ * | ⌘↵ · ⌘-click       | chooses with `newTab`                             | always, except the resting footer (nothing typed, cards shown) |
+ * | ⌘D                 | `onPin` with the highlighted `value`              | `onPin` is passed, and no text is typed |
  * | `b:` typed first   | the filter whose `prefix` is `b:`                 | a filter has a prefix |
  * | ⌫ in an empty input| clears the filter                                 | a filter is chosen    |
+ *
+ * With text typed and no filter chosen the footer shows only `↵ Open` and `⌘↵ New tab`.
  *
  * Want no shortcuts, or different ones? Build on `SearchDialog` and its pieces instead.
  */
@@ -54,8 +58,16 @@ export interface SearchPaletteRow {
 export interface SearchPaletteGroup {
   heading: string
   items: SearchPaletteRow[]
+  /** On the heading's right: `Sort: Recent ▾`. */
+  aside?: React.ReactNode
   /** A line under the heading, for a group with nothing in it yet: `Pages you open show here.` */
   note?: React.ReactNode
+}
+
+/** The Suggested row: things to do next, drawn as one row of chips above the groups. */
+export interface SearchPaletteSuggested {
+  heading: React.ReactNode
+  items: SearchSuggestion[]
 }
 
 export interface SearchPaletteProps {
@@ -75,6 +87,12 @@ export interface SearchPaletteProps {
   /** Jump back in: the first nine take the keys 1–9. */
   cards?: SearchCard[]
   cardsHeading?: React.ReactNode
+  /** On the cards' heading, right: `1–4 while nothing is typed`. Default: the number keys and when they work. */
+  cardsAside?: React.ReactNode
+  /** Where the search looks, at the input's right: `<SearchScope label="In airways" onClick={…} />`, or any node. */
+  scope?: React.ReactNode
+  /** Suggested actions as one row of chips, between the cards and the groups. Chosen through `onSelect`. */
+  suggested?: SearchPaletteSuggested
   groups: SearchPaletteGroup[]
   /** Drawn when no group has a row. */
   empty?: React.ReactNode
@@ -109,6 +127,9 @@ export function SearchPalette({
   onFilterChange,
   cards = [],
   cardsHeading,
+  cardsAside,
+  scope,
+  suggested,
   groups,
   empty,
   preview,
@@ -190,18 +211,34 @@ export function SearchPalette({
 
   const unfiltered = filters[0]?.value
   const chosen = filter !== unfiltered ? filters.find((f) => f.value === filter) : undefined
-  const keys: SearchHint[] = [
-    { keys: numbered.length ? ["↑", "↓", "←", "→"] : ["↑", "↓"], label: "Move" },
-    { keys: ["↵"], label: "Open" },
-    ...(filters.length > 1 ? [{ keys: ["Tab"], label: "Next filter" }] : []),
-    ...(numbered.length
-      ? [{ keys: numbered.length > 1 ? ["1", String(numbered.length)] : ["1"], label: "Jump" }]
-      : []),
-    { keys: ["⌘↵"], label: "New tab" },
-    ...(onPin ? [{ keys: ["⌘D"], label: "Pin" }] : []),
-    ...(chosen ? [{ keys: ["⌫"], label: "Remove the filter" }] : []),
-    ...hints,
-  ]
+  // Nothing typed, no filter: the sheet is a place to go back to, so the footer says where Enter goes.
+  const resting = !query && !chosen && numbered.length > 0
+  // Text typed, no filter: only what Enter does; the rest is on the resting and filtered footers.
+  const typed = query !== "" && !chosen
+  const activeTitle =
+    numbered.find((c) => c.value === active)?.title ?? groups.flatMap((g) => g.items).find((r) => r.value === active)?.title
+  const keys: SearchHint[] = chosen
+    ? [
+        ...(chosen.prefix ? [{ keys: [chosen.prefix], label: `or click ${chosen.label} to filter` }] : []),
+        { keys: ["⌫"], label: "Remove the filter" },
+        { keys: ["↑"], label: "from the first row: the filter row, then", then: ["←", "→"] },
+        ...hints,
+      ]
+    : typed
+    ? [
+        { keys: ["↵"], label: "Open" },
+        { keys: ["⌘↵"], label: "New tab" },
+      ]
+    : [
+        { keys: ["↑", "↓"], label: "Move" },
+        { keys: ["↵"], label: resting && activeTitle ? `Back to ${activeTitle}` : "Open" },
+        ...(numbered.length
+          ? [{ keys: numbered.length > 1 ? ["1", "…", String(numbered.length)] : ["1"], label: "Jump" }]
+          : []),
+        ...(resting ? [] : [{ keys: ["⌘↵"], label: "New tab" }]),
+        ...hints,
+        ...(onPin ? [{ keys: ["⌘D"], label: "Pin" }] : []),
+      ]
 
   return (
     <SearchDialog
@@ -221,23 +258,25 @@ export function SearchPalette({
         onValueChange={onText}
         placeholder={placeholder}
         chip={chosen ? { label: chosen.label, icon: chosen.icon } : null}
+        trailing={scope}
         onChipRemove={() => unfiltered !== undefined && onFilterChange(unfiltered)}
       />
       {filters.length > 1 ? <SearchFilters items={filters} value={filter} onValueChange={onFilterChange} /> : null}
       <SearchList
         header={
-          <SearchCards
+          numbered.length ? <SearchCards
             heading={cardsHeading}
-            aside={numbered.length > 1 ? `1–${numbered.length}` : numbered.length ? "1" : undefined}
+            aside={cardsAside ?? (numbered.length > 1 ? `1–${numbered.length} while nothing is typed` : numbered.length ? "1 while nothing is typed" : undefined)}
             items={numbered}
             onSelect={pick}
-          />
+          /> : undefined
         }
         empty={empty}
         preview={preview}
       >
+        {suggested ? <SearchSuggested heading={suggested.heading} items={suggested.items} onSelect={pick} /> : null}
         {groups.map((g) => (
-          <SearchGroup key={g.heading} heading={g.heading}>
+          <SearchGroup key={g.heading} heading={g.heading} aside={g.aside}>
             {g.note ? <p className="px-4 py-2 text-sm text-muted-foreground">{g.note}</p> : null}
             {g.items.map((item) => (
               <SearchItem key={item.value} {...item} match={query || undefined} onSelect={pick} />

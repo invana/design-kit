@@ -76,5 +76,83 @@
         ] }
       ]
     }
+  },
+  {
+    "caption": "Settings (SettingsNav)",
+    "trigger": {
+      "label": "Settings",
+      "variant": "outline",
+      "icon": "settings"
+    },
+    "title": "Settings",
+    "searchPlaceholder": "Search settings",
+    "groups": [
+      {
+        "items": [
+          {
+            "key": "profile",
+            "label": "Profile",
+            "icon": "user"
+          },
+          {
+            "key": "appearance",
+            "label": "Appearance",
+            "icon": "palette"
+          },
+          {
+            "key": "connections",
+            "label": "Connections",
+            "icon": "database"
+          },
+          {
+            "key": "agents",
+            "label": "Agents",
+            "icon": "sparkles"
+          },
+          {
+            "key": "assistant",
+            "label": "Assistant",
+            "icon": "sparkles"
+          },
+          {
+            "key": "activity",
+            "label": "Activity",
+            "icon": "activity"
+          }
+        ]
+      }
+    ],
+    "sections": {
+      "profile": [
+        {
+          "muted": "How you appear in Invana. Your email is set by a platform admin."
+        }
+      ],
+      "appearance": [
+        {
+          "muted": "How Studio looks on this device."
+        }
+      ],
+      "connections": [
+        {
+          "muted": "The databases and models Invana reads."
+        }
+      ],
+      "agents": [
+        {
+          "muted": "Agents that act as you."
+        }
+      ],
+      "assistant": [
+        {
+          "muted": "How the assistant answers."
+        }
+      ],
+      "activity": [
+        {
+          "muted": "Your sign-ins, keys and refusals."
+        }
+      ]
+    }
   }
 ]

@@ -69,7 +69,7 @@ const matches = (item: NavDialogItem, query: string) =>
  * live in the URL. A section that drills into a record draws its own
  * breadcrumb (`RecordHeader`) inside `children`.
  *
- * The box keeps one size whichever section is shown, so switching sections
+ * The box is the Settings modal's size (about 1470 x 960) and keeps it whichever section is shown, so switching sections
  * never moves the dialog's edges.
  *
  * @example
@@ -108,7 +108,9 @@ export function NavDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className={cn("flex h-[min(90vh,60rem)] w-[min(94vw,92rem)] max-w-none flex-col gap-0 overflow-hidden p-0", className)}
+        className={cn("flex h-[min(90vh,960px)] w-[min(94vw,1471px)] max-w-none flex-col gap-0 overflow-hidden p-0 outline-none", className)}
+        // The search box is not focused on open (a ring on it at rest is not the design), so the content takes focus; `outline-none` keeps it ringless. Controls inside keep their own focus rings.
+        onOpenAutoFocus={(event) => event.preventDefault()}
         {...(description ? {} : { "aria-describedby": undefined })}
       >
         <div className="flex h-12 shrink-0 items-center border-b border-border px-4">
@@ -117,7 +119,7 @@ export function NavDialog({
         </div>
         <div className="flex min-h-0 flex-1">
           <SidebarProvider className="min-h-0 w-auto flex-none">
-            <Sidebar collapsible="none" className="border-r border-border">
+            <Sidebar collapsible="none" className="w-[256px] border-r border-border bg-chrome">
               {searchable && (
                 <SidebarHeader>
                   <SearchInput
@@ -135,11 +137,12 @@ export function NavDialog({
                     <SidebarGroup key={group.label ?? i}>
                       {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
                       <SidebarGroupContent>
-                        <SidebarMenu>
+                        <SidebarMenu className="gap-0">
                           {group.items.map(({ key, label, icon: Icon }) => (
                             <SidebarMenuItem key={key}>
                               <SidebarMenuButton
                                 isActive={key === activeKey}
+                                className="h-8 px-2 data-[active=true]:font-semibold"
                                 aria-current={key === activeKey ? "page" : undefined}
                                 onClick={() => onSelect(key)}
                               >

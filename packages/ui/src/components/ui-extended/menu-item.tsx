@@ -9,6 +9,11 @@ export interface MenuItem {
   label: string
   icon?: React.ElementType | LucideIcon
   shortcut?: string
+  /**
+   * One muted line under the label — what the row opens or does. The row grows to two
+   * lines. It is the row's accessible description (`aria-describedby`), not part of its name.
+   */
+  description?: React.ReactNode
   className?: string
   href?: string
   onClick?: () => void
@@ -33,6 +38,7 @@ export const MenuItem: React.FC<MenuItemProps> = ({
   label,
   icon: Icon,
   shortcut,
+  description,
   children,
   className,
   level = 0,
@@ -46,6 +52,7 @@ export const MenuItem: React.FC<MenuItemProps> = ({
   const [open, setOpen] = React.useState(false)
   const row = React.useRef<HTMLElement>(null)
   const list = React.useRef<HTMLUListElement>(null)
+  const descId = React.useId()
   const ButtonOrLink = href ? 'a' : 'button'
 
   const clickTrigger = disabled
@@ -82,7 +89,8 @@ export const MenuItem: React.FC<MenuItemProps> = ({
         {...clickTrigger}
         ref={row as React.Ref<never>}
         className={cn(
-          "flex w-full items-center justify-between  px-4 py-2 ",
+          "flex w-full justify-between  px-4 py-2 ",
+          description ? "items-start" : "items-center",
           "hover:bg-accent hover:text-accent-foreground",
           "focus-visible:bg-accent focus-visible:text-accent-foreground focus-visible:outline-none",
           destructive && "text-destructive hover:text-destructive focus-visible:text-destructive",
@@ -91,6 +99,7 @@ export const MenuItem: React.FC<MenuItemProps> = ({
           level === 0 ? "font-medium" : "font-normal",
         )}
         role={hasChildren ? 'menuitem' : undefined}
+        aria-describedby={description ? descId : undefined}
         aria-haspopup={hasChildren ? 'menu' : undefined}
         aria-expanded={hasChildren ? open : undefined}
         onKeyDown={
@@ -104,9 +113,16 @@ export const MenuItem: React.FC<MenuItemProps> = ({
             : undefined
         }
       >
-        <span className="flex items-center gap-2">
-          {Icon && <Icon className="h-4 w-4" />}
-          <span>{label}</span>
+        <span className={cn("flex gap-2", description ? "items-start text-left" : "items-center")}>
+          {Icon && <Icon className="h-4 w-4 shrink-0" />}
+          <span className="flex flex-col">
+            <span>{label}</span>
+            {description && (
+              <span id={descId} aria-hidden className="text-sm font-normal text-muted-foreground">
+                {description}
+              </span>
+            )}
+          </span>
         </span>
         <span className="flex items-center gap-2">
           {shortcut && (

@@ -139,6 +139,13 @@ export interface NavItemConfig {
   count?: React.ReactNode;
   /** The count's colour — `warning` for "15 drift". Muted by default. */
   countTone?: TextTone;
+  /**
+   * The dot on a folded rail's icon, when it should differ from `countTone`: a
+   * muted count open (`11` loads) that still flags activity folded (`info`).
+   * Defaults to `countTone`; `muted` draws no dot. Set without a `count`, the dot
+   * still shows.
+   */
+  dotTone?: TextTone;
 }
 
 /**
@@ -385,14 +392,14 @@ export const NavItems: React.FC<NavItemsProps> = ({
     const padding =
       variant === "nav"
         ? isVertical
-          ? "h-8 px-2"
+          ? "h-7.5 px-2"
           : item.label
             ? "px-3 py-1.5"
             : "px-2 py-2"
         : "";
-    // An open rail's row is a line of a list, not a capsule: hover and the open view are a quiet fill in the
-    // foreground colour, the open one bolder and barred.
-    const listRow = isVertical && showLabels && variant === "nav";
+    // A rail's row, folded or open, is a line of a list, not a capsule: hover and the open view are a quiet
+    // fill in the accent colour, the open one bolder and barred.
+    const listRow = isVertical && variant === "nav";
 
     const itemClass = cn(
       `relative inline-flex border-0 items-center justify-center gap-2
@@ -400,13 +407,13 @@ export const NavItems: React.FC<NavItemsProps> = ({
        ring-1 ring-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`,
       V.item,
       padding,
-      isInteractive && !item.disabled && (listRow ? "cursor-pointer hover:bg-secondary/60" : `cursor-pointer ${V.hover}`),
+      isInteractive && !item.disabled && (listRow ? "cursor-pointer hover:bg-accent/60" : `cursor-pointer ${V.hover}`),
       hasMenu && !asCaret && V.open,
       item.disabled && "pointer-events-none opacity-50",
-      isActive && cn(listRow ? "bg-secondary font-semibold text-foreground" : V.active, item.activeClass),
+      isActive && cn(listRow ? "bg-accent font-semibold text-foreground" : V.active, item.activeClass),
       // A rail's open view also carries a bar on its leading edge.
       isActive && isVertical && variant === "nav" && "shadow-[inset_2px_0_0_var(--color-primary)]",
-      showLabels && "w-full justify-start",
+      isVertical && "w-full justify-start",
       item.className,
     );
 
@@ -420,7 +427,7 @@ export const NavItems: React.FC<NavItemsProps> = ({
     const label = text && (
       <span
         className={cn(
-          // The row's height is fixed (`h-8`), so the label adds none.
+          // The row's height is fixed (`h-7.5`), so the label adds none.
           showLabels && "min-w-0 flex-1 truncate text-left leading-5",
           item.labelClassName,
         )}
@@ -430,10 +437,11 @@ export const NavItems: React.FC<NavItemsProps> = ({
     );
     // Folded, a toned count (`3 drift`, a draft open) is a dot on the icon, so the
     // rail still says something wants a look; a muted count says nothing.
-    const dot = isVertical && !showLabels && item.count != null && item.countTone && item.countTone !== "muted" && (
+    const dotTone = item.dotTone ?? (item.count != null ? item.countTone : undefined);
+    const dot = isVertical && !showLabels && dotTone && dotTone !== "muted" && (
       <span
         aria-hidden
-        className={cn("absolute right-1 top-1 size-1.5 rounded-full bg-current ring-2 ring-chrome", toneText[item.countTone])}
+        className={cn("absolute left-5.5 top-1.25 size-1.75 rounded-full bg-current ring-2 ring-chrome", toneText[dotTone])}
       />
     );
     const count = showLabels && item.count != null && (
