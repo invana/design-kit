@@ -413,7 +413,7 @@ export const NavItems: React.FC<NavItemsProps> = ({
       isActive && cn(listRow ? "bg-accent font-semibold text-foreground" : V.active, item.activeClass),
       // A rail's open view also carries a bar on its leading edge.
       isActive && isVertical && variant === "nav" && "shadow-[inset_2px_0_0_var(--color-primary)]",
-      isVertical && "w-full justify-start",
+      showLabels && "w-full justify-start",
       item.className,
     );
 

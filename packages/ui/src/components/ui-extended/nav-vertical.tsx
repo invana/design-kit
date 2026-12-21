@@ -174,16 +174,18 @@ export const NavVertical: React.FC<NavVerticalProps> = ({
   const items = (list: NavVerticalItem[]) => (
     <NavVerticalItems items={list} activeKey={activeKey} expanded={expanded} />
   )
-  // Sections stretch so each row fills the rail. Both states share the rail's
-  // padding (`px-2.5`), so an icon's x is that padding plus the item's own — the
-  // same whether the rail is folded (56px) or open (220px).
-  const section = "items-stretch"
+  // Open, sections stretch so each row fills the rail (220px). Both states share
+  // the rail's padding (`px-2.5`), so an icon's x is that padding plus the
+  // item's own — the same whether the rail is folded or open. Folded, the rail
+  // is exactly padding + one item + padding (`w-fit`, 53px with its border), so nothing is
+  // centred and a border cannot shift the icon by a fraction.
+  const section = expanded ? "items-stretch" : undefined
   const hasStart = top || header || topNavItems || groups?.length
 
   return (
     <NavBase
       orientation="vertical"
-      className={cn("shrink-0 px-2.5", expanded ? "w-55" : "w-14", "items-stretch", className)}
+      className={cn("shrink-0 px-2.5", expanded ? "w-55 items-stretch" : "w-fit", className)}
       sections={{
         start: hasStart ? {
           className: cn(section, "gap-1.5 py-0.5"),
@@ -212,7 +214,7 @@ export const NavVertical: React.FC<NavVerticalProps> = ({
                         {expanded && group.label != null ? (
                           <Eyebrow className="truncate">{group.label}</Eyebrow>
                         ) : (
-                          <span className="mb-0.75 h-px w-5 bg-border" />
+                          <span className="mb-0.75 h-px w-4 bg-border" />
                         )}
                       </div>
                     ) : null}

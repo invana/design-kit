@@ -98,7 +98,7 @@ export const ModelOpen: Story = {
   },
 };
 
-/** ShellNav · Model, folded: the 56px icon rail; a toned count is a dot on the icon, a muted one is dropped. */
+/** ShellNav · Model, folded: the 53px icon rail; a toned count is a dot on the icon, a muted one is dropped. */
 export const ModelFolded: Story = {
   name: 'Model / folded (ShellNav)',
   render: () => <Rail groups={MODEL_GROUPS} activeKey="global" expanded={false} />,
