@@ -46,6 +46,8 @@ interface TableVariant extends Variant {
     enableSorting?: boolean;
     defaultSorting?: SortingState;
     enableColumnPinning?: boolean;
+    enableColumnVisibility?: boolean;
+    defaultColumnVisibility?: Record<string, boolean>;
     enableColumnResizing?: boolean;
     enableColumnReordering?: boolean;
     minWidth?: number;

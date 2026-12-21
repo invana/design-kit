@@ -47,6 +47,9 @@ export type TableModelOptions<TData extends RowData> = Pick<
   | "sorting"
   | "onSortingChange"
   | "defaultSorting"
+  | "columnVisibility"
+  | "onColumnVisibilityChange"
+  | "defaultColumnVisibility"
   | "enableColumnResizing"
   | "enableColumnPinning"
   | "getSubRows"
@@ -89,6 +92,9 @@ export function useTableModel<TData extends RowData>({
   sorting: sortingProp,
   onSortingChange,
   defaultSorting,
+  columnVisibility: columnVisibilityProp,
+  onColumnVisibilityChange,
+  defaultColumnVisibility,
   manualSorting = false,
   enableColumnResizing = false,
   enableColumnPinning = false,
@@ -114,7 +120,11 @@ export function useTableModel<TData extends RowData>({
     defaultSorting ?? [],
   );
   const [columnVisibility, setColumnVisibility] =
-    React.useState<VisibilityState>({});
+    useControllable<VisibilityState>(
+      columnVisibilityProp,
+      onColumnVisibilityChange,
+      defaultColumnVisibility ?? {},
+    );
   const [columnPinning, setColumnPinning] = React.useState<ColumnPinningState>({
     left: [],
     right: [],
